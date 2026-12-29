@@ -1,0 +1,5377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="referrer" content="no-referrer" />
+  <title>CrossingMart · 動森便利店</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap"
+    rel="stylesheet">
+   <style>
+:root {
+  /* Core Palette (all original variables preserved) */
+  --bg: #F6F3EB;
+  --surface: #FFFFFF;
+  --surface-soft: #FAF8F3;
+  --surface-muted: #EFEBE2;
+  --border: #E5DFD3;
+  --border-strong: #D6CEC0;
+  --text: #3D352E;
+  --text-muted: #8C8275;
+  --teal: #28A87D;
+  --teal-hover: #21916B;
+  --teal-soft: #EAF6F1;
+  --amber-text: #94631A;
+  --amber-soft: #FDF5E4;
+  --amber-border: #EDD4A1;
+  --danger: #C95347;
+  --danger-soft: #FCEFED;
+  --danger-border: #ECC7C3;
+
+  /* 3-D Tactile Ledge & Depth Tokens */
+  --ledge: #D5CCB9;
+  --ledge-soft: #E3DBD0;
+  --ledge-hover: #C8BDA8;
+  --teal-shadow: #1A7D5C;
+  --teal-border: #1F916B;
+  --amber: #F5B041;
+  --amber-hover: #E69E2B;
+  --amber-shadow: #C7841E;
+  --danger-shadow: #9E3B30;
+  --blue: #4E85D8;
+  --blue-soft: #EDF3FC;
+  --blue-border: #BDD2F2;
+  --blue-shadow: #3866B0;
+
+  /* Highlights, Wells & Layered Shadows */
+  --bevel-top: inset 0 2px 0 rgba(255, 255, 255, 0.92);
+  --bevel-btn: inset 0 2px 0 rgba(255, 255, 255, 0.24);
+  --well-inset: inset 0 2px 5px rgba(61, 53, 46, 0.085);
+  --shadow: 0 5px 0 var(--ledge), 0 10px 22px rgba(61, 53, 46, 0.06);
+  --shadow-3d-lg: var(--bevel-top), 0 6px 0 var(--ledge), 0 14px 28px rgba(61, 53, 46, 0.07);
+  --shadow-3d-md: var(--bevel-top), 0 4px 0 var(--ledge), 0 8px 16px rgba(61, 53, 46, 0.055);
+  --shadow-3d-sm: var(--bevel-top), 0 3px 0 var(--ledge);
+  --shadow-3d-xs: var(--bevel-top), 0 2px 0 var(--ledge);
+
+  /* Radii & Typography */
+  --radius-lg: 22px;
+  --radius-md: 16px;
+  --radius-sm: 12px;
+  --font-sans: 'Nunito', 'Noto Sans TC', 'PingFang TC', 'PingFang SC', 'Hiragino Sans', 'Microsoft JhengHei', system-ui, -apple-system, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  /* Motion */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background-color: var(--bg);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Ccircle cx='16' cy='16' r='3' fill='%23E7DFCE'/%3E%3Ccircle cx='56' cy='56' r='3' fill='%23E7DFCE'/%3E%3Cpath d='M57 12c-5 0-9 4-9 9 0 1 .2 2 .5 3-2 0-3.5 1.5-3.5 3.5S46.5 31 48.5 31c1.2 0 2.3-.6 2.9-1.6 1.6.4 3.4.6 5.6.6 5 0 9-4 9-9s-4-9-9-9zm-4 11c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z' fill='%23ECE5D5' opacity='0.78'/%3E%3C/svg%3E");
+  color: var(--text);
+  line-height: 1.45;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.modal-open,
+body.drawer-open {
+  overflow: hidden;
+}
+
+button, input, select {
+  font-family: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(40, 168, 125, 0.45);
+  outline-offset: 2px;
+}
+
+/* Subtle Custom Scrollbars */
+.side-col::-webkit-scrollbar,
+.ledger-list::-webkit-scrollbar,
+.detail-variants::-webkit-scrollbar,
+.auth-card::-webkit-scrollbar,
+.detail-card::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.side-col::-webkit-scrollbar-track,
+.ledger-list::-webkit-scrollbar-track,
+.detail-variants::-webkit-scrollbar-track,
+.auth-card::-webkit-scrollbar-track,
+.detail-card::-webkit-scrollbar-track {
+  background: transparent;
+}
+.side-col::-webkit-scrollbar-thumb,
+.ledger-list::-webkit-scrollbar-thumb,
+.detail-variants::-webkit-scrollbar-thumb,
+.auth-card::-webkit-scrollbar-thumb,
+.detail-card::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 999px;
+}
+
+/* ==========================================================================
+   Surfaces & Tactile 3-D Controls
+   ========================================================================== */
+
+.card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-3d-lg);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  font-weight: 800;
+  font-size: 0.88rem;
+  padding: 10px 16px;
+  cursor: pointer;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+  transition: transform 0.1s var(--ease-spring), box-shadow 0.1s var(--ease-spring), background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+}
+
+.btn:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* Anchored 3-D keycap physics: base of shadow stays locked on screen */
+.btn-primary {
+  background: linear-gradient(180deg, #32BA8C 0%, var(--teal) 100%);
+  border-color: var(--teal-border);
+  color: #FFFFFF;
+  box-shadow: var(--bevel-btn), 0 4px 0 var(--teal-shadow), 0 8px 16px rgba(40, 168, 125, 0.22);
+}
+.btn-primary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #2EB184 0%, var(--teal-hover) 100%);
+  transform: translateY(-1px);
+  box-shadow: var(--bevel-btn), 0 5px 0 var(--teal-shadow), 0 11px 20px rgba(40, 168, 125, 0.26);
+}
+.btn-primary:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: inset 0 1px 2px rgba(26, 125, 92, 0.25), 0 1px 0 var(--teal-shadow);
+}
+
+.btn-secondary {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FAF7F0 100%);
+  color: var(--text);
+  border-color: var(--border-strong);
+  box-shadow: var(--bevel-top), 0 4px 0 var(--ledge), 0 6px 12px rgba(61, 53, 46, 0.06);
+}
+.btn-secondary:hover:not(:disabled) {
+  background: #FFFFFF;
+  border-color: #C7BCAA;
+  transform: translateY(-1px);
+  box-shadow: var(--bevel-top), 0 5px 0 var(--ledge-hover), 0 9px 16px rgba(61, 53, 46, 0.08);
+}
+.btn-secondary:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: inset 0 1px 2px rgba(61, 53, 46, 0.08), 0 1px 0 var(--ledge);
+}
+
+/* Bonus tactile utilities matching CrossingMart 3-D palette */
+.btn-amber {
+  background: linear-gradient(180deg, #F8BC57 0%, var(--amber) 100%);
+  border-color: #DC9B30;
+  color: var(--text);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 4px 0 var(--amber-shadow), 0 8px 14px rgba(199, 132, 30, 0.18);
+}
+.btn-amber:hover:not(:disabled) {
+  background: linear-gradient(180deg, #F5B242 0%, var(--amber-hover) 100%);
+  transform: translateY(-1px);
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 5px 0 var(--amber-shadow), 0 10px 18px rgba(199, 132, 30, 0.22);
+}
+.btn-amber:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--amber-shadow);
+}
+
+.btn-danger {
+  background: linear-gradient(180deg, #D96559 0%, var(--danger) 100%);
+  border-color: #B4453A;
+  color: #FFFFFF;
+  box-shadow: var(--bevel-btn), 0 4px 0 var(--danger-shadow);
+}
+.btn-danger:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: var(--bevel-btn), 0 5px 0 var(--danger-shadow);
+}
+.btn-danger:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 var(--danger-shadow);
+}
+
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border-color: transparent;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  border-radius: 10px;
+  box-shadow: none;
+}
+.btn-ghost:hover:not(:disabled) {
+  background: var(--surface);
+  border-color: var(--border);
+  color: var(--text);
+  box-shadow: var(--bevel-top), 0 2px 0 var(--ledge-soft);
+}
+.btn-ghost:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--ledge-soft);
+}
+
+.btn-danger-ghost {
+  background: transparent;
+  color: var(--danger);
+  border-color: transparent;
+  padding: 6px 10px;
+  font-size: 0.8rem;
+  border-radius: 10px;
+  box-shadow: none;
+}
+.btn-danger-ghost:hover:not(:disabled) {
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  box-shadow: 0 2px 0 var(--danger-border);
+}
+.btn-danger-ghost:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--danger-border);
+}
+
+.btn-sm {
+  padding: 7px 12px;
+  font-size: 0.79rem;
+  border-radius: 11px;
+}
+.btn-sm.btn-primary { box-shadow: var(--bevel-btn), 0 3px 0 var(--teal-shadow); }
+.btn-sm.btn-primary:hover:not(:disabled) { box-shadow: var(--bevel-btn), 0 4px 0 var(--teal-shadow); }
+.btn-sm.btn-primary:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--teal-shadow); }
+
+.btn-sm.btn-secondary { box-shadow: var(--bevel-top), 0 3px 0 var(--ledge); }
+.btn-sm.btn-secondary:hover:not(:disabled) { box-shadow: var(--bevel-top), 0 4px 0 var(--ledge-hover); }
+.btn-sm.btn-secondary:active:not(:disabled) { transform: translateY(2px); box-shadow: 0 1px 0 var(--ledge); }
+
+.btn-full {
+  width: 100%;
+  padding: 13px 20px;
+  font-size: 0.96rem;
+  border-radius: 16px;
+}
+.btn-full.btn-primary {
+  box-shadow: var(--bevel-btn), 0 5px 0 var(--teal-shadow), 0 10px 20px rgba(40, 168, 125, 0.24);
+}
+.btn-full.btn-primary:hover:not(:disabled) {
+  box-shadow: var(--bevel-btn), 0 6px 0 var(--teal-shadow), 0 13px 24px rgba(40, 168, 125, 0.28);
+}
+.btn-full.btn-primary:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 1px 0 var(--teal-shadow);
+}
+
+/* ==========================================================================
+   Recessed 3-D Inputs
+   ========================================================================== */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  letter-spacing: 0.02em;
+}
+
+.input {
+  width: 100%;
+  padding: 11px 13px;
+  border-radius: var(--radius-sm);
+  border: 2px solid var(--border);
+  background: var(--surface-soft);
+  box-shadow: var(--well-inset);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.input:focus {
+  border-color: var(--teal);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px rgba(40, 168, 125, 0.16), inset 0 1px 3px rgba(40, 168, 125, 0.08);
+}
+.input::placeholder { color: #B3A99B; font-weight: 600; }
+.input[readonly] {
+  background: var(--surface-muted);
+  color: var(--text-muted);
+  cursor: default;
+  box-shadow: inset 0 2px 3px rgba(61, 53, 46, 0.06);
+}
+.input.mono {
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  font-size: 0.86rem;
+}
+
+/* ==========================================================================
+   Sticky Top Bar (Elevated Shelf)
+   ========================================================================== */
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 2px solid var(--border);
+  box-shadow: 0 4px 0 rgba(213, 204, 185, 0.42), 0 10px 24px rgba(61, 53, 46, 0.05);
+}
+
+.topbar-inner {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 11px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  min-width: 0;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  user-select: none;
+  flex-shrink: 0;
+  transition: transform 0.12s var(--ease-spring);
+}
+.brand:hover { transform: translateY(-1px); }
+
+.brand-mark {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: linear-gradient(180deg, #32BA8C 0%, var(--teal) 100%);
+  border: 1.5px solid var(--teal-border);
+  box-shadow: var(--bevel-btn), 0 3px 0 var(--teal-shadow);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-size: 1.12rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  color: var(--text);
+  line-height: 1.1;
+}
+
+.nav-tabs {
+  display: inline-flex;
+  gap: 5px;
+  background: var(--surface-muted);
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  padding: 4px;
+  box-shadow: var(--well-inset);
+}
+
+.nav-tab {
+  border: 1.5px solid transparent;
+  background: transparent;
+  border-radius: 10px;
+  padding: 6px 14px;
+  font-size: 0.83rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease, box-shadow 0.1s ease, border-color 0.15s ease;
+}
+.nav-tab:hover { color: var(--text); }
+.nav-tab.active {
+  background: var(--surface);
+  color: var(--teal);
+  border-color: var(--border);
+  box-shadow: var(--bevel-top), 0 3px 0 var(--ledge);
+  transform: translateY(-1px);
+}
+.nav-tab.active:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--ledge);
+}
+
+.nav-count {
+  font-size: 0.7rem;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--text-muted);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.nav-tab.active .nav-count {
+  background: var(--teal-soft);
+  border-color: rgba(40, 168, 125, 0.3);
+  color: var(--teal-hover);
+}
+
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.lang-switch {
+  display: inline-flex;
+  gap: 2px;
+  background: var(--surface-muted);
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  padding: 3px;
+  box-shadow: var(--well-inset);
+}
+
+.lang-btn {
+  border: 1.5px solid transparent;
+  background: transparent;
+  padding: 5px 9px;
+  border-radius: 8px;
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+.lang-btn:hover { color: var(--text); }
+.lang-btn.active {
+  background: var(--surface);
+  color: var(--teal);
+  border-color: var(--border);
+  box-shadow: var(--bevel-top), 0 2px 0 var(--ledge);
+}
+
+.wallet-badge {
+  display: none;
+  align-items: center;
+  gap: 7px;
+  border: 2px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 0.79rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--bevel-top), 0 3px 0 var(--ledge);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+.wallet-badge.visible { display: inline-flex; }
+.wallet-badge:hover {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+  transform: translateY(-1px);
+  box-shadow: var(--bevel-top), 0 4px 0 rgba(40, 168, 125, 0.35);
+}
+.wallet-badge:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--ledge);
+}
+.wallet-badge.pass-active {
+  border-color: rgba(40, 168, 125, 0.45);
+  background: var(--teal-soft);
+  color: var(--teal-hover);
+  box-shadow: var(--bevel-top), 0 3px 0 rgba(40, 168, 125, 0.32);
+}
+.wallet-badge.pass-ready {
+  border-color: var(--amber-border);
+  background: var(--amber-soft);
+  color: var(--amber-text);
+  box-shadow: var(--bevel-top), 0 3px 0 var(--amber-border);
+}
+.wallet-badge-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--teal);
+  flex-shrink: 0;
+  box-shadow: 0 0 0 2px rgba(40, 168, 125, 0.2);
+}
+.wallet-badge.empty .wallet-badge-dot { background: #C2B8AA; box-shadow: none; }
+.wallet-badge.pass-ready .wallet-badge-dot { background: #D1942A; box-shadow: 0 0 0 2px rgba(209, 148, 42, 0.25); }
+
+.account-chip {
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px 4px 4px;
+  border-radius: 999px;
+  border: 2px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+  box-shadow: var(--bevel-top), 0 3px 0 var(--ledge);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.15s ease;
+}
+.account-chip.visible { display: inline-flex; }
+.account-chip:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--bevel-top), 0 4px 0 var(--ledge-hover);
+}
+.account-chip:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--ledge);
+}
+
+.avatar {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: linear-gradient(180deg, var(--surface-soft) 0%, var(--surface-muted) 100%);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 0 2px 0 var(--ledge-soft);
+  color: var(--text);
+  font-size: 0.74rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+
+.account-chip-name {
+  font-size: 0.79rem;
+  font-weight: 800;
+  max-width: 108px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding-right: 4px;
+}
+
+/* ==========================================================================
+   Page Views & Enhanced Layouts
+   ========================================================================== */
+
+.page-view { display: none; }
+.page-view.active { display: block; }
+
+.store-layout {
+  max-width: 1480px;
+  margin: 0 auto;
+  padding: 22px 22px 104px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 412px;
+  gap: 24px;
+  align-items: start;
+}
+
+.page-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 26px 22px 104px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ==========================================================================
+   Catalog Column & 3-D Item Tiles
+   ========================================================================== */
+
+.catalog-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.catalog-controls {
+  padding: 16px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.search-bar-row {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.search-box {
+  position: relative;
+  flex: 1;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+}
+
+.search-box svg {
+  position: absolute;
+  left: 14px;
+  color: var(--text-muted);
+  pointer-events: none;
+}
+
+.search-input {
+  width: 100%;
+  padding: 11px 38px 11px 42px;
+  border-radius: 14px;
+  border: 2px solid var(--border);
+  background: var(--surface-soft);
+  box-shadow: var(--well-inset);
+  font-size: 0.92rem;
+  font-weight: 700;
+  outline: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+.search-input:focus {
+  border-color: var(--teal);
+  background: var(--surface);
+  box-shadow: 0 0 0 3px rgba(40, 168, 125, 0.16), inset 0 1px 3px rgba(40, 168, 125, 0.08);
+}
+
+.search-clear {
+  position: absolute;
+  right: 9px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-weight: 800;
+  cursor: pointer;
+  display: none;
+  place-items: center;
+  line-height: 1;
+  box-shadow: 0 2px 0 var(--ledge-soft);
+}
+.search-clear:hover { color: var(--text); background: var(--surface-muted); }
+.search-clear.visible { display: grid; }
+
+.segmented {
+  display: inline-flex;
+  gap: 3px;
+  background: var(--surface-muted);
+  border: 2px solid var(--border);
+  border-radius: 13px;
+  padding: 3px;
+  flex-shrink: 0;
+  box-shadow: var(--well-inset);
+}
+
+.seg-btn {
+  border: 1.5px solid transparent;
+  background: transparent;
+  padding: 7px 13px;
+  border-radius: 9px;
+  font-size: 0.79rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+.seg-btn:hover { color: var(--text); }
+.seg-btn.active {
+  background: linear-gradient(180deg, #32BA8C 0%, var(--teal) 100%);
+  border-color: var(--teal-border);
+  color: #FFFFFF;
+  box-shadow: var(--bevel-btn), 0 3px 0 var(--teal-shadow);
+  transform: translateY(-1px);
+}
+.seg-btn.active:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--teal-shadow);
+}
+
+.chips-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding-bottom: 3px;
+}
+
+.cat-pill {
+  border: 2px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.79rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: var(--bevel-top), 0 3px 0 var(--ledge);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.cat-pill:hover {
+  color: var(--text);
+  background: var(--surface-soft);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+  box-shadow: var(--bevel-top), 0 4px 0 var(--ledge-hover);
+}
+.cat-pill:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--ledge);
+}
+.cat-pill.active {
+  background: linear-gradient(180deg, #32BA8C 0%, var(--teal) 100%);
+  border-color: var(--teal-border);
+  color: #FFFFFF;
+  box-shadow: var(--bevel-btn), 0 3px 0 var(--teal-shadow);
+}
+.cat-pill.active:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--bevel-btn), 0 4px 0 var(--teal-shadow);
+}
+.cat-pill.active:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 var(--teal-shadow);
+}
+
+.catalog-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 2px 4px;
+  font-size: 0.79rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+}
+
+.quick-tags {
+  display: flex;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+
+.quick-tag {
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  border-radius: 8px;
+  padding: 3px 9px;
+  font-size: 0.73rem;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--ledge-soft);
+  transition: all 0.1s ease;
+}
+.quick-tag:hover {
+  color: var(--teal-hover);
+  background: var(--teal-soft);
+  border-color: rgba(40, 168, 125, 0.4);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 rgba(40, 168, 125, 0.25);
+}
+.quick-tag:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--ledge-soft);
+}
+
+/* Collectible 3-D Item Cards */
+.items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(154px, 1fr));
+  gap: 15px;
+  padding-bottom: 6px;
+}
+
+.item-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF7 100%);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--bevel-top), 0 5px 0 var(--ledge), 0 9px 18px rgba(61, 53, 46, 0.05);
+  padding: 13px 11px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 7px;
+  cursor: pointer;
+  position: relative;
+  transition: border-color 0.14s ease, transform 0.12s var(--ease-spring), box-shadow 0.12s var(--ease-spring);
+}
+.item-card:hover {
+  border-color: var(--teal);
+  transform: translateY(-3px);
+  box-shadow: var(--bevel-top), 0 8px 0 rgba(40, 168, 125, 0.34), 0 16px 26px rgba(61, 53, 46, 0.09);
+}
+.item-card:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(40, 168, 125, 0.4);
+}
+
+.item-info-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border);
+  background: var(--surface);
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 800;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0.68;
+  box-shadow: 0 2px 0 var(--ledge-soft);
+  transition: opacity 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  z-index: 2;
+}
+.item-card:hover .item-info-btn,
+.item-info-btn:focus { opacity: 1; }
+.item-info-btn:hover {
+  color: var(--teal);
+  border-color: var(--teal);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 rgba(40, 168, 125, 0.25);
+}
+
+.item-thumb {
+  width: 86px;
+  height: 86px;
+  border-radius: 14px;
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  box-shadow: inset 0 2px 4px rgba(61, 53, 46, 0.055);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.item-card:hover .item-thumb {
+  background: var(--teal-soft);
+  border-color: rgba(40, 168, 125, 0.28);
+}
+
+.item-thumb img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  display: block;
+  transition: transform 0.16s var(--ease-spring);
+}
+.item-card:hover .item-thumb img {
+  transform: scale(1.07);
+}
+
+.item-name {
+  font-size: 0.84rem;
+  font-weight: 800;
+  line-height: 1.28;
+  color: var(--text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.56em;
+  width: 100%;
+}
+
+.item-hex {
+  font-family: var(--font-mono);
+  font-size: 0.67rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  border-radius: 7px;
+  padding: 1px 7px;
+  line-height: 1.45;
+  box-shadow: 0 1px 0 var(--ledge-soft);
+}
+
+.variant-dots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 5px;
+  min-height: 15px;
+  margin-top: 2px;
+}
+
+.variant-dot {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(61, 53, 46, 0.22);
+  box-shadow: 0 1.5px 0 rgba(61, 53, 46, 0.15);
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.1s ease;
+}
+.variant-dot:hover { transform: scale(1.22); }
+.variant-dot.active {
+  border-color: var(--text);
+  box-shadow: 0 0 0 1.5px #FFFFFF, 0 0 0 3.5px var(--teal);
+  transform: scale(1.08);
+}
+
+.variant-more {
+  border: 1px solid var(--border-strong);
+  background: var(--surface-muted);
+  color: var(--text-muted);
+  border-radius: 999px;
+  padding: 0 6px;
+  height: 13px;
+  font-size: 0.6rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  box-shadow: 0 1px 0 var(--ledge-soft);
+}
+
+.load-more-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0 6px;
+}
+
+/* ==========================================================================
+   Right Sticky Panel: Pocket + Dispatch (3-D Stacked Boxes)
+   ========================================================================== */
+
+.side-col {
+  position: sticky;
+  top: 80px;
+  max-height: calc(100vh - 98px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 2px 4px 12px 2px; /* prevents 3-D ledge clipping */
+}
+
+.pocket-card {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.pocket-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.pocket-title {
+  font-size: 1rem;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.count-pill {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 800;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  color: var(--text);
+  box-shadow: 0 2px 0 var(--ledge-soft);
+  font-variant-numeric: tabular-nums;
+}
+
+.pocket-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Recessed tray so filled 3-D slots physically pop out */
+.pocket-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+  background: var(--surface-soft);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 10px;
+  box-shadow: inset 0 3px 6px rgba(61, 53, 46, 0.085);
+}
+
+.pocket-slot {
+  aspect-ratio: 1 / 1;
+  border-radius: 9px;
+  background: var(--surface-muted);
+  border: 1.5px solid rgba(214, 206, 192, 0.45);
+  box-shadow: inset 0 1px 2px rgba(61, 53, 46, 0.06);
+  display: grid;
+  place-items: center;
+  padding: 2px;
+}
+
+.pocket-slot.filled {
+  background: linear-gradient(180deg, #FFFFFF 0%, #FDFBF7 100%);
+  border: 1.5px solid var(--border-strong);
+  box-shadow: var(--bevel-top), 0 3px 0 var(--ledge);
+  cursor: pointer;
+  transition: border-color 0.12s ease, background-color 0.12s ease, transform 0.1s ease, box-shadow 0.1s ease;
+}
+.pocket-slot.filled:hover {
+  border-color: var(--danger-border);
+  background: var(--danger-soft);
+  transform: translateY(-2px);
+  box-shadow: var(--bevel-top), 0 4px 0 var(--danger-border);
+}
+.pocket-slot.filled:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--danger-border);
+}
+.pocket-slot img {
+  width: 88%;
+  height: 88%;
+  object-fit: contain;
+  display: block;
+}
+
+.pocket-slot.bounce { animation: slotPop 0.24s var(--ease-spring); }
+
+/* Dispatch Card */
+.dispatch-card {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+}
+
+.dispatch-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.dispatch-title {
+  font-size: 1rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.summary-strip {
+  background: var(--surface-soft);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  font-size: 0.81rem;
+  font-weight: 800;
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  box-shadow: var(--bevel-top), 0 3px 0 var(--ledge-soft);
+}
+
+.summary-strip.warn {
+  background: var(--amber-soft);
+  border-color: var(--amber-border);
+  color: var(--amber-text);
+  box-shadow: var(--bevel-top), 0 3px 0 var(--amber-border);
+}
+
+.summary-strip.error {
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger);
+  box-shadow: var(--bevel-top), 0 3px 0 var(--danger-border);
+}
+
+.summary-strip.pass {
+  background: var(--teal-soft);
+  border-color: rgba(40, 168, 125, 0.38);
+  color: var(--teal-hover);
+  box-shadow: var(--bevel-top), 0 3px 0 rgba(40, 168, 125, 0.28);
+}
+
+.summary-sep { color: var(--border-strong); margin: 0 4px; }
+
+.checkout-hint {
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.checkout-hint a,
+.text-link {
+  border: none;
+  background: none;
+  padding: 0;
+  color: var(--teal);
+  font-weight: 800;
+  font-size: inherit;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.checkout-hint a:hover,
+.text-link:hover { color: var(--teal-hover); }
+
+/* Optional 3-D Queue Wait Counter Box (ready to drop into checkout or purchases) */
+.queue-wait-box {
+  background: linear-gradient(135deg, #FFFFFF 0%, var(--amber-soft) 100%);
+  border: 2px solid var(--amber-border);
+  border-radius: var(--radius-md);
+  padding: 13px 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  box-shadow: var(--bevel-top), 0 4px 0 var(--amber-border);
+}
+.queue-wait-info {
+  min-width: 0;
+}
+.queue-wait-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--amber-text);
+}
+.queue-wait-sub {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+.queue-wait-count {
+  min-width: 52px;
+  height: 52px;
+  border-radius: 15px;
+  background: linear-gradient(180deg, #F8BC57 0%, var(--amber) 100%);
+  border: 2px solid #DC9B30;
+  box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.35), 0 4px 0 var(--amber-shadow);
+  display: grid;
+  place-items: center;
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+/* Order Status Response */
+.status-box {
+  display: none;
+  flex-direction: column;
+  gap: 10px;
+  padding: 13px 14px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border);
+  background: var(--surface-soft);
+  box-shadow: var(--bevel-top), 0 4px 0 var(--ledge-soft);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+.status-box.visible { display: flex; }
+.status-box.success {
+  background: var(--teal-soft);
+  border-color: rgba(40, 168, 125, 0.4);
+  box-shadow: var(--bevel-top), 0 4px 0 rgba(40, 168, 125, 0.28);
+}
+.status-box.error {
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
+  color: var(--danger);
+  box-shadow: var(--bevel-top), 0 4px 0 var(--danger-border);
+}
+.status-box.warn {
+  background: var(--amber-soft);
+  border-color: var(--amber-border);
+  color: var(--amber-text);
+  box-shadow: var(--bevel-top), 0 4px 0 var(--amber-border);
+}
+
+.dodo-panel {
+  background: var(--surface);
+  border: 2px dashed var(--teal);
+  border-radius: var(--radius-sm);
+  padding: 14px 12px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 4px 0 rgba(40, 168, 125, 0.2);
+}
+
+.dodo-code {
+  font-family: var(--font-mono);
+  font-size: 1.72rem;
+  font-weight: 800;
+  letter-spacing: 0.22em;
+  padding-left: 0.22em;
+  color: var(--teal);
+  text-shadow: 0 1px 0 rgba(26, 125, 92, 0.14);
+}
+
+/* ==========================================================================
+   Account & Wallet Page (Enhanced 3-D Hero Layout)
+   ========================================================================== */
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.page-title {
+  font-size: 1.45rem;
+  font-weight: 800;
+  margin: 0;
+  letter-spacing: -0.025em;
+}
+
+.wallet-hero {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FCF9F2 100%);
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 24px;
+  align-items: center;
+}
+
+.wallet-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.wallet-balance-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+
+.wallet-balance-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.wallet-balance-num {
+  font-size: 2.35rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.wallet-balance-unit {
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.pass-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  width: fit-content;
+  border: 2px solid transparent;
+}
+.pass-chip.active {
+  background: var(--teal-soft);
+  color: var(--teal-hover);
+  border-color: rgba(40, 168, 125, 0.4);
+  box-shadow: var(--bevel-top), 0 3px 0 rgba(40, 168, 125, 0.25);
+}
+.pass-chip.ready {
+  background: var(--amber-soft);
+  color: var(--amber-text);
+  border-color: var(--amber-border);
+  box-shadow: var(--bevel-top), 0 3px 0 var(--amber-border);
+}
+.pass-chip.none {
+  background: var(--surface-soft);
+  color: var(--text-muted);
+  border-color: var(--border);
+  box-shadow: 0 2px 0 var(--ledge-soft);
+}
+
+.redeem-box {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  box-shadow: var(--bevel-top), 0 4px 0 var(--ledge-soft);
+}
+
+.redeem-title {
+  font-size: 0.94rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.redeem-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.redeem-feedback {
+  display: none;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+}
+.redeem-feedback.visible { display: block; }
+.redeem-feedback.ok {
+  background: var(--teal-soft);
+  color: var(--teal-hover);
+  border-color: rgba(40, 168, 125, 0.35);
+  box-shadow: 0 2px 0 rgba(40, 168, 125, 0.2);
+}
+.redeem-feedback.err {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: var(--danger-border);
+  box-shadow: 0 2px 0 var(--danger-border);
+}
+
+.account-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-items: start;
+}
+
+.panel {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.panel-title {
+  font-size: 1.04rem;
+  font-weight: 800;
+  margin: 0;
+}
+
+.span-2 { grid-column: span 2; }
+
+.ledger-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-height: 280px;
+  overflow-y: auto;
+  padding: 2px 4px 6px 2px;
+}
+
+.ledger-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  font-size: 0.82rem;
+  font-weight: 700;
+  box-shadow: var(--bevel-top), 0 2px 0 var(--ledge-soft);
+}
+
+.ledger-delta {
+  font-family: var(--font-mono);
+  font-weight: 800;
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+.ledger-delta.plus { color: var(--teal-hover); }
+.ledger-delta.minus { color: var(--text-muted); }
+
+/* ==========================================================================
+   Orders / Purchases Page (3-D KPI & Ticket Cards)
+   ========================================================================== */
+
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  padding-bottom: 4px;
+}
+
+.kpi-card {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform 0.12s var(--ease-spring), box-shadow 0.12s var(--ease-spring);
+}
+.kpi-card:hover {
+  transform: translateY(-2px);
+}
+.kpi-card:nth-child(1) {
+  background: linear-gradient(135deg, #FFFFFF 0%, var(--teal-soft) 100%);
+  border-color: rgba(40, 168, 125, 0.35);
+  box-shadow: var(--bevel-top), 0 6px 0 rgba(40, 168, 125, 0.24), 0 12px 24px rgba(61, 53, 46, 0.055);
+}
+.kpi-card:nth-child(3) {
+  background: linear-gradient(135deg, #FFFFFF 0%, var(--amber-soft) 100%);
+  border-color: var(--amber-border);
+  box-shadow: var(--bevel-top), 0 6px 0 var(--amber-border), 0 12px 24px rgba(61, 53, 46, 0.055);
+}
+
+.kpi-label {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.kpi-val {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  padding-bottom: 6px;
+}
+
+.order-card {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: transform 0.12s var(--ease-spring), box-shadow 0.12s var(--ease-spring), border-color 0.15s ease;
+}
+.order-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+  box-shadow: var(--bevel-top), 0 8px 0 var(--ledge-hover), 0 16px 28px rgba(61, 53, 46, 0.08);
+}
+
+.order-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.order-id {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 800;
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  padding: 3px 9px;
+  border-radius: 8px;
+  box-shadow: 0 2px 0 var(--ledge-soft);
+}
+
+.badge {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  border: 1.5px solid transparent;
+}
+.badge.queued {
+  background: var(--teal-soft);
+  color: var(--teal-hover);
+  border-color: rgba(40, 168, 125, 0.35);
+  box-shadow: 0 2px 0 rgba(40, 168, 125, 0.22);
+}
+.badge.processing {
+  background: var(--blue-soft);
+  color: var(--blue-shadow);
+  border-color: var(--blue-border);
+  box-shadow: 0 2px 0 var(--blue-border);
+}
+.badge.delivered {
+  background: var(--surface-muted);
+  color: var(--text);
+  border-color: var(--border-strong);
+  box-shadow: 0 2px 0 var(--ledge-soft);
+}
+.badge.pending_offline {
+  background: var(--amber-soft);
+  color: var(--amber-text);
+  border-color: var(--amber-border);
+  box-shadow: 0 2px 0 var(--amber-border);
+}
+
+.order-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  background: var(--surface-soft);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  font-size: 0.81rem;
+  box-shadow: var(--well-inset);
+}
+
+.order-k {
+  font-size: 0.69rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.order-v { font-weight: 800; }
+
+.order-strip {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.order-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--surface-soft) 100%);
+  border: 1.5px solid var(--border);
+  box-shadow: var(--bevel-top), 0 3px 0 var(--ledge-soft);
+  display: grid;
+  place-items: center;
+  position: relative;
+  flex-shrink: 0;
+  transition: transform 0.1s ease;
+}
+.order-thumb:hover { transform: translateY(-2px); }
+.order-thumb img { width: 34px; height: 34px; object-fit: contain; }
+.order-thumb-qty {
+  position: absolute;
+  bottom: -5px;
+  right: -5px;
+  background: var(--text);
+  color: #FFFFFF;
+  font-size: 0.6rem;
+  font-weight: 800;
+  padding: 1px 5px;
+  border-radius: 999px;
+  line-height: 1.3;
+  box-shadow: 0 2px 0 rgba(38, 32, 27, 0.35);
+}
+
+.order-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   Empty / Loading State
+   ========================================================================== */
+
+.state-box {
+  padding: 52px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  color: var(--text-muted);
+  font-weight: 800;
+  font-size: 0.92rem;
+}
+
+.spinner {
+  width: 28px;
+  height: 28px;
+  border: 3.5px solid var(--border);
+  border-top-color: var(--teal);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* ==========================================================================
+   Overlays, Language Gate, Auth Gate & Detail Modal
+   ========================================================================== */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(246, 243, 235, 0.94);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  transition: opacity 0.2s ease, visibility 0.2s ease;
+}
+.overlay.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+.overlay.lang-gate { z-index: 1000; }
+.overlay.auth-gate { z-index: 990; }
+.overlay.detail-modal { z-index: 950; background: rgba(61, 53, 46, 0.42); }
+
+.lang-card {
+  width: 100%;
+  max-width: 500px;
+  padding: 36px 28px 30px;
+  text-align: center;
+  box-shadow: var(--bevel-top), 0 8px 0 var(--ledge), 0 24px 50px rgba(61, 53, 46, 0.16);
+  animation: modalPop 0.28s var(--ease-spring);
+}
+
+.lang-mark {
+  width: 54px;
+  height: 54px;
+  border-radius: 17px;
+  background: linear-gradient(180deg, #32BA8C 0%, var(--teal) 100%);
+  border: 2px solid var(--teal-border);
+  box-shadow: var(--bevel-btn), 0 5px 0 var(--teal-shadow);
+  margin: 0 auto 16px;
+  display: grid;
+  place-items: center;
+}
+
+.lang-title {
+  font-size: 1.48rem;
+  font-weight: 800;
+  margin: 0 0 5px;
+  letter-spacing: -0.025em;
+}
+.lang-sub {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin: 0 0 24px;
+  font-weight: 700;
+}
+
+.lang-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.lang-tile {
+  padding: 18px 10px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border);
+  background: linear-gradient(180deg, #FFFFFF 0%, var(--surface-soft) 100%);
+  box-shadow: var(--bevel-top), 0 5px 0 var(--ledge);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  transition: border-color 0.14s ease, background-color 0.14s ease, transform 0.1s var(--ease-spring), box-shadow 0.1s var(--ease-spring);
+}
+.lang-tile:hover {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+  transform: translateY(-2px);
+  box-shadow: var(--bevel-top), 0 7px 0 rgba(40, 168, 125, 0.32);
+}
+.lang-tile:active {
+  transform: translateY(3px);
+  box-shadow: 0 2px 0 rgba(40, 168, 125, 0.38);
+}
+.lang-tile strong { font-size: 1.04rem; font-weight: 800; }
+.lang-tile span { font-size: 0.72rem; color: var(--text-muted); font-weight: 700; }
+
+.auth-card {
+  width: 100%;
+  max-width: 440px;
+  max-height: 92vh;
+  overflow-y: auto;
+  padding: 28px 26px 24px;
+  box-shadow: var(--bevel-top), 0 8px 0 var(--ledge), 0 24px 50px rgba(61, 53, 46, 0.16);
+  animation: modalPop 0.28s var(--ease-spring);
+}
+
+.auth-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.auth-brand { display: flex; align-items: center; gap: 11px; }
+.auth-title { font-size: 1.2rem; font-weight: 800; margin: 0; line-height: 1.2; }
+
+.auth-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+  background: var(--surface-muted);
+  border: 2px solid var(--border);
+  border-radius: 13px;
+  padding: 4px;
+  margin-bottom: 16px;
+  box-shadow: var(--well-inset);
+}
+
+.auth-tab {
+  border: 1.5px solid transparent;
+  background: transparent;
+  border-radius: 9px;
+  padding: 8px;
+  font-size: 0.87rem;
+  font-weight: 800;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all 0.12s ease;
+}
+.auth-tab:hover { color: var(--text); }
+.auth-tab.active {
+  background: var(--surface);
+  color: var(--teal);
+  border-color: var(--border);
+  box-shadow: var(--bevel-top), 0 3px 0 var(--ledge);
+}
+
+.form-stack { display: flex; flex-direction: column; gap: 12px; }
+.form-stack.hidden { display: none; }
+
+.auth-alert {
+  display: none;
+  padding: 10px 12px;
+  border-radius: 11px;
+  font-size: 0.81rem;
+  font-weight: 800;
+  margin-bottom: 13px;
+  background: var(--danger-soft);
+  border: 2px solid var(--danger-border);
+  color: var(--danger);
+  box-shadow: 0 3px 0 var(--danger-border);
+}
+.auth-alert.visible { display: block; }
+
+.remember-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.81rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.remember-row input { width: 16px; height: 16px; accent-color: var(--teal); cursor: pointer; }
+
+/* Detail Modal */
+.detail-card {
+  width: 100%;
+  max-width: 500px;
+  max-height: 88vh;
+  overflow-y: auto;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  box-shadow: var(--bevel-top), 0 8px 0 var(--ledge), 0 24px 50px rgba(61, 53, 46, 0.24);
+  animation: modalPop 0.24s var(--ease-spring);
+}
+
+.detail-top { display: flex; gap: 16px; align-items: center; }
+.detail-img-box {
+  width: 104px;
+  height: 104px;
+  border-radius: var(--radius-md);
+  background: var(--surface-soft);
+  border: 2px solid var(--border);
+  box-shadow: var(--well-inset);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+}
+.detail-img-box img { width: 82px; height: 82px; object-fit: contain; }
+
+.detail-variants {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(88px, 1fr));
+  gap: 8px;
+  max-height: 215px;
+  overflow-y: auto;
+  padding: 2px 4px 6px 2px;
+}
+
+.detail-var {
+  border: 2px solid var(--border);
+  background: var(--surface-soft);
+  border-radius: 12px;
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  font-size: 0.69rem;
+  font-weight: 800;
+  text-align: center;
+  box-shadow: var(--bevel-top), 0 3px 0 var(--ledge-soft);
+  transition: transform 0.1s ease, box-shadow 0.1s ease, border-color 0.12s ease, background-color 0.12s ease;
+}
+.detail-var:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-strong);
+  box-shadow: var(--bevel-top), 0 4px 0 var(--ledge);
+}
+.detail-var.active {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+  box-shadow: var(--bevel-top), 0 3px 0 rgba(40, 168, 125, 0.35);
+}
+.detail-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid rgba(61, 53, 46, 0.22);
+  box-shadow: 0 2px 0 rgba(61, 53, 46, 0.14);
+}
+
+.detail-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+
+/* ==========================================================================
+   Mobile Drawer, Connection Output & Toast
+   ========================================================================== */
+
+.mobile-bar {
+  display: none;
+  position: fixed;
+  left: 14px;
+  right: 14px;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 60;
+}
+
+.mobile-bar-btn {
+  width: 100%;
+  justify-content: space-between;
+  padding: 14px 20px;
+  border-radius: 18px;
+  box-shadow: var(--bevel-btn), 0 5px 0 var(--teal-shadow), 0 12px 26px rgba(40, 168, 125, 0.3);
+}
+
+.drawer-backdrop {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(61, 53, 46, 0.4);
+  backdrop-filter: blur(2px);
+  z-index: 70;
+}
+
+.drawer-close {
+  display: none;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text);
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  font-weight: 800;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--ledge);
+}
+.drawer-close:active {
+  transform: translateY(1px);
+  box-shadow: 0 1px 0 var(--ledge);
+}
+
+/* Conn status pill */
+.conn-out {
+  display: none;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+}
+.conn-out.visible { display: block; }
+.conn-out.ok {
+  background: var(--teal-soft);
+  color: var(--teal-hover);
+  border-color: rgba(40, 168, 125, 0.35);
+  box-shadow: 0 2px 0 rgba(40, 168, 125, 0.2);
+}
+.conn-out.fail {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: var(--danger-border);
+  box-shadow: 0 2px 0 var(--danger-border);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%) translateY(-14px);
+  background: var(--text);
+  color: #FFFFFF;
+  border: 2px solid #2A231E;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.83rem;
+  font-weight: 800;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 1200;
+  transition: opacity 0.18s ease, transform 0.2s var(--ease-spring);
+  box-shadow: 0 4px 0 #26201B, 0 10px 24px rgba(61, 53, 46, 0.24);
+  max-width: calc(100vw - 24px);
+  text-align: center;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ==========================================================================
+   Keyframes & Motion
+   ========================================================================== */
+
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes slotPop {
+  0% { transform: scale(0.74); }
+  65% { transform: scale(1.1); }
+  100% { transform: scale(1); }
+}
+@keyframes modalPop {
+  0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ==========================================================================
+   Responsive Breakpoints
+   ========================================================================== */
+
+@media (min-width: 1280px) {
+  .items-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 1120px) and (min-width: 1024px) {
+  .store-layout {
+    grid-template-columns: minmax(0, 1fr) 368px;
+    gap: 18px;
+    padding: 18px 16px 96px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .store-layout {
+    grid-template-columns: 1fr;
+    padding: 16px 14px 104px;
+  }
+  .side-col {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 80;
+    max-height: 86vh;
+    background-color: var(--bg);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Ccircle cx='16' cy='16' r='3' fill='%23E7DFCE'/%3E%3Ccircle cx='56' cy='56' r='3' fill='%23E7DFCE'/%3E%3C/svg%3E");
+    border-radius: 26px 26px 0 0;
+    padding: 16px 14px max(24px, env(safe-area-inset-bottom));
+    border-top: 3px solid var(--border-strong);
+    box-shadow: 0 -12px 32px rgba(61, 53, 46, 0.18);
+    transform: translateY(105%);
+    transition: transform 0.26s var(--ease-spring);
+  }
+  .side-col.open { transform: translateY(0); }
+  .drawer-backdrop.open { display: block; }
+  .drawer-close { display: grid; place-items: center; }
+  .mobile-bar.store-only { display: block; }
+  .wallet-hero { grid-template-columns: 1fr; gap: 18px; padding: 20px; }
+  .account-grid { grid-template-columns: 1fr; }
+  .span-2 { grid-column: span 1; }
+}
+
+@media (max-width: 720px) {
+  .topbar-inner { padding: 10px 12px; flex-wrap: wrap; gap: 9px; }
+  .topbar-left { width: 100%; justify-content: space-between; gap: 10px; }
+  .topbar-right { width: 100%; justify-content: space-between; gap: 8px; }
+  .account-chip-name { max-width: 76px; }
+  .page-wrap { padding: 18px 14px 104px; gap: 16px; }
+  .items-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .field-row { grid-template-columns: 1fr; }
+  .redeem-row { flex-direction: column; }
+  .lang-grid { grid-template-columns: 1fr; }
+  .detail-actions { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 540px) {
+  .kpi-row { grid-template-columns: 1fr; gap: 12px; }
+  .nav-tab { padding: 6px 10px; font-size: 0.78rem; }
+  .wallet-balance-num { font-size: 2rem; }
+}
+
+@media (max-width: 420px) {
+  .pocket-grid { gap: 4px; padding: 7px; }
+  .pocket-slot { border-radius: 7px; }
+  .pocket-card, .dispatch-card { padding: 14px; }
+  .items-grid { gap: 10px; }
+  .item-card { padding: 11px 9px 10px; }
+  .item-thumb { width: 74px; height: 74px; }
+  .item-thumb img { width: 58px; height: 58px; }
+}
+  </style>
+</head>
+<body class="modal-open">
+  <!-- Language Selection Gate (shown once if no saved preference) -->
+  <div id="lang-gate" class="overlay lang-gate" role="dialog" aria-modal="true" aria-labelledby="lang-title">
+    <div class="card lang-card">
+      <div class="lang-mark" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="#FFFFFF">
+          <path d="M17.5 4C13 4 9 7.1 7.6 11.2c-.3.8-.5 1.7-.5 2.6-1.4-.2-2.6.8-2.6 2.2 0 1.2 1 2.2 2.2 2.2.8 0 1.6-.5 1.9-1.2 1.2.6 2.6 1 4.1 1 4.8 0 8.8-3.8 8.8-8.8V4h-4zm-6.1 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
+        </svg>
+      </div>
+      <h1 id="lang-title" class="lang-title">CrossingMart · 動森便利店</h1>
+      <p class="lang-sub">Select Language · 選擇語言 · 言語を選択</p>
+      <div class="lang-grid">
+        <button type="button" class="lang-tile" data-select-lang="zh">
+          <strong>中文</strong>
+          <span>動森便利店</span>
+        </button>
+        <button type="button" class="lang-tile" data-select-lang="en">
+          <strong>English</strong>
+          <span>CrossingMart</span>
+        </button>
+        <button type="button" class="lang-tile" data-select-lang="ja">
+          <strong>日本語</strong>
+          <span>たぬき便</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Auth Gate -->
+  <div id="auth-gate" class="overlay auth-gate hidden" role="dialog" aria-modal="true" aria-labelledby="auth-title">
+    <div class="card auth-card">
+      <div class="auth-header">
+        <div class="auth-brand">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF">
+              <path d="M17.5 4C13 4 9 7.1 7.6 11.2c-.3.8-.5 1.7-.5 2.6-1.4-.2-2.6.8-2.6 2.2 0 1.2 1 2.2 2.2 2.2.8 0 1.6-.5 1.9-1.2 1.2.6 2.6 1 4.1 1 4.8 0 8.8-3.8 8.8-8.8V4h-4zm-6.1 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
+            </svg>
+          </div>
+          <h2 id="auth-title" class="auth-title" data-i18n="appTitle">CrossingMart</h2>
+        </div>
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-switch-lang="zh">中文</button>
+          <button type="button" class="lang-btn" data-switch-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-switch-lang="ja">日本語</button>
+        </div>
+      </div>
+
+      <div class="auth-tabs" role="tablist">
+        <button type="button" id="tab-login" class="auth-tab active" data-auth-tab="login" data-i18n="tabLogin">Log In</button>
+        <button type="button" id="tab-signup" class="auth-tab" data-auth-tab="signup" data-i18n="tabSignup">Sign Up</button>
+      </div>
+
+      <div id="auth-alert" class="auth-alert" role="alert"></div>
+
+      <form id="login-form" class="form-stack" novalidate>
+        <div class="field">
+          <label class="label" for="login-identifier" data-i18n="loginIdLabel">Username or Email</label>
+          <input type="text" id="login-identifier" class="input" autocomplete="username" required />
+        </div>
+        <div class="field">
+          <label class="label" for="login-password" data-i18n="passwordLabel">Password</label>
+          <input type="password" id="login-password" class="input" autocomplete="current-password" required />
+        </div>
+        <label class="remember-row">
+          <input type="checkbox" id="login-remember" checked />
+          <span data-i18n="rememberMe">Keep me signed in</span>
+        </label>
+        <button type="submit" id="login-submit" class="btn btn-primary btn-full" data-i18n="loginSubmit">Log In</button>
+      </form>
+
+      <form id="signup-form" class="form-stack hidden" novalidate>
+        <div class="field">
+          <label class="label" for="signup-username" data-i18n="usernameLabel">Username</label>
+          <input type="text" id="signup-username" class="input" autocomplete="username" maxlength="24" required />
+        </div>
+        <div class="field">
+          <label class="label" for="signup-email" data-i18n="emailLabel">Email</label>
+          <input type="email" id="signup-email" class="input" autocomplete="email" required />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label class="label" for="signup-password" data-i18n="passwordLabel">Password</label>
+            <input type="password" id="signup-password" class="input" autocomplete="new-password" minlength="8" required />
+          </div>
+          <div class="field">
+            <label class="label" for="signup-confirm" data-i18n="confirmPwLabel">Confirm</label>
+            <input type="password" id="signup-confirm" class="input" autocomplete="new-password" minlength="8" required />
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label class="label" for="signup-player" data-i18n="optionalPlayerLabel">In-Game Name</label>
+            <input type="text" id="signup-player" class="input" maxlength="20" />
+          </div>
+          <div class="field">
+            <label class="label" for="signup-island" data-i18n="optionalIslandLabel">Island Name</label>
+            <input type="text" id="signup-island" class="input" maxlength="20" />
+          </div>
+        </div>
+        <label class="remember-row">
+          <input type="checkbox" id="signup-remember" checked />
+          <span data-i18n="rememberMe">Keep me signed in</span>
+        </label>
+        <button type="submit" id="signup-submit" class="btn btn-primary btn-full" data-i18n="signupSubmit">Create Account</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Item Detail Modal -->
+  <div id="detail-modal" class="overlay detail-modal hidden" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="card detail-card" id="detail-card-inner"></div>
+  </div>
+
+  <!-- Sticky Top Bar -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="topbar-left">
+        <div class="brand" id="brand-home">
+          <div class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFFFFF">
+              <path d="M17.5 4C13 4 9 7.1 7.6 11.2c-.3.8-.5 1.7-.5 2.6-1.4-.2-2.6.8-2.6 2.2 0 1.2 1 2.2 2.2 2.2.8 0 1.6-.5 1.9-1.2 1.2.6 2.6 1 4.1 1 4.8 0 8.8-3.8 8.8-8.8V4h-4zm-6.1 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
+            </svg>
+          </div>
+          <span class="brand-name" data-i18n="appTitle">CrossingMart</span>
+        </div>
+
+        <nav class="nav-tabs" aria-label="Primary">
+          <button type="button" class="nav-tab active" data-page="store" data-i18n="navStore">Store</button>
+          <button type="button" class="nav-tab" data-page="purchases">
+            <span data-i18n="navPurchases">Orders</span>
+            <span class="nav-count" id="nav-orders-badge">0</span>
+          </button>
+          <button type="button" class="nav-tab" data-page="account" data-i18n="navAccount">Account</button>
+        </nav>
+      </div>
+
+      <div class="topbar-right">
+        <div class="lang-switch" role="group" aria-label="Language">
+          <button type="button" class="lang-btn" data-switch-lang="zh">中文</button>
+          <button type="button" class="lang-btn" data-switch-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-switch-lang="ja">日本語</button>
+        </div>
+
+        <button type="button" class="wallet-badge" id="top-wallet-badge" title="Open Wallet &amp; Redeem Code">
+          <span class="wallet-badge-dot"></span>
+          <span id="top-wallet-text">0 items</span>
+        </button>
+
+        <button type="button" class="account-chip" id="top-account-chip" data-page="account">
+          <span class="avatar" id="user-avatar">N</span>
+          <span class="account-chip-name" id="user-display"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- STORE VIEW -->
+  <section id="page-store" class="page-view active">
+    <main class="store-layout">
+      <div class="catalog-col">
+        <div class="card catalog-controls">
+          <div class="search-bar-row">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+                <circle cx="11" cy="11" r="7"></circle>
+                <path d="M20 20l-3.8-3.8"></path>
+              </svg>
+              <input type="search" id="search-input" class="search-input" autocomplete="off" />
+              <button type="button" id="search-clear" class="search-clear" aria-label="Clear">×</button>
+            </div>
+            <div class="segmented" role="group" aria-label="Quantity per click">
+              <button type="button" class="seg-btn active" data-qty="1">×1</button>
+              <button type="button" class="seg-btn" data-qty="5">×5</button>
+              <button type="button" class="seg-btn" data-qty="10">×10</button>
+            </div>
+          </div>
+          <div class="chips-row" id="category-pills"></div>
+        </div>
+
+        <div class="catalog-meta">
+          <span id="results-count">0 items</span>
+          <div class="quick-tags" id="quick-chips"></div>
+        </div>
+
+        <div id="catalog-area"></div>
+
+        <div class="load-more-wrap" id="load-more-wrap" style="display: none;">
+          <button type="button" id="load-more-btn" class="btn btn-secondary"></button>
+        </div>
+      </div>
+
+      <!-- Sticky Right Column: Pocket + Dispatch -->
+      <aside class="side-col" id="side-panel" aria-label="Pocket and Dispatch">
+        <div class="card pocket-card">
+          <div class="pocket-head">
+            <div class="pocket-title">
+              <span data-i18n="pocketTitle">Pocket</span>
+              <span class="count-pill" id="pocket-badge">0/40</span>
+            </div>
+            <div class="pocket-toolbar">
+              <button type="button" class="btn btn-ghost" id="btn-fill" data-i18n="fillShort">Fill</button>
+              <button type="button" class="btn btn-ghost" id="btn-copy-hex" data-i18n="copyHexShort">Hex</button>
+              <button type="button" class="btn btn-danger-ghost" id="btn-clear" data-i18n="clearPocket">Clear</button>
+              <button type="button" class="drawer-close" id="drawer-close" aria-label="Close">×</button>
+            </div>
+          </div>
+          <div class="pocket-grid" id="pocket-grid"></div>
+        </div>
+
+        <div class="card dispatch-card">
+          <div class="dispatch-head">
+            <h2 class="dispatch-title" data-i18n="dispatchTitle">Dispatch</h2>
+            <button type="button" class="text-link" id="open-redeem-link" data-i18n="redeemCodeLink" style="font-size:0.78rem;">Redeem Code</button>
+          </div>
+
+          <form id="order-form" class="form-stack" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="player-name" data-i18n="playerLabel">In-Game Name</label>
+                <input type="text" id="player-name" class="input" maxlength="20" required />
+              </div>
+              <div class="field">
+                <label class="label" for="island-name" data-i18n="islandLabel">Island Name</label>
+                <input type="text" id="island-name" class="input" maxlength="20" required />
+              </div>
+            </div>
+
+            <div class="summary-strip" id="checkout-summary">Pocket: 0/40 items | Balance After Flight: 0 items</div>
+
+            <button type="submit" id="submit-btn" class="btn btn-primary btn-full" disabled data-i18n="submitOrder">Dispatch Order</button>
+          </form>
+
+          <div class="checkout-hint" id="checkout-rule-hint"></div>
+          <div id="order-status" class="status-box" role="status" aria-live="polite"></div>
+        </div>
+      </aside>
+    </main>
+  </section>
+
+  <!-- ORDERS VIEW -->
+  <section id="page-purchases" class="page-view">
+    <div class="page-wrap">
+      <div class="page-header">
+        <h1 class="page-title" data-i18n="purchasesTitle">Orders</h1>
+        <button type="button" id="refresh-orders-btn" class="btn btn-secondary btn-sm" data-i18n="refreshBtn">Refresh</button>
+      </div>
+
+      <div class="kpi-row">
+        <div class="card kpi-card">
+          <div class="kpi-label" data-i18n="kpiTotalOrders">Total Orders</div>
+          <div class="kpi-val" id="kpi-orders">0</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="kpi-label" data-i18n="kpiTotalItems">Items Dispatched</div>
+          <div class="kpi-val" id="kpi-items">0</div>
+        </div>
+        <div class="card kpi-card">
+          <div class="kpi-label" data-i18n="kpiPending">Saved Drafts</div>
+          <div class="kpi-val" id="kpi-pending">0</div>
+        </div>
+      </div>
+
+      <div class="chips-row" id="order-filter-pills"></div>
+      <div id="orders-list-wrap" class="orders-list"></div>
+    </div>
+  </section>
+
+  <!-- ACCOUNT & WALLET VIEW -->
+  <section id="page-account" class="page-view">
+    <div class="page-wrap">
+      <div class="page-header">
+        <h1 class="page-title" data-i18n="accountTitle">Account &amp; Wallet</h1>
+        <button type="button" id="account-logout-btn" class="btn btn-secondary btn-sm" data-i18n="logoutBtn">Sign Out</button>
+      </div>
+
+      <!-- Wallet & Redeem Code Header -->
+      <div class="card wallet-hero">
+        <div class="wallet-stats">
+          <div class="wallet-balance-label" data-i18n="walletBalanceLabel">Item-Credit Wallet</div>
+          <div class="wallet-balance-row">
+            <span class="wallet-balance-num" id="wallet-balance-num">0</span>
+            <span class="wallet-balance-unit" data-i18n="itemsUnit">items</span>
+          </div>
+          <div id="wallet-pass-chip" class="pass-chip none">No active pass</div>
+        </div>
+
+        <form id="redeem-form" class="redeem-box" novalidate>
+          <h2 class="redeem-title" data-i18n="redeemTitle">Redeem Code (兌換卡密)</h2>
+          <div class="redeem-row">
+            <input
+              type="text"
+              id="redeem-input"
+              class="input mono"
+              placeholder="CMART-XXXX-XXXX"
+              autocomplete="off"
+              spellcheck="false"
+              maxlength="24"
+              required
+            />
+            <button type="submit" id="redeem-btn" class="btn btn-primary" data-i18n="redeemBtn">Redeem</button>
+          </div>
+          <div id="redeem-feedback" class="redeem-feedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+
+      <div class="account-grid">
+        <div class="card panel">
+          <h2 class="panel-title" data-i18n="profileCardTitle">Profile</h2>
+          <form id="profile-form" class="form-stack" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label class="label" data-i18n="usernameLabel">Username</label>
+                <input type="text" id="acct-username" class="input" readonly />
+              </div>
+              <div class="field">
+                <label class="label" data-i18n="emailLabel">Email</label>
+                <input type="email" id="acct-email" class="input" readonly />
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="acct-player" data-i18n="playerLabel">In-Game Name</label>
+                <input type="text" id="acct-player" class="input" maxlength="20" />
+              </div>
+              <div class="field">
+                <label class="label" for="acct-island" data-i18n="islandLabel">Island Name</label>
+                <input type="text" id="acct-island" class="input" maxlength="20" />
+              </div>
+            </div>
+            <button type="submit" id="save-profile-btn" class="btn btn-primary" data-i18n="saveProfileBtn">Save Profile</button>
+          </form>
+        </div>
+
+        <div class="card panel">
+          <h2 class="panel-title" data-i18n="securityCardTitle">Password</h2>
+          <form id="password-form" class="form-stack" novalidate>
+            <div class="field">
+              <label class="label" for="pw-current" data-i18n="currentPwLabel">Current Password</label>
+              <input type="password" id="pw-current" class="input" autocomplete="current-password" required />
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label class="label" for="pw-new" data-i18n="newPwLabel">New Password</label>
+                <input type="password" id="pw-new" class="input" autocomplete="new-password" minlength="8" required />
+              </div>
+              <div class="field">
+                <label class="label" for="pw-confirm" data-i18n="confirmPwLabel">Confirm</label>
+                <input type="password" id="pw-confirm" class="input" autocomplete="new-password" minlength="8" required />
+              </div>
+            </div>
+            <button type="submit" id="save-pw-btn" class="btn btn-secondary" data-i18n="changePwBtn">Update Password</button>
+          </form>
+        </div>
+
+        <div class="card panel span-2">
+          <div class="page-header">
+            <h2 class="panel-title" data-i18n="walletHistoryTitle">Wallet Activity</h2>
+            <button type="button" id="refresh-wallet-btn" class="btn btn-secondary btn-sm" data-i18n="refreshBtn">Refresh</button>
+          </div>
+          <div id="wallet-logs-wrap" class="ledger-list"></div>
+        </div>
+
+        <div class="card panel span-2">
+          <h2 class="panel-title" data-i18n="botServerTitle">Orderbot Endpoint</h2>
+          <div class="search-bar-row">
+            <input type="url" id="api-url-input" class="input mono" style="flex:1;min-width:220px;text-transform:none;letter-spacing:0;" placeholder="http://localhost:8000" />
+            <button type="button" id="save-api-url-btn" class="btn btn-primary btn-sm" data-i18n="saveUrlBtn">Save</button>
+            <button type="button" id="test-api-url-btn" class="btn btn-secondary btn-sm" data-i18n="testConnBtn">Test</button>
+            <button type="button" id="reset-api-url-btn" class="btn btn-secondary btn-sm" data-i18n="resetUrlBtn">Reset</button>
+          </div>
+          <div id="conn-result" class="conn-out"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Mobile Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <div class="mobile-bar store-only" id="mobile-bar">
+    <button type="button" class="btn btn-primary mobile-bar-btn" id="mobile-pocket-btn">
+      <span id="mobile-bar-label">Pocket (0/40)</span>
+      <span data-i18n="openPocketBtn">Open</span>
+    </button>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <!-- Firebase Firestore Bridge -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      getDocs,
+      setDoc,
+      addDoc,
+      updateDoc,
+      collection,
+      runTransaction,
+      serverTimestamp,
+      increment,
+    } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyA3OmdI16ArjJ7LNl7XfMI7M9L96-mct4E",
+      authDomain: "crossingmart.firebaseapp.com",
+      projectId: "crossingmart",
+      storageBucket: "crossingmart.firebasestorage.app",
+      messagingSenderId: "714466025598",
+      appId: "1:714466025598:web:10bb4a98bb276c1e31b82f",
+      measurementId: "G-Z8VNH69GV8",
+    };
+
+    const app = initializeApp(FIREBASE_CONFIG);
+    const db = getFirestore(app);
+
+    import("https://www.gstatic.com/firebasejs/10.14.1/firebase-analytics.js")
+      .then(async ({ getAnalytics, isSupported }) => {
+        if (await isSupported()) getAnalytics(app);
+      })
+      .catch(() => {});
+
+    const PBKDF2_ITERS = 120000;
+
+    function requireCrypto() {
+      if (!window.crypto || !window.crypto.subtle) {
+        throw new Error("SECURE_CONTEXT_REQUIRED");
+      }
+      return window.crypto;
+    }
+
+    function bytesToB64(bytes) {
+      let s = "";
+      for (let i = 0; i < bytes.length; i++) s += String.fromCharCode(bytes[i]);
+      return btoa(s);
+    }
+
+    function b64ToBytes(b64) {
+      const bin = atob(b64);
+      const out = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+      return out;
+    }
+
+    function bytesToHex(bytes) {
+      return Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function sha256Hex(str) {
+      const c = requireCrypto();
+      const digest = await c.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return bytesToHex(new Uint8Array(digest));
+    }
+
+    async function hashPassword(password) {
+      const c = requireCrypto();
+      const salt = c.getRandomValues(new Uint8Array(16));
+      const keyMat = await c.subtle.importKey(
+        "raw",
+        new TextEncoder().encode(password),
+        "PBKDF2",
+        false,
+        ["deriveBits"]
+      );
+      const bits = await c.subtle.deriveBits(
+        { name: "PBKDF2", salt, iterations: PBKDF2_ITERS, hash: "SHA-256" },
+        keyMat,
+        256
+      );
+      return `pbkdf2_sha256$${PBKDF2_ITERS}$${bytesToB64(salt)}$${bytesToB64(new Uint8Array(bits))}`;
+    }
+
+    async function verifyPassword(password, stored) {
+      try {
+        const parts = String(stored || "").split("$");
+        if (parts.length !== 4 || parts[0] !== "pbkdf2_sha256") return false;
+        const iters = parseInt(parts[1], 10);
+        const salt = b64ToBytes(parts[2]);
+        const expected = b64ToBytes(parts[3]);
+        const c = requireCrypto();
+        const keyMat = await c.subtle.importKey(
+          "raw",
+          new TextEncoder().encode(password),
+          "PBKDF2",
+          false,
+          ["deriveBits"]
+        );
+        const bits = await c.subtle.deriveBits(
+          { name: "PBKDF2", salt, iterations: iters, hash: "SHA-256" },
+          keyMat,
+          expected.length * 8
+        );
+        const actual = new Uint8Array(bits);
+        if (actual.length !== expected.length) return false;
+        let diff = 0;
+        for (let i = 0; i < actual.length; i++) diff |= actual[i] ^ expected[i];
+        return diff === 0;
+      } catch {
+        return false;
+      }
+    }
+
+    function genUid() {
+      if (window.crypto?.randomUUID) return window.crypto.randomUUID();
+      return "u_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 12);
+    }
+
+    function genOrderDocId() {
+      return "ord_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+    }
+
+    function genLogDocId() {
+      return "wl_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+    }
+
+    function tsToMillis(v) {
+      if (!v) return 0;
+      if (typeof v.toMillis === "function") return v.toMillis();
+      if (typeof v.seconds === "number") return v.seconds * 1000;
+      if (typeof v === "number") return v;
+      const d = Date.parse(v);
+      return Number.isFinite(d) ? d : 0;
+    }
+
+    function normalizeTimedPass(raw) {
+      if (!raw || typeof raw !== "object") return null;
+      const durationMs = Number(raw.durationMs || 0);
+      const startedAtMs = raw.startedAtMs ? Number(raw.startedAtMs) : null;
+      const expiresAtMs = raw.expiresAtMs ? Number(raw.expiresAtMs) : null;
+      if (durationMs <= 0 && !expiresAtMs) return null;
+      return {
+        label: raw.label || (durationMs >= 86400000 ? "24-Hour" : "1-Hour"),
+        durationMs,
+        startedAtMs,
+        expiresAtMs,
+        code: raw.code || "",
+      };
+    }
+
+    function publicUser(uid, data) {
+      return {
+        uid,
+        username: data.username || "",
+        email: data.email || "",
+        player_name: data.player_name || "",
+        island_name: data.island_name || "",
+        itemBalance: Math.max(0, Math.floor(Number(data.itemBalance || 0))),
+        timedPass: normalizeTimedPass(data.timedPass),
+        total_orders: Number(data.total_orders || 0),
+        created_at_ms: tsToMillis(data.created_at),
+      };
+    }
+
+    function formatPassLabel(durationMs) {
+      if (durationMs === 3600000) return "1-Hour";
+      if (durationMs === 86400000) return "24-Hour";
+      const hrs = durationMs / 3600000;
+      if (Number.isInteger(hrs)) return `${hrs}-Hour`;
+      return `${Math.round(durationMs / 60000)}-Min`;
+    }
+
+    function parseCodeReward(data) {
+      const typeRaw = String(data.type || data.rewardType || data.kind || "").toLowerCase();
+      const rawMins = data.durationMinutes ?? data.duration_minutes ?? data.minutes ?? null;
+      const rawHrs = data.durationHours ?? data.duration_hours ?? data.hours ?? null;
+      const rawMs = data.durationMs ?? data.duration_ms ?? null;
+
+      let durationMs = 0;
+      if (rawMs !== null && Number(rawMs) > 0) durationMs = Number(rawMs);
+      else if (rawMins !== null && Number(rawMins) > 0) durationMs = Number(rawMins) * 60000;
+      else if (rawHrs !== null && Number(rawHrs) > 0) durationMs = Number(rawHrs) * 3600000;
+
+      const isPassType = ["pass", "timed", "timed_pass", "unlimited"].includes(typeRaw);
+      if (isPassType || (!typeRaw && durationMs > 0)) {
+        if (durationMs <= 0) throw new Error("CODE_INVALID_REWARD");
+        return { kind: "pass", durationMs, label: data.label || formatPassLabel(durationMs) };
+      }
+
+      const rawCredits =
+        data.credits ?? data.itemCredits ?? data.item_credits ?? data.amount ?? data.items ?? data.value ?? 0;
+      const credits = Math.floor(Number(rawCredits));
+      if (!Number.isFinite(credits) || credits <= 0) throw new Error("CODE_INVALID_REWARD");
+      return { kind: "credits", credits };
+    }
+
+    window.NookDB = {
+      async signup({ username, email, password, player_name, island_name, language }) {
+        const uLower = username.toLowerCase();
+        const eLower = email.toLowerCase();
+        const uHash = await sha256Hex(uLower);
+        const eHash = await sha256Hex(eLower);
+        const pwHash = await hashPassword(password);
+        const uid = genUid();
+
+        const userRef = doc(db, "users", uid);
+        const unameRef = doc(db, "username_index", uHash);
+        const emailRef = doc(db, "email_index", eHash);
+
+        const userDoc = {
+          uid,
+          username,
+          username_lower: uLower,
+          email,
+          email_lower: eLower,
+          password_hash: pwHash,
+          player_name: player_name || "",
+          island_name: island_name || "",
+          language: language || "en",
+          itemBalance: 0,
+          timedPass: null,
+          total_orders: 0,
+          created_at: serverTimestamp(),
+          last_login_at: serverTimestamp(),
+        };
+
+        await runTransaction(db, async (tx) => {
+          if ((await tx.get(unameRef)).exists()) throw new Error("USERNAME_TAKEN");
+          if ((await tx.get(emailRef)).exists()) throw new Error("EMAIL_TAKEN");
+          tx.set(userRef, userDoc);
+          tx.set(unameRef, { uid, username, created_at: serverTimestamp() });
+          tx.set(emailRef, { uid, email, created_at: serverTimestamp() });
+        });
+
+        return publicUser(uid, { ...userDoc, created_at: Date.now() });
+      },
+
+      async login({ identifier, password }) {
+        const idLower = identifier.toLowerCase();
+        const hash = await sha256Hex(idLower);
+        const idxCol = idLower.includes("@") ? "email_index" : "username_index";
+        const idxSnap = await getDoc(doc(db, idxCol, hash));
+        if (!idxSnap.exists()) throw new Error("INVALID_CREDENTIALS");
+
+        const uid = idxSnap.data()?.uid;
+        if (!uid) throw new Error("INVALID_CREDENTIALS");
+
+        const userRef = doc(db, "users", uid);
+        const userSnap = await getDoc(userRef);
+        if (!userSnap.exists()) throw new Error("INVALID_CREDENTIALS");
+
+        const userData = userSnap.data();
+        const ok = await verifyPassword(password, userData.password_hash);
+        if (!ok) throw new Error("INVALID_CREDENTIALS");
+
+        await updateDoc(userRef, { last_login_at: serverTimestamp() });
+        return publicUser(uid, userData);
+      },
+
+      async getUser(uid) {
+        const snap = await getDoc(doc(db, "users", uid));
+        if (!snap.exists()) return null;
+        return publicUser(uid, snap.data());
+      },
+
+      async updateProfile(uid, { player_name, island_name, language }) {
+        const patch = { updated_at: serverTimestamp() };
+        if (player_name !== undefined) patch.player_name = player_name;
+        if (island_name !== undefined) patch.island_name = island_name;
+        if (language !== undefined) patch.language = language;
+        await updateDoc(doc(db, "users", uid), patch);
+      },
+
+      async changePassword(uid, currentPassword, newPassword) {
+        const ref = doc(db, "users", uid);
+        const snap = await getDoc(ref);
+        if (!snap.exists()) throw new Error("USER_NOT_FOUND");
+        const ok = await verifyPassword(currentPassword, snap.data().password_hash);
+        if (!ok) throw new Error("WRONG_CURRENT_PASSWORD");
+        await updateDoc(ref, {
+          password_hash: await hashPassword(newPassword),
+          password_updated_at: serverTimestamp(),
+        });
+      },
+
+      async redeemCode(uid, rawCode) {
+        const code = String(rawCode || "").trim().toUpperCase();
+        if (!/^CMART-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)) {
+          throw new Error("INVALID_CODE_FORMAT");
+        }
+
+        const codeRef = doc(db, "redeem_codes", code);
+        const userRef = doc(db, "users", uid);
+        const logRef = doc(db, "users", uid, "wallet_logs", genLogDocId());
+        const now = Date.now();
+
+        let rewardSummary = null;
+        let updatedUser = null;
+
+        await runTransaction(db, async (tx) => {
+          const codeSnap = await tx.get(codeRef);
+          if (!codeSnap.exists()) throw new Error("CODE_NOT_FOUND");
+          const codeData = codeSnap.data();
+          if (codeData.used === true || codeData.status === "used" || codeData.redeemed_by) {
+            throw new Error("CODE_ALREADY_USED");
+          }
+
+          const userSnap = await tx.get(userRef);
+          if (!userSnap.exists()) throw new Error("USER_NOT_FOUND");
+          const userData = userSnap.data();
+
+          const reward = parseCodeReward(codeData);
+          const currentBalance = Math.max(0, Math.floor(Number(userData.itemBalance || 0)));
+          const existingPass = normalizeTimedPass(userData.timedPass);
+
+          if (reward.kind === "credits") {
+            const newBalance = currentBalance + reward.credits;
+            tx.update(userRef, {
+              itemBalance: newBalance,
+              updated_at: serverTimestamp(),
+            });
+            tx.set(logRef, {
+              kind: "redeem_credits",
+              code,
+              delta: reward.credits,
+              balance_after: newBalance,
+              created_at: serverTimestamp(),
+              created_at_ms: now,
+            });
+            updatedUser = publicUser(uid, { ...userData, itemBalance: newBalance });
+            rewardSummary = { kind: "credits", credits: reward.credits, balanceAfter: newBalance };
+          } else {
+            let nextPass;
+            if (existingPass && existingPass.expiresAtMs && existingPass.expiresAtMs > now) {
+              const totalMs = (existingPass.expiresAtMs - existingPass.startedAtMs) + reward.durationMs;
+              nextPass = {
+                label: formatPassLabel(totalMs),
+                durationMs: totalMs,
+                startedAtMs: existingPass.startedAtMs,
+                expiresAtMs: existingPass.expiresAtMs + reward.durationMs,
+                code,
+              };
+            } else if (existingPass && !existingPass.expiresAtMs && existingPass.durationMs > 0) {
+              const totalMs = existingPass.durationMs + reward.durationMs;
+              nextPass = {
+                label: formatPassLabel(totalMs),
+                durationMs: totalMs,
+                startedAtMs: null,
+                expiresAtMs: null,
+                code,
+              };
+            } else {
+              nextPass = {
+                label: reward.label,
+                durationMs: reward.durationMs,
+                startedAtMs: null,
+                expiresAtMs: null,
+                code,
+              };
+            }
+
+            tx.update(userRef, {
+              timedPass: nextPass,
+              updated_at: serverTimestamp(),
+            });
+            tx.set(logRef, {
+              kind: "redeem_pass",
+              code,
+              label: reward.label,
+              durationMs: reward.durationMs,
+              created_at: serverTimestamp(),
+              created_at_ms: now,
+            });
+            updatedUser = publicUser(uid, { ...userData, timedPass: nextPass });
+            rewardSummary = { kind: "pass", label: reward.label, durationMs: reward.durationMs };
+          }
+
+          tx.update(codeRef, {
+            used: true,
+            status: "used",
+            redeemed_by: uid,
+            redeemed_username: userData.username || "",
+            redeemed_at: serverTimestamp(),
+            redeemed_at_ms: now,
+          });
+        });
+
+        return { user: updatedUser, reward: rewardSummary };
+      },
+
+      async completeDispatchOrder(uid, orderData, explicitOrderId = null) {
+        const orderId = explicitOrderId || genOrderDocId();
+        const userRef = doc(db, "users", uid);
+        const orderRef = doc(db, "users", uid, "orders", orderId);
+        const logRef = doc(db, "users", uid, "wallet_logs", genLogDocId());
+        const itemCount = Number(orderData.item_count || (orderData.items || []).length || 0);
+        const now = Date.now();
+
+        let updatedUser = null;
+        let savedOrder = null;
+
+        await runTransaction(db, async (tx) => {
+          const userSnap = await tx.get(userRef);
+          if (!userSnap.exists()) throw new Error("USER_NOT_FOUND");
+          const userData = userSnap.data();
+
+          const currentBalance = Math.max(0, Math.floor(Number(userData.itemBalance || 0)));
+          const existingPass = normalizeTimedPass(userData.timedPass);
+
+          const hasReadyPass = Boolean(existingPass && !existingPass.expiresAtMs && existingPass.durationMs > 0);
+          const hasActivePass = Boolean(existingPass && existingPass.expiresAtMs && existingPass.expiresAtMs > now);
+
+          let paymentMode = "credits";
+          let nextBalance = currentBalance;
+          let nextPass = existingPass;
+
+          if (hasActivePass || hasReadyPass) {
+            if (itemCount < 10) throw new Error("MIN_10_REQUIRED");
+            paymentMode = "pass";
+            if (hasReadyPass) {
+              nextPass = {
+                ...existingPass,
+                startedAtMs: now,
+                expiresAtMs: now + existingPass.durationMs,
+              };
+            }
+          } else {
+            if (currentBalance === 0) throw new Error("INSUFFICIENT_BALANCE");
+            if (currentBalance >= 10 && itemCount < 10) throw new Error("MIN_10_REQUIRED");
+            if (currentBalance < 10 && itemCount !== currentBalance) throw new Error("EXACT_REMAINDER_REQUIRED");
+            if (itemCount > currentBalance) throw new Error("INSUFFICIENT_BALANCE");
+            nextBalance = currentBalance - itemCount;
+          }
+
+          savedOrder = {
+            ...orderData,
+            order_id: orderId,
+            uid,
+            payment_mode: paymentMode,
+            item_count: itemCount,
+            balance_after: paymentMode === "credits" ? nextBalance : currentBalance,
+            updated_at: serverTimestamp(),
+            ...(explicitOrderId ? {} : { created_at: serverTimestamp(), created_at_ms: now }),
+          };
+
+          const userPatch = {
+            itemBalance: nextBalance,
+            timedPass: nextPass,
+            player_name: orderData.player_name || userData.player_name || "",
+            island_name: orderData.island_name || userData.island_name || "",
+            last_order_at: serverTimestamp(),
+            updated_at: serverTimestamp(),
+          };
+          if (!explicitOrderId) {
+            userPatch.total_orders = increment(1);
+          }
+
+          tx.update(userRef, userPatch);
+          if (explicitOrderId) {
+            tx.set(orderRef, savedOrder, { merge: true });
+          } else {
+            tx.set(orderRef, savedOrder);
+          }
+
+          tx.set(logRef, {
+            kind: paymentMode === "pass" ? "dispatch_pass" : "dispatch_credits",
+            order_id: orderId,
+            delta: paymentMode === "pass" ? 0 : -itemCount,
+            item_count: itemCount,
+            balance_after: nextBalance,
+            created_at: serverTimestamp(),
+            created_at_ms: now,
+          });
+
+          updatedUser = publicUser(uid, {
+            ...userData,
+            ...userPatch,
+            total_orders: Number(userData.total_orders || 0) + (explicitOrderId ? 0 : 1),
+          });
+        });
+
+        // Mirror copy to top-level orders collection for operator console
+        try {
+          await setDoc(doc(db, "orders", orderId), {
+            ...savedOrder,
+            created_at: serverTimestamp(),
+            created_at_ms: savedOrder.created_at_ms || now,
+          }, { merge: true });
+        } catch {}
+
+        return { user: updatedUser, order: { ...savedOrder, id: orderId } };
+      },
+
+      async saveDraftOrder(uid, orderData) {
+        const orderId = genOrderDocId();
+        const payload = {
+          ...orderData,
+          order_id: orderId,
+          uid,
+          status: "pending_offline",
+          created_at: serverTimestamp(),
+          created_at_ms: Date.now(),
+        };
+        await setDoc(doc(db, "users", uid, "orders", orderId), payload);
+        return { ...payload, id: orderId };
+      },
+
+      async getOrders(uid) {
+        const snap = await getDocs(collection(db, "users", uid, "orders"));
+        const rows = snap.docs.map((d) => ({
+          id: d.id,
+          ...d.data(),
+          created_at_ms: tsToMillis(d.data().created_at) || d.data().created_at_ms || 0,
+        }));
+        rows.sort((a, b) => b.created_at_ms - a.created_at_ms);
+        return rows;
+      },
+
+      async getWalletLogs(uid) {
+        const snap = await getDocs(collection(db, "users", uid, "wallet_logs"));
+        const rows = snap.docs.map((d) => ({
+          id: d.id,
+          ...d.data(),
+          created_at_ms: tsToMillis(d.data().created_at) || d.data().created_at_ms || 0,
+        }));
+        rows.sort((a, b) => b.created_at_ms - a.created_at_ms);
+        return rows.slice(0, 30);
+      },
+    };
+
+    window.dispatchEvent(new Event("nookdb-ready"));
+  </script>
+
+  <!-- Main Storefront Application -->
+  <script>
+    const DEFAULT_API_BASE_URL = "http://localhost:8000";
+    const ITEMS_DATA_URL =
+      "https://raw.githubusercontent.com/Norviah/animal-crossing/refs/heads/master/json/combined/Items.min.json";
+    const LEAF_FALLBACK_URL = "https://acnhcdn.com/latest/MenuIcon/Leaf.png";
+
+    const MAX_POCKET = 40;
+    const MIN_DISPATCH = 10;
+    const PAGE_SIZE = 60;
+    const LANG_STORAGE_KEY = "cm_lang_v3";
+    const SESSION_KEY = "cm_session_v3";
+    const API_URL_STORAGE_KEY = "cm_order_api_url";
+
+    const I18N = {
+      zh: {
+        appTitle: "動森便利店",
+        navStore: "商城",
+        navPurchases: "訂單",
+        navAccount: "錢包與帳號",
+        loading: "載入圖鑑中...",
+        loadError: "圖鑑載入失敗",
+        retry: "重試",
+        searchPlaceholder: "搜尋 中文 / 英文 / 日文 / 0xHEX",
+        showingCount: "顯示 {shown} / {total} 件",
+        loadMore: "載入更多（剩餘 {left} 件）",
+        noResults: "找不到符合的物品",
+        pocketTitle: "背包",
+        fillShort: "填滿",
+        copyHexShort: "Hex",
+        clearPocket: "清空",
+        openPocketBtn: "開啟",
+        mobileBar: "背包 ({count}/40)",
+        dispatchTitle: "派送",
+        redeemCodeLink: "兌換卡密",
+        playerLabel: "遊戲暱稱",
+        islandLabel: "島嶼名稱",
+        submitOrder: "派送訂單",
+        submitting: "派送中...",
+        itemsUnit: "件",
+        walletBalanceLabel: "道具額度錢包",
+        walletBadgeItems: "{n} 件額度",
+        walletBadgePassActive: "限時卡 {t}",
+        walletBadgePassReady: "限時卡待啟用",
+        summaryLineCredits: "背包：{x}/40 件 | 派送後餘額：{y} 件",
+        summaryLinePassActive: "背包：{x}/40 件 | 限時暢拿生效中：剩餘 {t}",
+        summaryLinePassReady: "背包：{x}/40 件 | 限時卡待啟用：{t}（首次派送開始）",
+        ruleMin10: "單筆派送至少需要 10 件物品（目前 {x}/10）",
+        ruleExactRemainder: "餘額不足 10 件，請放滿剩餘 {b} 件一次派送",
+        ruleNoBalance: "額度為 0，請先至「錢包與帳號」兌換卡密",
+        ruleExceedsBalance: "背包數量超過目前餘額（{b} 件）",
+        addedToast: "已加入 {n} 件：{name}",
+        removedToast: "已移出：{name}",
+        pocketFull: "背包已滿（40/40）",
+        nothingToFill: "請先加入至少 1 件物品",
+        filledToast: "已填滿 {n} 格：{name}",
+        copiedHex: "已複製 {n} 筆 Hex",
+        noHexToCopy: "背包內沒有 Hex",
+        clearedToast: "已清空背包",
+        errMissingPlayer: "請填寫遊戲暱稱與島嶼名稱",
+        statusSuccessTitle: "已加入派送佇列",
+        statusQueue: "順位 #{v}",
+        statusDodoLabel: "機場密碼 (Dodo Code)",
+        statusCopyDodo: "複製密碼",
+        copiedDodo: "已複製：{code}",
+        statusOfflineTitle: "派送伺服器離線（未扣除額度）",
+        statusOfflineBody: "無法連線至 {url}，可先存為草稿後再重送。",
+        saveDraftBtn: "儲存草稿",
+        draftSavedToast: "已儲存草稿",
+        statusErrorTitle: "派送失敗",
+        statusInvalidCode: "請求被拒絕",
+        redeemTitle: "兌換卡密 (Redeem Code)",
+        redeemBtn: "兌換",
+        redeeming: "兌換中...",
+        redeemCreditsOk: "成功兌換 +{n} 件，目前餘額 {b} 件",
+        redeemPassOk: "已啟用 {label} 限時卡，將於首次派送時開始計時",
+        errCodeFormat: "卡密格式應為 CMART-XXXX-XXXX",
+        errCodeNotFound: "查無此卡密",
+        errCodeUsed: "此卡密已被兌換",
+        errCodeInvalid: "卡密設定無效",
+        passNone: "無使用中的限時卡",
+        passReadyLabel: "{label} 限時卡待啟用（首次派送開始計時）",
+        passActiveLabel: "{label} 限時卡生效中 · 剩餘 {t}",
+        purchasesTitle: "訂單紀錄",
+        refreshBtn: "重新整理",
+        kpiTotalOrders: "總訂單",
+        kpiTotalItems: "累計派送件數",
+        kpiPending: "待重送草稿",
+        orderFilters: { all: "全部", queued: "排隊中", delivered: "已完成", pending_offline: "草稿" },
+        statusLabels: { queued: "排隊中", delivered: "已完成", pending_offline: "草稿" },
+        noOrdersYet: "尚無訂單紀錄",
+        goStoreBtn: "前往商城",
+        reorderBtn: "重填至背包",
+        retrySendBtn: "重新派送",
+        reorderedToast: "已載入 {n} 件至背包",
+        accountTitle: "帳號與錢包",
+        profileCardTitle: "玩家資料",
+        saveProfileBtn: "儲存資料",
+        profileSavedToast: "已儲存玩家資料",
+        securityCardTitle: "修改密碼",
+        currentPwLabel: "目前密碼",
+        newPwLabel: "新密碼",
+        confirmPwLabel: "確認密碼",
+        changePwBtn: "更新密碼",
+        pwUpdatedToast: "已更新密碼",
+        walletHistoryTitle: "錢包明細",
+        noWalletLogs: "尚無異動紀錄",
+        walletLogLabels: {
+          redeem_credits: "兌換額度",
+          redeem_pass: "兌換限時卡",
+          dispatch_credits: "派送扣款",
+          dispatch_pass: "限時卡派送",
+        },
+        botServerTitle: "派送伺服器網址",
+        saveUrlBtn: "儲存",
+        testConnBtn: "測試連線",
+        resetUrlBtn: "重設",
+        urlSavedToast: "已更新：{url}",
+        connOk: "連線成功：{url}",
+        connFail: "無法連線：{url}",
+        tabLogin: "登入",
+        tabSignup: "註冊",
+        loginIdLabel: "帳號或信箱",
+        usernameLabel: "使用者名稱",
+        emailLabel: "電子信箱",
+        passwordLabel: "密碼",
+        optionalPlayerLabel: "遊戲暱稱",
+        optionalIslandLabel: "島嶼名稱",
+        rememberMe: "保持登入",
+        loginSubmit: "登入",
+        signupSubmit: "建立帳號",
+        logoutBtn: "登出",
+        errLoginFields: "請輸入帳號與密碼",
+        errSignupUsername: "使用者名稱需 3–24 字",
+        errInvalidEmail: "信箱格式不正確",
+        errPasswordLength: "密碼至少需 8 碼",
+        errPasswordMismatch: "兩次密碼不一致",
+        errUsernameTaken: "使用者名稱已被使用",
+        errEmailTaken: "信箱已被註冊",
+        errAuthInvalid: "帳號或密碼錯誤",
+        errWrongCurrentPw: "目前密碼不正確",
+        errSecureContext: "請使用 http://localhost 或 https:// 開啟頁面",
+        errFirestore: "資料庫錯誤：{msg}",
+        cats: {
+          All: "全部",
+          Housewares: "家具",
+          Miscellaneous: "小物",
+          "Wall-mounted": "壁掛",
+          Interior: "牆紙/地板",
+          Tops: "服飾",
+          Accessories: "飾品/鞋包",
+          Tools: "工具",
+          Recipes: "配方",
+          Materials: "素材",
+          ArtMusic: "藝術/音樂",
+        },
+        quickChips: [
+          { label: "機票", q: "Nook Miles Ticket" },
+          { label: "王冠", q: "Royal Crown" },
+          { label: "金礦", q: "Gold nugget" },
+          { label: "鈴錢袋", q: "99,000 Bells" },
+        ],
+        add1: "加入 ×1",
+        add10: "加入 ×10",
+        fill40: "填滿 (×40)",
+        close: "關閉",
+        allVariants: "所有款式 ({n})",
+        slotRemoveHint: "點擊移出：{name}",
+      },
+      en: {
+        appTitle: "CrossingMart",
+        navStore: "Store",
+        navPurchases: "Orders",
+        navAccount: "Account",
+        loading: "Loading catalog...",
+        loadError: "Failed to load catalog",
+        retry: "Retry",
+        searchPlaceholder: "Search EN / 中文 / 日本語 / 0xHEX",
+        showingCount: "Showing {shown} of {total}",
+        loadMore: "Load More ({left} left)",
+        noResults: "No matching items",
+        pocketTitle: "Pocket",
+        fillShort: "Fill",
+        copyHexShort: "Hex",
+        clearPocket: "Clear",
+        openPocketBtn: "Open",
+        mobileBar: "Pocket ({count}/40)",
+        dispatchTitle: "Dispatch",
+        redeemCodeLink: "Redeem Code",
+        playerLabel: "In-Game Name",
+        islandLabel: "Island Name",
+        submitOrder: "Dispatch Order",
+        submitting: "Dispatching...",
+        itemsUnit: "items",
+        walletBalanceLabel: "Item-Credit Wallet",
+        walletBadgeItems: "{n} items",
+        walletBadgePassActive: "Pass {t}",
+        walletBadgePassReady: "Pass Ready",
+        summaryLineCredits: "Pocket: {x}/40 items | Balance After Flight: {y} items",
+        summaryLinePassActive: "Pocket: {x}/40 items | Timed Pass Active: {t} left",
+        summaryLinePassReady: "Pocket: {x}/40 items | Timed Pass Ready: {t} (starts on flight)",
+        ruleMin10: "Minimum 10 items per flight ({x}/10).",
+        ruleExactRemainder: "Balance under 10 — fill all {b} remaining credits to dispatch.",
+        ruleNoBalance: "No credits left. Redeem a code in Account & Wallet.",
+        ruleExceedsBalance: "Pocket exceeds your {b} remaining credits.",
+        addedToast: "Added {n}: {name}",
+        removedToast: "Removed: {name}",
+        pocketFull: "Pocket is full (40/40)",
+        nothingToFill: "Add at least 1 item first",
+        filledToast: "Filled {n} slots: {name}",
+        copiedHex: "Copied {n} hex codes",
+        noHexToCopy: "No hex codes in pocket",
+        clearedToast: "Pocket cleared",
+        errMissingPlayer: "Enter both In-Game Name and Island Name",
+        statusSuccessTitle: "Flight Queued",
+        statusQueue: "Queue #{v}",
+        statusDodoLabel: "Dodo Code",
+        statusCopyDodo: "Copy Code",
+        copiedDodo: "Copied: {code}",
+        statusOfflineTitle: "Orderbot Offline (No credits deducted)",
+        statusOfflineBody: "Cannot reach {url}. Save as draft and retry later.",
+        saveDraftBtn: "Save Draft",
+        draftSavedToast: "Saved as draft",
+        statusErrorTitle: "Dispatch Failed",
+        statusInvalidCode: "Request rejected",
+        redeemTitle: "Redeem Code (兌換卡密)",
+        redeemBtn: "Redeem",
+        redeeming: "Redeeming...",
+        redeemCreditsOk: "Added +{n} items. Balance: {b} items.",
+        redeemPassOk: "{label} Pass added. Countdown starts on your first dispatch.",
+        errCodeFormat: "Use format CMART-XXXX-XXXX",
+        errCodeNotFound: "Code not found",
+        errCodeUsed: "Code already redeemed",
+        errCodeInvalid: "Invalid code reward configuration",
+        passNone: "No active timed pass",
+        passReadyLabel: "{label} Pass ready (starts on first dispatch)",
+        passActiveLabel: "{label} Pass active · {t} left",
+        purchasesTitle: "Orders",
+        refreshBtn: "Refresh",
+        kpiTotalOrders: "Total Orders",
+        kpiTotalItems: "Items Dispatched",
+        kpiPending: "Saved Drafts",
+        orderFilters: { all: "All", queued: "Queued", delivered: "Delivered", pending_offline: "Drafts" },
+        statusLabels: { queued: "Queued", delivered: "Delivered", pending_offline: "Draft" },
+        noOrdersYet: "No orders yet",
+        goStoreBtn: "Browse Store",
+        reorderBtn: "Load to Pocket",
+        retrySendBtn: "Retry Dispatch",
+        reorderedToast: "Loaded {n} items to pocket",
+        accountTitle: "Account & Wallet",
+        profileCardTitle: "Profile",
+        saveProfileBtn: "Save Profile",
+        profileSavedToast: "Profile saved",
+        securityCardTitle: "Password",
+        currentPwLabel: "Current Password",
+        newPwLabel: "New Password",
+        confirmPwLabel: "Confirm",
+        changePwBtn: "Update Password",
+        pwUpdatedToast: "Password updated",
+        walletHistoryTitle: "Wallet Activity",
+        noWalletLogs: "No transactions yet",
+        walletLogLabels: {
+          redeem_credits: "Code redeemed",
+          redeem_pass: "Pass redeemed",
+          dispatch_credits: "Order dispatch",
+          dispatch_pass: "Pass flight",
+        },
+        botServerTitle: "Orderbot Endpoint",
+        saveUrlBtn: "Save",
+        testConnBtn: "Test",
+        resetUrlBtn: "Reset",
+        urlSavedToast: "Saved: {url}",
+        connOk: "Online: {url}",
+        connFail: "Unreachable: {url}",
+        tabLogin: "Log In",
+        tabSignup: "Sign Up",
+        loginIdLabel: "Username or Email",
+        usernameLabel: "Username",
+        emailLabel: "Email",
+        passwordLabel: "Password",
+        optionalPlayerLabel: "In-Game Name",
+        optionalIslandLabel: "Island Name",
+        rememberMe: "Keep me signed in",
+        loginSubmit: "Log In",
+        signupSubmit: "Create Account",
+        logoutBtn: "Sign Out",
+        errLoginFields: "Enter username/email and password",
+        errSignupUsername: "Username must be 3–24 characters",
+        errInvalidEmail: "Enter a valid email address",
+        errPasswordLength: "Password must be at least 8 characters",
+        errPasswordMismatch: "Passwords do not match",
+        errUsernameTaken: "Username already taken",
+        errEmailTaken: "Email already registered",
+        errAuthInvalid: "Invalid credentials",
+        errWrongCurrentPw: "Current password is incorrect",
+        errSecureContext: "Serve over http://localhost or https://",
+        errFirestore: "Database error: {msg}",
+        cats: {
+          All: "All",
+          Housewares: "Housewares",
+          Miscellaneous: "Misc",
+          "Wall-mounted": "Wall",
+          Interior: "Interior",
+          Tops: "Apparel",
+          Accessories: "Accessories",
+          Tools: "Tools",
+          Recipes: "Recipes",
+          Materials: "Materials",
+          ArtMusic: "Art & Music",
+        },
+        quickChips: [
+          { label: "NMT", q: "Nook Miles Ticket" },
+          { label: "Royal Crown", q: "Royal Crown" },
+          { label: "Gold", q: "Gold nugget" },
+          { label: "99k Bells", q: "99,000 Bells" },
+        ],
+        add1: "Add ×1",
+        add10: "Add ×10",
+        fill40: "Fill (×40)",
+        close: "Close",
+        allVariants: "Variants ({n})",
+        slotRemoveHint: "Remove: {name}",
+      },
+      ja: {
+        appTitle: "たぬき便",
+        navStore: "ストア",
+        navPurchases: "注文履歴",
+        navAccount: "アカウント",
+        loading: "カタログ読込中...",
+        loadError: "読込失敗",
+        retry: "再試行",
+        searchPlaceholder: "日本語 / EN / 中文 / 0xHEX",
+        showingCount: "{total} 件中 {shown} 件",
+        loadMore: "もっと見る（残り {left} 件）",
+        noResults: "一致するアイテムがありません",
+        pocketTitle: "ポケット",
+        fillShort: "埋める",
+        copyHexShort: "Hex",
+        clearPocket: "消去",
+        openPocketBtn: "開く",
+        mobileBar: "ポケット ({count}/40)",
+        dispatchTitle: "配達",
+        redeemCodeLink: "コード引換",
+        playerLabel: "プレイヤー名",
+        islandLabel: "島の名前",
+        submitOrder: "注文を送信",
+        submitting: "送信中...",
+        itemsUnit: "個",
+        walletBalanceLabel: "アイテム残高ウォレット",
+        walletBadgeItems: "残り {n} 個",
+        walletBadgePassActive: "パス {t}",
+        walletBadgePassReady: "パス待機中",
+        summaryLineCredits: "ポケット: {x}/40 個 | 送信後残高: {y} 個",
+        summaryLinePassActive: "ポケット: {x}/40 個 | 時間制パス有効: 残り {t}",
+        summaryLinePassReady: "ポケット: {x}/40 個 | 時間制パス待機中: {t}（初回送信で開始）",
+        ruleMin10: "1回あたり最低10個必要です（現在 {x}/10）",
+        ruleExactRemainder: "残高10個未満のため、残り {b} 個すべて詰めてください",
+        ruleNoBalance: "残高がありません。アカウントでコードを引き換えてください",
+        ruleExceedsBalance: "残高（{b} 個）を超えています",
+        addedToast: "{n} 個追加：{name}",
+        removedToast: "削除：{name}",
+        pocketFull: "ポケットが満杯です（40/40）",
+        nothingToFill: "先に1つ追加してください",
+        filledToast: "{n} 枠埋めました：{name}",
+        copiedHex: "{n} 件の Hex をコピー",
+        noHexToCopy: "Hex がありません",
+        clearedToast: "ポケットを空にしました",
+        errMissingPlayer: "プレイヤー名と島の名前を入力してください",
+        statusSuccessTitle: "キューに追加しました",
+        statusQueue: "待機 #{v}",
+        statusDodoLabel: "飛行場パスワード",
+        statusCopyDodo: "コピー",
+        copiedDodo: "コピー：{code}",
+        statusOfflineTitle: "サーバー未接続（残高は消費されていません）",
+        statusOfflineBody: "{url} に接続できません。下書き保存してください。",
+        saveDraftBtn: "下書き保存",
+        draftSavedToast: "下書き保存しました",
+        statusErrorTitle: "送信エラー",
+        statusInvalidCode: "リクエスト拒否",
+        redeemTitle: "コード引換 (兌換卡密)",
+        redeemBtn: "引換",
+        redeeming: "処理中...",
+        redeemCreditsOk: "+{n} 個追加（残高 {b} 個）",
+        redeemPassOk: "{label} パスを追加しました（初回送信で開始）",
+        errCodeFormat: "CMART-XXXX-XXXX 形式で入力してください",
+        errCodeNotFound: "コードが見つかりません",
+        errCodeUsed: "使用済みコードです",
+        errCodeInvalid: "無効なコード設定",
+        passNone: "有効なパスなし",
+        passReadyLabel: "{label} パス待機中（初回送信で開始）",
+        passActiveLabel: "{label} パス有効 · 残り {t}",
+        purchasesTitle: "注文履歴",
+        refreshBtn: "更新",
+        kpiTotalOrders: "総注文数",
+        kpiTotalItems: "累計発送数",
+        kpiPending: "下書き",
+        orderFilters: { all: "すべて", queued: "待機中", delivered: "完了", pending_offline: "下書き" },
+        statusLabels: { queued: "待機中", delivered: "完了", pending_offline: "下書き" },
+        noOrdersYet: "注文履歴はありません",
+        goStoreBtn: "ストアへ",
+        reorderBtn: "ポケットへ復元",
+        retrySendBtn: "再送信",
+        reorderedToast: "{n} 個を復元しました",
+        accountTitle: "アカウントとウォレット",
+        profileCardTitle: "プロフィール",
+        saveProfileBtn: "保存",
+        profileSavedToast: "保存しました",
+        securityCardTitle: "パスワード変更",
+        currentPwLabel: "現在のパスワード",
+        newPwLabel: "新しいパスワード",
+        confirmPwLabel: "確認",
+        changePwBtn: "更新",
+        pwUpdatedToast: "更新しました",
+        walletHistoryTitle: "ウォレット履歴",
+        noWalletLogs: "履歴はありません",
+        walletLogLabels: {
+          redeem_credits: "コード引換",
+          redeem_pass: "パス引換",
+          dispatch_credits: "注文消費",
+          dispatch_pass: "パス利用",
+        },
+        botServerTitle: "配達サーバーURL",
+        saveUrlBtn: "保存",
+        testConnBtn: "テスト",
+        resetUrlBtn: "初期化",
+        urlSavedToast: "保存：{url}",
+        connOk: "接続OK：{url}",
+        connFail: "接続不可：{url}",
+        tabLogin: "ログイン",
+        tabSignup: "新規登録",
+        loginIdLabel: "ユーザー名またはメール",
+        usernameLabel: "ユーザー名",
+        emailLabel: "メール",
+        passwordLabel: "パスワード",
+        optionalPlayerLabel: "プレイヤー名",
+        optionalIslandLabel: "島の名前",
+        rememberMe: "ログイン維持",
+        loginSubmit: "ログイン",
+        signupSubmit: "アカウント作成",
+        logoutBtn: "ログアウト",
+        errLoginFields: "IDとパスワードを入力してください",
+        errSignupUsername: "ユーザー名は3〜24文字",
+        errInvalidEmail: "有効なメールアドレスを入力",
+        errPasswordLength: "パスワードは8文字以上",
+        errPasswordMismatch: "パスワードが一致しません",
+        errUsernameTaken: "既に使用されているユーザー名",
+        errEmailTaken: "登録済みメールアドレス",
+        errAuthInvalid: "認証情報が正しくありません",
+        errWrongCurrentPw: "現在のパスワードが違います",
+        errSecureContext: "http://localhost または https:// で開いてください",
+        errFirestore: "エラー：{msg}",
+        cats: {
+          All: "すべて",
+          Housewares: "家具",
+          Miscellaneous: "小物",
+          "Wall-mounted": "壁かけ",
+          Interior: "内装",
+          Tops: "服",
+          Accessories: "アクセ",
+          Tools: "道具",
+          Recipes: "レシピ",
+          Materials: "素材",
+          ArtMusic: "美術/音楽",
+        },
+        quickChips: [
+          { label: "旅行券", q: "Nook Miles Ticket" },
+          { label: "王冠", q: "Royal Crown" },
+          { label: "金鉱石", q: "Gold nugget" },
+          { label: "ベル袋", q: "99,000 Bells" },
+        ],
+        add1: "×1 追加",
+        add10: "×10 追加",
+        fill40: "満タン (×40)",
+        close: "閉じる",
+        allVariants: "バリエーション ({n})",
+        slotRemoveHint: "削除：{name}",
+      },
+    };
+
+    const CATEGORY_KEYS = [
+      "All",
+      "Housewares",
+      "Miscellaneous",
+      "Wall-mounted",
+      "Interior",
+      "Tops",
+      "Accessories",
+      "Tools",
+      "Recipes",
+      "Materials",
+      "ArtMusic",
+    ];
+
+    const COLOR_SWATCHES = {
+      White: "#FFFFFF",
+      Black: "#3A3633",
+      Red: "#DF5F52",
+      Orange: "#EF9A4C",
+      Yellow: "#F4D15A",
+      Green: "#53B579",
+      "Light blue": "#78C4E3",
+      Aqua: "#5CC2BE",
+      Blue: "#4E82D2",
+      Purple: "#9A74C4",
+      Pink: "#EE98B3",
+      Brown: "#8C6245",
+      Beige: "#DFCFAF",
+      Gray: "#9E9B95",
+      Colorful: "conic-gradient(#DF5F52, #F4D15A, #53B579, #4E82D2, #9A74C4, #DF5F52)",
+      Gold: "#E4B63B",
+      Silver: "#C5CBD0",
+      "Dark wood": "#6B4423",
+      "Light wood": "#C99F6D",
+      "Natural wood": "#B68652",
+      Natural: "#C7A678",
+    };
+
+    const state = {
+      lang: "en",
+      page: "store",
+      user: null,
+      authTab: "login",
+      allItems: [],
+      hexLookup: new Map(),
+      filteredItems: [],
+      shownCount: PAGE_SIZE,
+      activeCategory: "All",
+      searchQuery: "",
+      addQty: 1,
+      selectedVariants: new Map(),
+      expandedVariants: new Set(),
+      pocket: new Array(MAX_POCKET).fill(null),
+      lastAdded: null,
+      lastBouncedSlot: -1,
+      isLoadingDb: true,
+      dbLoadError: null,
+      orders: [],
+      walletLogs: [],
+      orderFilter: "all",
+      lastOfflineDraft: null,
+      detailItemId: null,
+      toastTimer: null,
+      searchTimer: null,
+      countdownTimer: null,
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    function t(key, vars = {}) {
+      const dict = I18N[state.lang] || I18N.en;
+      let str = dict[key] ?? I18N.en[key] ?? key;
+      if (typeof str !== "string") return str;
+      for (const [k, v] of Object.entries(vars)) {
+        str = str.replaceAll(`{${k}}`, String(v));
+      }
+      return str;
+    }
+
+    function escHtml(val) {
+      return String(val ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    function formatDateTime(ms) {
+      if (!ms) return "—";
+      try {
+        const loc = state.lang === "zh" ? "zh-TW" : state.lang === "ja" ? "ja-JP" : "en-US";
+        return new Date(ms).toLocaleString(loc, {
+          month: "short",
+          day: "numeric",
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+      } catch {
+        return new Date(ms).toLocaleString();
+      }
+    }
+
+    function formatCountdown(ms) {
+      if (!ms || ms <= 0) return "00:00";
+      const totalSec = Math.ceil(ms / 1000);
+      const pad = (n) => String(n).padStart(2, "0");
+      if (totalSec <= 3600) {
+        return `${pad(Math.floor(totalSec / 60))}:${pad(totalSec % 60)}`;
+      }
+      const h = Math.floor(totalSec / 3600);
+      const m = Math.floor((totalSec % 3600) / 60);
+      const s = totalSec % 60;
+      return `${h}:${pad(m)}:${pad(s)}`;
+    }
+
+    function getOrderApiBase() {
+      try {
+        const saved = localStorage.getItem(API_URL_STORAGE_KEY);
+        if (saved && saved.trim()) return saved.trim().replace(/\/$/, "");
+      } catch {}
+      return DEFAULT_API_BASE_URL;
+    }
+
+    function waitForNookDB() {
+      if (window.NookDB) return Promise.resolve(window.NookDB);
+      return new Promise((resolve) => {
+        window.addEventListener("nookdb-ready", () => resolve(window.NookDB), { once: true });
+      });
+    }
+
+    function showToast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(state.toastTimer);
+      state.toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    async function copyToClipboard(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch {}
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch {}
+      ta.remove();
+      return ok;
+    }
+
+    function syncModalLock() {
+      const locked =
+        !$("lang-gate").classList.contains("hidden") ||
+        !$("auth-gate").classList.contains("hidden") ||
+        !$("detail-modal").classList.contains("hidden");
+      document.body.classList.toggle("modal-open", locked);
+    }
+
+    function friendlyDbError(err) {
+      const msg = err?.message || "";
+      const code = err?.code || "";
+      if (msg === "SECURE_CONTEXT_REQUIRED") return t("errSecureContext");
+      if (msg === "USERNAME_TAKEN") return t("errUsernameTaken");
+      if (msg === "EMAIL_TAKEN") return t("errEmailTaken");
+      if (msg === "INVALID_CREDENTIALS") return t("errAuthInvalid");
+      if (msg === "WRONG_CURRENT_PASSWORD") return t("errWrongCurrentPw");
+      if (msg === "INVALID_CODE_FORMAT") return t("errCodeFormat");
+      if (msg === "CODE_NOT_FOUND") return t("errCodeNotFound");
+      if (msg === "CODE_ALREADY_USED") return t("errCodeUsed");
+      if (msg === "CODE_INVALID_REWARD") return t("errCodeInvalid");
+      if (msg === "MIN_10_REQUIRED") return t("ruleMin10", { x: getPocketCount() });
+      if (msg === "EXACT_REMAINDER_REQUIRED") {
+        return t("ruleExactRemainder", { b: state.user?.itemBalance || 0 });
+      }
+      if (msg === "INSUFFICIENT_BALANCE") return t("ruleNoBalance");
+      return t("errFirestore", { msg: msg || code || "Unknown" });
+    }
+
+    // =========================================================================
+    // WALLET & TIMED PASS HELPERS
+    // =========================================================================
+    function getPocketCount() {
+      let n = 0;
+      for (let i = 0; i < state.pocket.length; i++) {
+        if (state.pocket[i]) n++;
+      }
+      return n;
+    }
+
+    function getPassState(user = state.user) {
+      const tp = user?.timedPass;
+      if (!tp) return { status: "none", label: "", remainingMs: 0 };
+      const now = Date.now();
+      if (tp.expiresAtMs) {
+        const rem = tp.expiresAtMs - now;
+        if (rem > 0) return { status: "active", label: tp.label, remainingMs: rem };
+        return { status: "none", label: "", remainingMs: 0 };
+      }
+      if (tp.durationMs > 0) {
+        return { status: "ready", label: tp.label, remainingMs: tp.durationMs };
+      }
+      return { status: "none", label: "", remainingMs: 0 };
+    }
+
+    function evaluateDispatch(pocketCount = getPocketCount(), user = state.user) {
+      const balance = Math.max(0, Math.floor(Number(user?.itemBalance || 0)));
+      const pass = getPassState(user);
+
+      if (pass.status === "active" || pass.status === "ready") {
+        const ok = pocketCount >= MIN_DISPATCH && pocketCount <= MAX_POCKET;
+        const hint = !ok ? t("ruleMin10", { x: pocketCount }) : "";
+        return {
+          allowed: ok,
+          mode: "pass",
+          pass,
+          balance,
+          balanceAfter: balance,
+          hint,
+          stripClass: "pass",
+        };
+      }
+
+      if (balance <= 0) {
+        return {
+          allowed: false,
+          mode: "credits",
+          pass,
+          balance: 0,
+          balanceAfter: 0,
+          hint: t("ruleNoBalance"),
+          stripClass: "error",
+        };
+      }
+
+      if (balance < MIN_DISPATCH) {
+        const ok = pocketCount === balance;
+        return {
+          allowed: ok,
+          mode: "credits",
+          pass,
+          balance,
+          balanceAfter: Math.max(0, balance - pocketCount),
+          hint: ok ? "" : t("ruleExactRemainder", { b: balance }),
+          stripClass: pocketCount > balance ? "error" : ok ? "" : "warn",
+        };
+      }
+
+      if (pocketCount > balance) {
+        return {
+          allowed: false,
+          mode: "credits",
+          pass,
+          balance,
+          balanceAfter: balance - pocketCount,
+          hint: t("ruleExceedsBalance", { b: balance }),
+          stripClass: "error",
+        };
+      }
+
+      const ok = pocketCount >= MIN_DISPATCH && pocketCount <= MAX_POCKET;
+      return {
+        allowed: ok,
+        mode: "credits",
+        pass,
+        balance,
+        balanceAfter: Math.max(0, balance - pocketCount),
+        hint: ok ? "" : t("ruleMin10", { x: pocketCount }),
+        stripClass: ok ? "" : pocketCount > 0 ? "warn" : "",
+      };
+    }
+
+    function updateWalletAndCheckoutUI() {
+      const topBadge = $("top-wallet-badge");
+      const topText = $("top-wallet-text");
+      const balanceNum = $("wallet-balance-num");
+      const passChip = $("wallet-pass-chip");
+      const summary = $("checkout-summary");
+      const hintEl = $("checkout-rule-hint");
+      const submitBtn = $("submit-btn");
+
+      if (!state.user) {
+        topBadge.classList.remove("visible");
+        submitBtn.disabled = true;
+        return;
+      }
+
+      const pocketCount = getPocketCount();
+      const ev = evaluateDispatch(pocketCount, state.user);
+
+      // Sticky top bar wallet badge
+      topBadge.className = "wallet-badge visible";
+      if (ev.pass.status === "active") {
+        topBadge.classList.add("pass-active");
+        topText.textContent = t("walletBadgePassActive", { t: formatCountdown(ev.pass.remainingMs) });
+      } else if (ev.pass.status === "ready") {
+        topBadge.classList.add("pass-ready");
+        topText.textContent = t("walletBadgePassReady");
+      } else {
+        if (ev.balance === 0) topBadge.classList.add("empty");
+        topText.textContent = t("walletBadgeItems", { n: ev.balance.toLocaleString() });
+      }
+
+      // Account Wallet Hero
+      balanceNum.textContent = ev.balance.toLocaleString();
+      if (ev.pass.status === "active") {
+        passChip.className = "pass-chip active";
+        passChip.textContent = t("passActiveLabel", {
+          label: ev.pass.label,
+          t: formatCountdown(ev.pass.remainingMs),
+        });
+      } else if (ev.pass.status === "ready") {
+        passChip.className = "pass-chip ready";
+        passChip.textContent = t("passReadyLabel", { label: ev.pass.label });
+      } else {
+        passChip.className = "pass-chip none";
+        passChip.textContent = t("passNone");
+      }
+
+      // Checkout Summary right above Dispatch button
+      summary.className = "summary-strip" + (ev.stripClass ? ` ${ev.stripClass}` : "");
+      if (ev.pass.status === "active") {
+        summary.textContent = t("summaryLinePassActive", {
+          x: pocketCount,
+          t: formatCountdown(ev.pass.remainingMs),
+        });
+      } else if (ev.pass.status === "ready") {
+        summary.textContent = t("summaryLinePassReady", {
+          x: pocketCount,
+          t: formatCountdown(ev.pass.remainingMs),
+        });
+      } else {
+        summary.textContent = t("summaryLineCredits", {
+          x: pocketCount,
+          y: ev.balanceAfter < 0 ? 0 : ev.balanceAfter,
+        });
+      }
+
+      hintEl.textContent = ev.hint;
+      submitBtn.disabled = !ev.allowed;
+    }
+
+    function ensureCountdownLoop() {
+      if (state.countdownTimer) clearInterval(state.countdownTimer);
+      state.countdownTimer = setInterval(() => {
+        if (!state.user) return;
+        const ps = getPassState(state.user);
+        if (ps.status === "active" || (state.user.timedPass?.expiresAtMs && state.user.timedPass.expiresAtMs <= Date.now())) {
+          updateWalletAndCheckoutUI();
+        }
+      }, 1000);
+    }
+
+    // =========================================================================
+    // ITEMS.MIN.JSON PARSING (EXACT INTERNAL ID, HEX, IMAGE, I18N)
+    // =========================================================================
+    function normalizeUrl(raw) {
+      if (typeof raw !== "string") return "";
+      const s = raw.trim();
+      if (!s || s === "NA" || s === "None") return "";
+      if (s.startsWith("http://")) return "https://" + s.slice(7);
+      if (s.startsWith("https://")) return s;
+      return "";
+    }
+
+    function formatHexId(id) {
+      return "0x" + Number(id).toString(16).toUpperCase().padStart(4, "0");
+    }
+
+    function mapCategory(sourceSheet, tag) {
+      const s = String(sourceSheet || "");
+      const tg = String(tag || "").toLowerCase();
+      if (s === "Housewares") return "Housewares";
+      if (s === "Miscellaneous") return "Miscellaneous";
+      if (s === "Wall-mounted" || s === "Ceiling Decor") return "Wall-mounted";
+      if (s === "Wallpaper" || s === "Floors" || s === "Rugs") return "Interior";
+      if (s === "Tops" || s === "Bottoms" || s === "Dress-Up") return "Tops";
+      if (["Accessories", "Headwear", "Socks", "Shoes", "Bags"].includes(s)) return "Accessories";
+      if (["Tools/Goods", "Tools", "Umbrellas", "Fencing", "Wetsuits"].includes(s)) return "Tools";
+      if (s === "Recipes") return "Recipes";
+      if (["Artwork", "Music", "Photos", "Posters", "Gyroids"].includes(s)) return "ArtMusic";
+      if (tg.includes("material") || ["Other", "Materials", "Fossils", "Fish", "Insects", "Sea Creatures"].includes(s)) {
+        return "Materials";
+      }
+      return "Materials";
+    }
+
+    function pickImage(item, variant) {
+      return (
+        normalizeUrl(variant?.image) ||
+        normalizeUrl(variant?.inventoryImage) ||
+        normalizeUrl(item?.image) ||
+        normalizeUrl(item?.inventoryImage) ||
+        normalizeUrl(variant?.storageImage) ||
+        normalizeUrl(variant?.closetImage) ||
+        normalizeUrl(variant?.framedImage) ||
+        normalizeUrl(variant?.albumImage) ||
+        normalizeUrl(variant?.iconImage) ||
+        normalizeUrl(item?.storageImage) ||
+        normalizeUrl(item?.closetImage) ||
+        normalizeUrl(item?.framedImage) ||
+        normalizeUrl(item?.albumImage) ||
+        normalizeUrl(item?.iconImage) ||
+        ""
+      );
+    }
+
+    function renderImg(url, alt, sizeAttr = "") {
+      const safeSrc = escHtml(url || LEAF_FALLBACK_URL);
+      return `<img src="${safeSrc}" alt="${escHtml(alt)}" ${sizeAttr} loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.onerror=null;this.src='https://acnhcdn.com/latest/MenuIcon/Leaf.png';" />`;
+    }
+
+    function parseItemDatabase(rawData) {
+      const byCraftedId = new Map();
+      const byName = new Map();
+      const parsed = [];
+
+      for (let i = 0; i < rawData.length; i++) {
+        const item = rawData[i];
+        if (!item || !item.name) continue;
+
+        const baseIdRaw = item.variants?.[0]?.internalId ?? item.internalId;
+        const baseIdNum = Number(baseIdRaw);
+        if (
+          baseIdRaw === null ||
+          baseIdRaw === undefined ||
+          baseIdRaw === "" ||
+          !Number.isFinite(baseIdNum) ||
+          baseIdNum <= 0
+        ) {
+          continue;
+        }
+
+        const tr = item.translations || {};
+        const en = String(item.name || tr.uSen || tr.USen || tr.eUen || "").trim();
+        const zh = String(tr.cNzh || tr.CNzh || tr.tWzh || tr.TWzh || "").trim();
+        const zhTW = String(tr.tWzh || tr.TWzh || "").trim();
+        const ja = String(tr.jPja || tr.JPja || "").trim();
+        const sourceSheet = String(item.sourceSheet || "");
+        const category = mapCategory(sourceSheet, item.tag);
+
+        const rawVariants =
+          Array.isArray(item.variants) && item.variants.length > 0 ? item.variants : [item];
+
+        const variants = [];
+        for (let vi = 0; vi < rawVariants.length; vi++) {
+          const v = rawVariants[vi] || {};
+          const vIdRaw = v.internalId ?? baseIdRaw;
+          const vIdNum = Number(vIdRaw);
+          if (
+            vIdRaw === null ||
+            vIdRaw === undefined ||
+            vIdRaw === "" ||
+            !Number.isFinite(vIdNum) ||
+            vIdNum <= 0
+          ) {
+            continue;
+          }
+          const hex = formatHexId(vIdNum);
+          const image = pickImage(item, v);
+          const colors = Array.isArray(v.colors)
+            ? v.colors
+            : Array.isArray(item.colors)
+            ? item.colors
+            : [];
+          const label = [v.variation, v.pattern]
+            .filter((x) => typeof x === "string" && x.trim() && x !== "NA")
+            .join(" · ");
+
+          if (category !== "Recipes" && image) {
+            if (!byCraftedId.has(String(vIdNum))) byCraftedId.set(String(vIdNum), image);
+            const nameKey = en.toLowerCase();
+            if (!byName.has(nameKey)) byName.set(nameKey, image);
+          }
+
+          variants.push({ idx: variants.length, internalId: vIdNum, hex, image, colors, label });
+        }
+
+        if (variants.length === 0) continue;
+
+        const hexTokens = variants.flatMap((v) => [v.hex, v.hex.slice(2)]);
+        const searchStr = [en, zh, zhTW, ja, sourceSheet, ...hexTokens].join(" ").toLowerCase();
+
+        parsed.push({
+          id: parsed.length,
+          en,
+          zh,
+          zhTW,
+          ja,
+          sourceSheet,
+          category,
+          craftedItemInternalId: item.craftedItemInternalId ?? null,
+          variants,
+          searchStr,
+        });
+      }
+
+      const hexLookup = new Map();
+      for (const it of parsed) {
+        const siblingImg = it.variants.find((v) => v.image)?.image || "";
+        let recipeImg = "";
+        if (it.category === "Recipes") {
+          if (it.craftedItemInternalId) {
+            recipeImg = byCraftedId.get(String(it.craftedItemInternalId)) || "";
+          }
+          if (!recipeImg) recipeImg = byName.get(it.en.toLowerCase()) || "";
+        }
+        for (const v of it.variants) {
+          if (!v.image) {
+            v.image = recipeImg || siblingImg || LEAF_FALLBACK_URL;
+          }
+          if (!hexLookup.has(v.hex)) {
+            hexLookup.set(v.hex, { itemId: it.id, variantIdx: v.idx });
+          }
+        }
+      }
+
+      return { items: parsed, hexLookup };
+    }
+
+    function getDisplayName(item) {
+      if (state.lang === "zh") return item.zh || item.zhTW || item.en;
+      if (state.lang === "ja") return item.ja || item.en;
+      return item.en;
+    }
+
+    function getSwatchStyle(variant) {
+      const first = (variant.colors || [])[0];
+      const val = first && COLOR_SWATCHES[first];
+      if (!val) return "background-color:#D8D0C1";
+      return val.startsWith("conic-") ? `background:${val}` : `background-color:${val}`;
+    }
+
+    async function fetchItemsDatabase() {
+      state.isLoadingDb = true;
+      state.dbLoadError = null;
+      renderCatalog();
+
+      try {
+        const res = await fetch(ITEMS_DATA_URL);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!Array.isArray(data)) throw new Error("Invalid JSON");
+
+        const { items, hexLookup } = parseItemDatabase(data);
+        state.allItems = items;
+        state.hexLookup = hexLookup;
+        state.isLoadingDb = false;
+        restorePocket();
+        applyFilters();
+        renderPocket();
+        if (state.page === "purchases") renderOrdersPage();
+      } catch (err) {
+        state.isLoadingDb = false;
+        state.dbLoadError = err.message || "Network error";
+        renderCatalog();
+      }
+    }
+
+    // =========================================================================
+    // POCKET STORAGE
+    // =========================================================================
+    function pocketStorageKey() {
+      return state.user?.uid ? `cm_pocket_${state.user.uid}` : "cm_pocket_guest";
+    }
+
+    function savePocket() {
+      try {
+        const slim = state.pocket.map((e) =>
+          e ? { hex: e.hex, itemId: e.itemId, variantIdx: e.variantIdx } : null
+        );
+        localStorage.setItem(pocketStorageKey(), JSON.stringify(slim));
+      } catch {}
+    }
+
+    function restorePocket() {
+      state.pocket.fill(null);
+      state.lastAdded = null;
+      try {
+        const raw = localStorage.getItem(pocketStorageKey());
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (!Array.isArray(parsed) || parsed.length !== MAX_POCKET) return;
+        let last = null;
+        for (let i = 0; i < MAX_POCKET; i++) {
+          const s = parsed[i];
+          if (!s) continue;
+          const hit = s.hex && state.hexLookup.get(String(s.hex).toUpperCase());
+          const item = hit ? state.allItems[hit.itemId] : state.allItems[s.itemId];
+          const variant = hit
+            ? item?.variants[hit.variantIdx]
+            : item?.variants[s.variantIdx] || item?.variants[0];
+          if (item && variant) {
+            const entry = {
+              itemId: item.id,
+              variantIdx: variant.idx,
+              hex: variant.hex,
+              image: variant.image,
+              label: variant.label,
+            };
+            state.pocket[i] = entry;
+            last = entry;
+          }
+        }
+        state.lastAdded = last;
+      } catch {}
+    }
+
+    function addToPocket(itemId, qty = state.addQty) {
+      const item = state.allItems[itemId];
+      if (!item) return;
+      const vIdx = state.selectedVariants.get(item.id) || 0;
+      const variant = item.variants[vIdx] || item.variants[0];
+      const tpl = {
+        itemId: item.id,
+        variantIdx: variant.idx,
+        hex: variant.hex,
+        image: variant.image,
+        label: variant.label,
+      };
+      let added = 0;
+      let lastSlot = -1;
+      for (let i = 0; i < qty; i++) {
+        const openIdx = state.pocket.findIndex((x) => x === null);
+        if (openIdx === -1) break;
+        state.pocket[openIdx] = { ...tpl };
+        lastSlot = openIdx;
+        added++;
+      }
+      if (added === 0) {
+        showToast(t("pocketFull"));
+        return;
+      }
+      state.lastAdded = { ...tpl };
+      state.lastBouncedSlot = lastSlot;
+      savePocket();
+      renderPocket();
+      showToast(t("addedToast", { n: added, name: getDisplayName(item) }));
+    }
+
+    function removeFromPocket(slotIdx) {
+      const entry = state.pocket[slotIdx];
+      if (!entry) return;
+      const item = state.allItems[entry.itemId];
+      state.pocket[slotIdx] = null;
+      savePocket();
+      renderPocket();
+      if (item) showToast(t("removedToast", { name: getDisplayName(item) }));
+    }
+
+    function fillRemainingSlots() {
+      if (!state.lastAdded) {
+        showToast(t("nothingToFill"));
+        return;
+      }
+      let added = 0;
+      for (let i = 0; i < MAX_POCKET; i++) {
+        if (state.pocket[i] === null) {
+          state.pocket[i] = { ...state.lastAdded };
+          added++;
+        }
+      }
+      if (added === 0) return showToast(t("pocketFull"));
+      savePocket();
+      renderPocket();
+      const item = state.allItems[state.lastAdded.itemId];
+      showToast(t("filledToast", { n: added, name: item ? getDisplayName(item) : "" }));
+    }
+
+    function clearPocket() {
+      state.pocket.fill(null);
+      state.lastAdded = null;
+      savePocket();
+      renderPocket();
+      showToast(t("clearedToast"));
+    }
+
+    async function copyHexList() {
+      const hexes = state.pocket.filter(Boolean).map((e) => e.hex);
+      if (hexes.length === 0) return showToast(t("noHexToCopy"));
+      if (await copyToClipboard(hexes.join("\n"))) showToast(t("copiedHex", { n: hexes.length }));
+    }
+
+    function loadHexArrayIntoPocket(hexArray) {
+      state.pocket.fill(null);
+      let loaded = 0;
+      let last = null;
+      for (const rawHex of (hexArray || []).slice(0, MAX_POCKET)) {
+        const hit = state.hexLookup.get(String(rawHex || "").toUpperCase());
+        if (!hit) continue;
+        const item = state.allItems[hit.itemId];
+        const variant = item?.variants[hit.variantIdx];
+        if (!item || !variant) continue;
+        const entry = {
+          itemId: item.id,
+          variantIdx: variant.idx,
+          hex: variant.hex,
+          image: variant.image,
+          label: variant.label,
+        };
+        state.pocket[loaded++] = entry;
+        last = entry;
+      }
+      state.lastAdded = last;
+      savePocket();
+      renderPocket();
+      return loaded;
+    }
+
+    function renderPocket() {
+      const filledCount = getPocketCount();
+      $("pocket-badge").textContent = `${filledCount}/${MAX_POCKET}`;
+      $("mobile-bar-label").textContent = t("mobileBar", { count: filledCount });
+
+      $("pocket-grid").innerHTML = state.pocket
+        .map((entry, idx) => {
+          if (!entry) return `<div class="pocket-slot"></div>`;
+          const item = state.allItems[entry.itemId];
+          const name = item ? getDisplayName(item) : entry.hex;
+          const tip = t("slotRemoveHint", { name: `${name} (${entry.hex})` });
+          const bounce = idx === state.lastBouncedSlot ? "bounce" : "";
+          return `<button type="button" class="pocket-slot filled ${bounce}" data-slot="${idx}" title="${escHtml(tip)}" aria-label="${escHtml(tip)}">${renderImg(entry.image, name)}</button>`;
+        })
+        .join("");
+
+      state.lastBouncedSlot = -1;
+      updateWalletAndCheckoutUI();
+    }
+
+    // =========================================================================
+    // CATALOG & DETAIL MODAL
+    // =========================================================================
+    function renderQuickChips() {
+      $("quick-chips").innerHTML = (t("quickChips") || [])
+        .map((c) => `<button type="button" class="quick-tag" data-quick="${escHtml(c.q)}">${escHtml(c.label)}</button>`)
+        .join("");
+    }
+
+    function renderCategories() {
+      $("category-pills").innerHTML = CATEGORY_KEYS.map((cat) => {
+        const active = state.activeCategory === cat ? "active" : "";
+        return `<button type="button" class="cat-pill ${active}" data-cat="${escHtml(cat)}">${escHtml(t("cats")[cat] || cat)}</button>`;
+      }).join("");
+    }
+
+    function applyFilters() {
+      const tokens = state.searchQuery.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const cat = state.activeCategory;
+      state.filteredItems = state.allItems.filter((item) => {
+        if (cat !== "All" && item.category !== cat) return false;
+        for (const tk of tokens) {
+          if (!item.searchStr.includes(tk)) return false;
+        }
+        return true;
+      });
+      state.shownCount = PAGE_SIZE;
+      renderCatalog();
+    }
+
+    function buildCardHtml(item) {
+      const vIdx = state.selectedVariants.get(item.id) || 0;
+      const variant = item.variants[vIdx] || item.variants[0];
+      const name = getDisplayName(item);
+      const expanded = state.expandedVariants.has(item.id);
+      const maxDots = expanded ? item.variants.length : 7;
+
+      const dotsHtml =
+        item.variants.length > 1
+          ? `<div class="variant-dots">` +
+            item.variants
+              .slice(0, maxDots)
+              .map(
+                (v) =>
+                  `<button type="button" class="variant-dot ${v.idx === variant.idx ? "active" : ""}" data-item-id="${item.id}" data-variant-idx="${v.idx}" style="${getSwatchStyle(v)}" title="${escHtml(v.label || v.colors.join("/") || `#${v.idx + 1}`)}" aria-label="${escHtml(v.label || `Variant ${v.idx + 1}`)}"></button>`
+              )
+              .join("") +
+            (!expanded && item.variants.length > maxDots
+              ? `<button type="button" class="variant-more" data-expand-variants="${item.id}">+${item.variants.length - maxDots}</button>`
+              : "") +
+            `</div>`
+          : "";
+
+      return `
+        <article class="item-card" data-add-item="${item.id}" tabindex="0" role="button" aria-label="${escHtml(name)}">
+          <button type="button" class="item-info-btn" data-detail-item="${item.id}" aria-label="Details">i</button>
+          <div class="item-thumb">${renderImg(variant.image, name, 'width="64" height="64"')}</div>
+          <div class="item-name">${escHtml(name)}</div>
+          <div class="item-hex">${escHtml(variant.hex)}</div>
+          ${dotsHtml}
+        </article>
+      `;
+    }
+
+    function updateSingleCard(itemId) {
+      const item = state.allItems[itemId];
+      const el = document.querySelector(`.item-card[data-add-item="${itemId}"]`);
+      if (!item || !el) return;
+      const tmp = document.createElement("div");
+      tmp.innerHTML = buildCardHtml(item).trim();
+      if (tmp.firstElementChild) el.replaceWith(tmp.firstElementChild);
+    }
+
+    function renderCatalog() {
+      const area = $("catalog-area");
+      const wrap = $("load-more-wrap");
+      const countEl = $("results-count");
+
+      if (state.isLoadingDb) {
+        countEl.textContent = t("loading");
+        wrap.style.display = "none";
+        area.innerHTML = `<div class="card state-box"><div class="spinner"></div><div>${escHtml(t("loading"))}</div></div>`;
+        return;
+      }
+
+      if (state.dbLoadError) {
+        countEl.textContent = t("loadError");
+        wrap.style.display = "none";
+        area.innerHTML = `
+          <div class="card state-box">
+            <div>${escHtml(t("loadError"))}: ${escHtml(state.dbLoadError)}</div>
+            <button type="button" class="btn btn-primary btn-sm" id="retry-db-btn">${escHtml(t("retry"))}</button>
+          </div>`;
+        $("retry-db-btn")?.addEventListener("click", fetchItemsDatabase);
+        return;
+      }
+
+      const total = state.filteredItems.length;
+      const slice = state.filteredItems.slice(0, state.shownCount);
+      countEl.textContent = t("showingCount", {
+        shown: slice.length.toLocaleString(),
+        total: total.toLocaleString(),
+      });
+
+      if (total === 0) {
+        wrap.style.display = "none";
+        area.innerHTML = `<div class="card state-box">${escHtml(t("noResults"))}</div>`;
+        return;
+      }
+
+      area.innerHTML = `<div class="items-grid">${slice.map(buildCardHtml).join("")}</div>`;
+      const left = total - slice.length;
+      if (left > 0) {
+        wrap.style.display = "flex";
+        $("load-more-btn").textContent = t("loadMore", { left: left.toLocaleString() });
+      } else {
+        wrap.style.display = "none";
+      }
+    }
+
+    function openDetailModal(itemId) {
+      state.detailItemId = itemId;
+      renderDetailModal(itemId);
+      $("detail-modal").classList.remove("hidden");
+      syncModalLock();
+    }
+
+    function closeDetailModal() {
+      state.detailItemId = null;
+      $("detail-modal").classList.add("hidden");
+      syncModalLock();
+    }
+
+    function renderDetailModal(itemId) {
+      const item = state.allItems[itemId];
+      if (!item) return;
+      const vIdx = state.selectedVariants.get(item.id) || 0;
+      const variant = item.variants[vIdx] || item.variants[0];
+
+      const varGrid =
+        item.variants.length > 1
+          ? `<div class="label">${escHtml(t("allVariants", { n: item.variants.length }))}</div>
+             <div class="detail-variants">
+               ${item.variants
+                 .map(
+                   (v) => `
+                 <button type="button" class="detail-var ${v.idx === variant.idx ? "active" : ""}" data-detail-var="${v.idx}">
+                   <span class="detail-swatch" style="${getSwatchStyle(v)}"></span>
+                   <span>${escHtml(v.label || v.colors.join("/") || `#${v.idx + 1}`)}</span>
+                   <span style="font-family:var(--font-mono);color:var(--text-muted);font-size:0.62rem;">${escHtml(v.hex)}</span>
+                 </button>`
+                 )
+                 .join("")}
+             </div>`
+          : "";
+
+      $("detail-card-inner").innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span class="count-pill">${escHtml(item.sourceSheet || item.category)}</span>
+          <button type="button" class="btn btn-ghost" id="detail-close-btn">${escHtml(t("close"))} ×</button>
+        </div>
+        <div class="detail-top">
+          <div class="detail-img-box">${renderImg(variant.image, getDisplayName(item), 'width="76" height="76"')}</div>
+          <div style="min-width:0;flex:1;display:flex;flex-direction:column;gap:3px;">
+            <h3 id="detail-title" style="margin:0;font-size:1.1rem;font-weight:800;">${escHtml(getDisplayName(item))}</h3>
+            <div style="font-size:0.78rem;color:var(--text-muted);">EN: ${escHtml(item.en)}</div>
+            ${item.zh ? `<div style="font-size:0.78rem;color:var(--text-muted);">中文: ${escHtml(item.zh)}</div>` : ""}
+            ${item.ja ? `<div style="font-size:0.78rem;color:var(--text-muted);">日本語: ${escHtml(item.ja)}</div>` : ""}
+            <div style="margin-top:3px;"><span class="item-hex">${escHtml(variant.hex)}</span></div>
+          </div>
+        </div>
+        ${varGrid}
+        <div class="detail-actions">
+          <button type="button" class="btn btn-primary" id="detail-add-1">${escHtml(t("add1"))}</button>
+          <button type="button" class="btn btn-secondary" id="detail-add-10">${escHtml(t("add10"))}</button>
+          <button type="button" class="btn btn-secondary" id="detail-fill-40">${escHtml(t("fill40"))}</button>
+        </div>
+      `;
+
+      $("detail-close-btn")?.addEventListener("click", closeDetailModal);
+      $("detail-add-1")?.addEventListener("click", () => addToPocket(item.id, 1));
+      $("detail-add-10")?.addEventListener("click", () => addToPocket(item.id, 10));
+      $("detail-fill-40")?.addEventListener("click", () => {
+        addToPocket(item.id, MAX_POCKET);
+        closeDetailModal();
+      });
+      $("detail-card-inner").querySelectorAll("[data-detail-var]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedVariants.set(item.id, Number(btn.dataset.detailVar));
+          updateSingleCard(item.id);
+          renderDetailModal(item.id);
+        });
+      });
+    }
+
+    // =========================================================================
+    // AUTH & SESSION
+    // =========================================================================
+    function readSavedSession() {
+      for (const store of [localStorage, sessionStorage]) {
+        try {
+          const raw = store.getItem(SESSION_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.uid) return parsed;
+          }
+        } catch {}
+      }
+      return null;
+    }
+
+    function saveSession(user, remember = Boolean(localStorage.getItem(SESSION_KEY))) {
+      try {
+        localStorage.removeItem(SESSION_KEY);
+        sessionStorage.removeItem(SESSION_KEY);
+        (remember ? localStorage : sessionStorage).setItem(SESSION_KEY, JSON.stringify(user));
+      } catch {}
+      state.user = user;
+      updateUserUI();
+      ensureCountdownLoop();
+    }
+
+    function clearSession() {
+      try {
+        localStorage.removeItem(SESSION_KEY);
+        sessionStorage.removeItem(SESSION_KEY);
+      } catch {}
+      state.user = null;
+      state.orders = [];
+      state.walletLogs = [];
+      updateUserUI();
+    }
+
+    function updateUserUI() {
+      const chip = $("top-account-chip");
+      if (!state.user) {
+        chip.classList.remove("visible");
+        $("nav-orders-badge").textContent = "0";
+        updateWalletAndCheckoutUI();
+        return;
+      }
+      const label = state.user.username || state.user.player_name || "Buyer";
+      $("user-display").textContent = label;
+      $("user-avatar").textContent = label.charAt(0).toUpperCase();
+      chip.classList.add("visible");
+
+      if (state.user.player_name && !$("player-name").value.trim()) {
+        $("player-name").value = state.user.player_name;
+      }
+      if (state.user.island_name && !$("island-name").value.trim()) {
+        $("island-name").value = state.user.island_name;
+      }
+      $("acct-username").value = state.user.username || "";
+      $("acct-email").value = state.user.email || "";
+      $("acct-player").value = state.user.player_name || "";
+      $("acct-island").value = state.user.island_name || "";
+      $("nav-orders-badge").textContent = String(state.orders.length || state.user.total_orders || 0);
+      updateWalletAndCheckoutUI();
+    }
+
+    function setAuthAlert(msg = "") {
+      const el = $("auth-alert");
+      el.textContent = msg;
+      el.classList.toggle("visible", Boolean(msg));
+    }
+
+    function setAuthTab(tab) {
+      state.authTab = tab === "signup" ? "signup" : "login";
+      const isLogin = state.authTab === "login";
+      $("tab-login").classList.toggle("active", isLogin);
+      $("tab-signup").classList.toggle("active", !isLogin);
+      $("login-form").classList.toggle("hidden", !isLogin);
+      $("signup-form").classList.toggle("hidden", isLogin);
+      setAuthAlert("");
+    }
+
+    function showAuthGate() {
+      setDrawerOpen(false);
+      closeDetailModal();
+      $("auth-gate").classList.remove("hidden");
+      setAuthTab("login");
+      syncModalLock();
+    }
+
+    function hideAuthGate() {
+      $("auth-gate").classList.add("hidden");
+      setAuthAlert("");
+      syncModalLock();
+    }
+
+    async function verifySavedSession() {
+      const saved = readSavedSession();
+      if (!saved?.uid) {
+        showAuthGate();
+        return;
+      }
+      state.user = saved;
+      updateUserUI();
+      restorePocket();
+      renderPocket();
+      hideAuthGate();
+
+      try {
+        const dbApi = await waitForNookDB();
+        const fresh = await dbApi.getUser(saved.uid);
+        if (!fresh) {
+          clearSession();
+          showAuthGate();
+          return;
+        }
+        saveSession(fresh);
+        await loadOrders();
+      } catch (err) {
+        console.warn("Session refresh skipped:", err);
+      }
+    }
+
+    async function handleLoginSubmit(ev) {
+      ev.preventDefault();
+      const identifier = $("login-identifier").value.trim();
+      const password = $("login-password").value;
+      const remember = $("login-remember").checked;
+      if (!identifier || !password) return setAuthAlert(t("errLoginFields"));
+
+      const btn = $("login-submit");
+      btn.disabled = true;
+      setAuthAlert("");
+      try {
+        const dbApi = await waitForNookDB();
+        const user = await dbApi.login({ identifier, password });
+        saveSession(user, remember);
+        restorePocket();
+        renderPocket();
+        $("login-password").value = "";
+        hideAuthGate();
+        await loadOrders();
+      } catch (err) {
+        setAuthAlert(friendlyDbError(err));
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function handleSignupSubmit(ev) {
+      ev.preventDefault();
+      const username = $("signup-username").value.trim();
+      const email = $("signup-email").value.trim();
+      const password = $("signup-password").value;
+      const confirm = $("signup-confirm").value;
+      const player_name = $("signup-player").value.trim();
+      const island_name = $("signup-island").value.trim();
+      const remember = $("signup-remember").checked;
+
+      if (username.length < 3 || username.length > 24) return setAuthAlert(t("errSignupUsername"));
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return setAuthAlert(t("errInvalidEmail"));
+      if (password.length < 8) return setAuthAlert(t("errPasswordLength"));
+      if (password !== confirm) return setAuthAlert(t("errPasswordMismatch"));
+
+      const btn = $("signup-submit");
+      btn.disabled = true;
+      setAuthAlert("");
+      try {
+        const dbApi = await waitForNookDB();
+        const user = await dbApi.signup({
+          username,
+          email,
+          password,
+          player_name,
+          island_name,
+          language: state.lang,
+        });
+        saveSession(user, remember);
+        restorePocket();
+        renderPocket();
+        $("signup-password").value = "";
+        $("signup-confirm").value = "";
+        hideAuthGate();
+        await loadOrders();
+      } catch (err) {
+        setAuthAlert(friendlyDbError(err));
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function handleLogout() {
+      clearSession();
+      $("player-name").value = "";
+      $("island-name").value = "";
+      $("order-status").className = "status-box";
+      switchPage("store");
+      showAuthGate();
+    }
+
+    // =========================================================================
+    // REDEEM CODE & WALLET
+    // =========================================================================
+    async function handleRedeemSubmit(ev) {
+      ev.preventDefault();
+      if (!state.user?.uid) return showAuthGate();
+      const code = $("redeem-input").value.trim().toUpperCase();
+      const fb = $("redeem-feedback");
+      const btn = $("redeem-btn");
+
+      fb.className = "redeem-feedback";
+      if (!/^CMART-[A-Z0-9]{4}-[A-Z0-9]{4}$/.test(code)) {
+        fb.className = "redeem-feedback visible err";
+        fb.textContent = t("errCodeFormat");
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = t("redeeming");
+      try {
+        const dbApi = await waitForNookDB();
+        const { user, reward } = await dbApi.redeemCode(state.user.uid, code);
+        saveSession(user);
+        $("redeem-input").value = "";
+        fb.className = "redeem-feedback visible ok";
+        if (reward.kind === "credits") {
+          fb.textContent = t("redeemCreditsOk", {
+            n: reward.credits,
+            b: reward.balanceAfter.toLocaleString(),
+          });
+        } else {
+          fb.textContent = t("redeemPassOk", { label: reward.label });
+        }
+        loadWalletLogs();
+      } catch (err) {
+        fb.className = "redeem-feedback visible err";
+        fb.textContent = friendlyDbError(err);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = t("redeemBtn");
+      }
+    }
+
+    async function loadWalletLogs() {
+      if (!state.user?.uid) return;
+      const wrap = $("wallet-logs-wrap");
+      try {
+        const dbApi = await waitForNookDB();
+        state.walletLogs = await dbApi.getWalletLogs(state.user.uid);
+        if (state.walletLogs.length === 0) {
+          wrap.innerHTML = `<div style="color:var(--text-muted);font-size:0.82rem;font-weight:600;">${escHtml(t("noWalletLogs"))}</div>`;
+          return;
+        }
+        const labels = t("walletLogLabels") || {};
+        wrap.innerHTML = state.walletLogs
+          .map((row) => {
+            const label = labels[row.kind] || row.kind;
+            const detail =
+              row.kind === "redeem_pass"
+                ? `${label} · ${row.label || ""}`
+                : row.code
+                ? `${label} · ${row.code}`
+                : `${label} · ${row.order_id || ""}`;
+            const deltaText =
+              row.kind === "redeem_pass"
+                ? `+${row.label || "Pass"}`
+                : row.kind === "dispatch_pass"
+                ? "Pass"
+                : `${row.delta > 0 ? "+" : ""}${row.delta}`;
+            const cls = row.delta > 0 || row.kind === "redeem_pass" ? "plus" : "minus";
+            return `
+              <div class="ledger-row">
+                <div>
+                  <div>${escHtml(detail)}</div>
+                  <div style="font-size:0.72rem;color:var(--text-muted);">${escHtml(formatDateTime(row.created_at_ms))}</div>
+                </div>
+                <span class="ledger-delta ${cls}">${escHtml(deltaText)}</span>
+              </div>`;
+          })
+          .join("");
+      } catch (err) {
+        wrap.innerHTML = `<div style="color:var(--danger);font-size:0.82rem;">${escHtml(friendlyDbError(err))}</div>`;
+      }
+    }
+
+    // =========================================================================
+    // DISPATCH ORDER
+    // =========================================================================
+    function buildOrderSummary() {
+      const m = new Map();
+      for (const e of state.pocket) {
+        if (!e) continue;
+        if (!m.has(e.hex)) {
+          const item = state.allItems[e.itemId];
+          m.set(e.hex, {
+            hex: e.hex,
+            count: 0,
+            en: item?.en || e.hex,
+            zh: item?.zh || "",
+            ja: item?.ja || "",
+            image: e.image || LEAF_FALLBACK_URL,
+          });
+        }
+        m.get(e.hex).count++;
+      }
+      return Array.from(m.values());
+    }
+
+    function renderOrderStatus({ type, title, message, queuePos, dodoCode, showDraftBtn }) {
+      const box = $("order-status");
+      box.className = `status-box visible ${type}`;
+      const dodoHtml = dodoCode
+        ? `<div class="dodo-panel">
+             <div class="label">${escHtml(t("statusDodoLabel"))}</div>
+             <div class="dodo-code">${escHtml(dodoCode)}</div>
+             <button type="button" class="btn btn-primary btn-sm" id="copy-dodo-btn" data-dodo="${escHtml(dodoCode)}">${escHtml(t("statusCopyDodo"))}</button>
+           </div>`
+        : "";
+      const draftHtml = showDraftBtn
+        ? `<button type="button" class="btn btn-secondary btn-sm" id="save-draft-btn">${escHtml(t("saveDraftBtn"))}</button>`
+        : "";
+
+      box.innerHTML = `
+        <div style="font-weight:800;">${escHtml(title)}${queuePos ? ` · ${escHtml(t("statusQueue", { v: queuePos }))}` : ""}</div>
+        ${message ? `<div>${escHtml(message)}</div>` : ""}
+        ${dodoHtml}
+        ${draftHtml}
+      `;
+
+      $("copy-dodo-btn")?.addEventListener("click", async (e) => {
+        const code = e.currentTarget.dataset.dodo || "";
+        if (code && (await copyToClipboard(code))) showToast(t("copiedDodo", { code }));
+      });
+
+      $("save-draft-btn")?.addEventListener("click", async () => {
+        if (!state.lastOfflineDraft || !state.user?.uid) return;
+        const btn = $("save-draft-btn");
+        btn.disabled = true;
+        try {
+          const dbApi = await waitForNookDB();
+          await dbApi.saveDraftOrder(state.user.uid, state.lastOfflineDraft);
+          state.lastOfflineDraft = null;
+          btn.style.display = "none";
+          showToast(t("draftSavedToast"));
+          await loadOrders();
+        } catch (err) {
+          btn.disabled = false;
+          showToast(friendlyDbError(err));
+        }
+      });
+    }
+
+    async function dispatchToBotPort(payload) {
+      const base = getOrderApiBase();
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 15000);
+      try {
+        const res = await fetch(`${base}/api/order`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload),
+          signal: ctrl.signal,
+        });
+        const data = await res.json().catch(() => ({}));
+        return { ok: res.ok, data };
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    async function handleOrderSubmit(ev) {
+      ev.preventDefault();
+      if (!state.user?.uid) return showAuthGate();
+
+      const items = state.pocket.filter(Boolean).map((e) => e.hex);
+      const check = evaluateDispatch(items.length, state.user);
+      const player_name = $("player-name").value.trim();
+      const island_name = $("island-name").value.trim();
+
+      if (!check.allowed) {
+        return renderOrderStatus({ type: "error", title: t("statusErrorTitle"), message: check.hint });
+      }
+      if (!player_name || !island_name) {
+        return renderOrderStatus({ type: "error", title: t("statusErrorTitle"), message: t("errMissingPlayer") });
+      }
+
+      const item_summary = buildOrderSummary();
+      const btn = $("submit-btn");
+      btn.disabled = true;
+      btn.textContent = t("submitting");
+      state.lastOfflineDraft = null;
+
+      try {
+        const { ok, data } = await dispatchToBotPort({
+          uid: state.user.uid,
+          username: state.user.username,
+          player_name,
+          island_name,
+          payment_mode: check.mode,
+          items,
+          item_count: items.length,
+        });
+
+        if (!ok) {
+          renderOrderStatus({
+            type: "error",
+            title: t("statusErrorTitle"),
+            message: data?.detail || data?.message || t("statusInvalidCode"),
+          });
+          return;
+        }
+
+        const queuePos = data.queue_position ?? data.position ?? null;
+        const dodoCode = data.dodo_code || data.dodo || null;
+        const dbApi = await waitForNookDB();
+        const { user: updatedUser } = await dbApi.completeDispatchOrder(state.user.uid, {
+          username: state.user.username,
+          player_name,
+          island_name,
+          items,
+          item_count: items.length,
+          item_summary,
+          status: data.status || "queued",
+          queue_position: queuePos,
+          dodo_code: dodoCode,
+        });
+
+        saveSession(updatedUser);
+        await loadOrders();
+        renderOrderStatus({
+          type: "success",
+          title: t("statusSuccessTitle"),
+          message: data.message || "",
+          queuePos,
+          dodoCode,
+        });
+      } catch {
+        state.lastOfflineDraft = {
+          username: state.user.username,
+          player_name,
+          island_name,
+          items,
+          item_count: items.length,
+          item_summary,
+        };
+        renderOrderStatus({
+          type: "warn",
+          title: t("statusOfflineTitle"),
+          message: t("statusOfflineBody", { url: getOrderApiBase() }),
+          showDraftBtn: true,
+        });
+      } finally {
+        btn.textContent = t("submitOrder");
+        updateWalletAndCheckoutUI();
+      }
+    }
+
+    // =========================================================================
+    // ORDERS PAGE
+    // =========================================================================
+    async function loadOrders() {
+      if (!state.user?.uid) return;
+      try {
+        const dbApi = await waitForNookDB();
+        state.orders = await dbApi.getOrders(state.user.uid);
+        $("nav-orders-badge").textContent = String(state.orders.length);
+        if (state.page === "purchases") renderOrdersPage();
+      } catch (err) {
+        if (state.page === "purchases") {
+          $("orders-list-wrap").innerHTML = `<div class="card state-box" style="color:var(--danger);">${escHtml(friendlyDbError(err))}</div>`;
+        }
+      }
+    }
+
+    function renderOrderFilterPills() {
+      const filters = t("orderFilters") || {};
+      $("order-filter-pills").innerHTML = ["all", "queued", "delivered", "pending_offline"]
+        .map(
+          (k) =>
+            `<button type="button" class="cat-pill ${state.orderFilter === k ? "active" : ""}" data-order-filter="${k}">${escHtml(filters[k] || k)}</button>`
+        )
+        .join("");
+    }
+
+    function renderOrdersPage() {
+      renderOrderFilterPills();
+      $("kpi-orders").textContent = state.orders.length.toLocaleString();
+      $("kpi-items").textContent = state.orders
+        .reduce((s, o) => s + Number(o.item_count || (o.items || []).length || 0), 0)
+        .toLocaleString();
+      $("kpi-pending").textContent = state.orders
+        .filter((o) => o.status === "pending_offline")
+        .length.toLocaleString();
+
+      const list =
+        state.orderFilter === "all"
+          ? state.orders
+          : state.orders.filter((o) => o.status === state.orderFilter);
+
+      const wrap = $("orders-list-wrap");
+      if (list.length === 0) {
+        wrap.innerHTML = `
+          <div class="card state-box">
+            <div>${escHtml(t("noOrdersYet"))}</div>
+            <button type="button" class="btn btn-primary btn-sm" id="empty-store-btn">${escHtml(t("goStoreBtn"))}</button>
+          </div>`;
+        $("empty-store-btn")?.addEventListener("click", () => switchPage("store"));
+        return;
+      }
+
+      const labels = t("statusLabels") || {};
+      wrap.innerHTML = list
+        .map((o) => {
+          const oid = o.order_id || o.id;
+          const st = ["queued", "delivered", "pending_offline"].includes(o.status)
+            ? o.status
+            : "queued";
+          const summary = Array.isArray(o.item_summary) ? o.item_summary : [];
+          const strip = summary
+            .slice(0, 12)
+            .map((s) => {
+              const hit = s.hex && state.hexLookup.get(String(s.hex).toUpperCase());
+              const live = hit ? state.allItems[hit.itemId]?.variants[hit.variantIdx] : null;
+              const img = live?.image || s.image || LEAF_FALLBACK_URL;
+              const nm = (state.lang === "zh" ? s.zh : state.lang === "ja" ? s.ja : s.en) || s.hex;
+              return `<div class="order-thumb" title="${escHtml(`${nm} ×${s.count}`)}">${renderImg(img, nm)}${s.count > 1 ? `<span class="order-thumb-qty">×${s.count}</span>` : ""}</div>`;
+            })
+            .join("");
+
+          return `
+            <article class="card order-card">
+              <div class="order-head">
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="order-id">${escHtml(oid)}</span>
+                  <span class="badge ${st}">${escHtml(labels[st] || st)}</span>
+                </div>
+                <span style="font-size:0.76rem;color:var(--text-muted);font-weight:600;">${escHtml(formatDateTime(o.created_at_ms))}</span>
+              </div>
+              <div class="order-grid">
+                <div>
+                  <div class="order-k">${escHtml(t("playerLabel"))} / ${escHtml(t("islandLabel"))}</div>
+                  <div class="order-v">${escHtml(o.player_name || "—")} @ ${escHtml(o.island_name || "—")}</div>
+                </div>
+                <div>
+                  <div class="order-k">${escHtml(t("itemsUnit"))}</div>
+                  <div class="order-v">${Number(o.item_count || (o.items || []).length)} (${escHtml(o.payment_mode === "pass" ? "Pass" : "Credits")})</div>
+                </div>
+                <div>
+                  <div class="order-k">${escHtml(t("statusDodoLabel"))}</div>
+                  <div class="order-v" style="font-family:var(--font-mono);color:var(--teal);">${escHtml(o.dodo_code || "—")}</div>
+                </div>
+              </div>
+              ${strip ? `<div class="order-strip">${strip}</div>` : ""}
+              <div class="order-actions">
+                ${o.dodo_code ? `<button type="button" class="btn btn-secondary btn-sm" data-copy-dodo="${escHtml(o.dodo_code)}">${escHtml(t("statusCopyDodo"))}</button>` : ""}
+                <button type="button" class="btn btn-secondary btn-sm" data-reorder="${escHtml(oid)}">${escHtml(t("reorderBtn"))}</button>
+                ${st === "pending_offline" ? `<button type="button" class="btn btn-primary btn-sm" data-retry-order="${escHtml(oid)}">${escHtml(t("retrySendBtn"))}</button>` : ""}
+              </div>
+            </article>`;
+        })
+        .join("");
+    }
+
+    async function retryOfflineOrder(orderId, btnEl) {
+      const order = state.orders.find((o) => (o.order_id || o.id) === orderId);
+      if (!order || !state.user?.uid) return;
+      const items = order.items || [];
+      const check = evaluateDispatch(items.length, state.user);
+      if (!check.allowed) return showToast(check.hint);
+
+      btnEl.disabled = true;
+      try {
+        const { ok, data } = await dispatchToBotPort({
+          uid: state.user.uid,
+          username: state.user.username,
+          player_name: order.player_name,
+          island_name: order.island_name,
+          payment_mode: check.mode,
+          items,
+          item_count: items.length,
+        });
+        if (!ok) return showToast(data?.detail || data?.message || t("statusInvalidCode"));
+        const dbApi = await waitForNookDB();
+        const { user } = await dbApi.completeDispatchOrder(
+          state.user.uid,
+          {
+            ...order,
+            status: data.status || "queued",
+            queue_position: data.queue_position ?? data.position ?? null,
+            dodo_code: data.dodo_code || data.dodo || null,
+          },
+          order.id || orderId
+        );
+        saveSession(user);
+        showToast(t("statusSuccessTitle"));
+        await loadOrders();
+      } catch {
+        showToast(t("connFail", { url: getOrderApiBase() }));
+      } finally {
+        btnEl.disabled = false;
+      }
+    }
+
+    // =========================================================================
+    // NAVIGATION, I18N & SETTINGS
+    // =========================================================================
+    function switchPage(page, focusRedeem = false) {
+      const valid = ["store", "purchases", "account"].includes(page) ? page : "store";
+      state.page = valid;
+      document.querySelectorAll(".page-view").forEach((el) => {
+        el.classList.toggle("active", el.id === `page-${valid}`);
+      });
+      document.querySelectorAll(".nav-tab").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.page === valid);
+      });
+      $("mobile-bar").classList.toggle("store-only", valid === "store");
+      setDrawerOpen(false);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+
+      if (valid === "purchases") {
+        loadOrders();
+      } else if (valid === "account") {
+        $("api-url-input").value = getOrderApiBase();
+        updateUserUI();
+        loadWalletLogs();
+        if (focusRedeem) setTimeout(() => $("redeem-input")?.focus(), 120);
+      }
+    }
+
+    function applyLanguage(lang, closeGate = false) {
+      state.lang = I18N[lang] ? lang : "en";
+      document.documentElement.lang =
+        state.lang === "zh" ? "zh-Hant" : state.lang === "ja" ? "ja" : "en";
+      try { localStorage.setItem(LANG_STORAGE_KEY, state.lang); } catch {}
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const v = t(el.dataset.i18n);
+        if (typeof v === "string") el.textContent = v;
+      });
+      $("search-input").placeholder = t("searchPlaceholder");
+      document.querySelectorAll("[data-switch-lang]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.switchLang === state.lang);
+      });
+
+      renderQuickChips();
+      renderCategories();
+      renderOrderFilterPills();
+      renderCatalog();
+      renderPocket();
+      if (state.detailItemId !== null) renderDetailModal(state.detailItemId);
+      if (state.page === "purchases") renderOrdersPage();
+      if (state.page === "account") loadWalletLogs();
+
+      if (closeGate) {
+        $("lang-gate").classList.add("hidden");
+        syncModalLock();
+        verifySavedSession();
+      }
+    }
+
+    async function handleProfileSave(ev) {
+      ev.preventDefault();
+      if (!state.user?.uid) return;
+      const p = $("acct-player").value.trim();
+      const isl = $("acct-island").value.trim();
+      const btn = $("save-profile-btn");
+      btn.disabled = true;
+      try {
+        const dbApi = await waitForNookDB();
+        await dbApi.updateProfile(state.user.uid, { player_name: p, island_name: isl });
+        state.user.player_name = p;
+        state.user.island_name = isl;
+        $("player-name").value = p;
+        $("island-name").value = isl;
+        saveSession(state.user);
+        showToast(t("profileSavedToast"));
+      } catch (err) {
+        showToast(friendlyDbError(err));
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function handlePasswordChange(ev) {
+      ev.preventDefault();
+      if (!state.user?.uid) return;
+      const cur = $("pw-current").value;
+      const nw = $("pw-new").value;
+      const cnf = $("pw-confirm").value;
+      if (nw.length < 8) return showToast(t("errPasswordLength"));
+      if (nw !== cnf) return showToast(t("errPasswordMismatch"));
+
+      const btn = $("save-pw-btn");
+      btn.disabled = true;
+      try {
+        const dbApi = await waitForNookDB();
+        await dbApi.changePassword(state.user.uid, cur, nw);
+        $("pw-current").value = "";
+        $("pw-new").value = "";
+        $("pw-confirm").value = "";
+        showToast(t("pwUpdatedToast"));
+      } catch (err) {
+        showToast(friendlyDbError(err));
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function testBotConnection() {
+      const url = getOrderApiBase();
+      const out = $("conn-result");
+      out.className = "conn-out visible";
+      out.textContent = "...";
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 5000);
+      try {
+        let res = await fetch(`${url}/api/health`, { signal: ctrl.signal });
+        if (res.status === 404) res = await fetch(`${url}/docs`, { signal: ctrl.signal });
+        if (res.ok || res.status < 500) {
+          out.className = "conn-out visible ok";
+          out.textContent = t("connOk", { url });
+        } else {
+          throw new Error(`HTTP ${res.status}`);
+        }
+      } catch {
+        out.className = "conn-out visible fail";
+        out.textContent = t("connFail", { url });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function setDrawerOpen(open) {
+      $("side-panel").classList.toggle("open", open);
+      $("drawer-backdrop").classList.toggle("open", open);
+      document.body.classList.toggle("drawer-open", open);
+    }
+
+    // =========================================================================
+    // EVENT BINDINGS & BOOT
+    // =========================================================================
+    document.querySelectorAll("[data-select-lang]").forEach((btn) =>
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.selectLang, true))
+    );
+    document.querySelectorAll("[data-switch-lang]").forEach((btn) =>
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.switchLang, false))
+    );
+    document.querySelectorAll("[data-auth-tab]").forEach((btn) =>
+      btn.addEventListener("click", () => setAuthTab(btn.dataset.authTab))
+    );
+    document.querySelectorAll("[data-page]").forEach((btn) =>
+      btn.addEventListener("click", () => switchPage(btn.dataset.page))
+    );
+    $("brand-home").addEventListener("click", () => switchPage("store"));
+    $("top-wallet-badge").addEventListener("click", () => switchPage("account", true));
+    $("open-redeem-link").addEventListener("click", () => switchPage("account", true));
+
+    $("login-form").addEventListener("submit", handleLoginSubmit);
+    $("signup-form").addEventListener("submit", handleSignupSubmit);
+    $("account-logout-btn").addEventListener("click", handleLogout);
+    $("redeem-form").addEventListener("submit", handleRedeemSubmit);
+
+    $("category-pills").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-cat]");
+      if (!btn) return;
+      state.activeCategory = btn.dataset.cat;
+      renderCategories();
+      applyFilters();
+    });
+
+    $("quick-chips").addEventListener("click", (e) => {
+      const chip = e.target.closest("[data-quick]");
+      if (!chip) return;
+      $("search-input").value = chip.dataset.quick;
+      $("search-clear").classList.add("visible");
+      state.activeCategory = "All";
+      state.searchQuery = chip.dataset.quick;
+      renderCategories();
+      applyFilters();
+    });
+
+    document.querySelectorAll("[data-qty]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        state.addQty = Number(btn.dataset.qty) || 1;
+        document.querySelectorAll("[data-qty]").forEach((b) =>
+          b.classList.toggle("active", b === btn)
+        );
+      });
+    });
+
+    $("search-input").addEventListener("input", (e) => {
+      const v = e.target.value;
+      $("search-clear").classList.toggle("visible", v.length > 0);
+      clearTimeout(state.searchTimer);
+      state.searchTimer = setTimeout(() => {
+        state.searchQuery = v;
+        applyFilters();
+      }, 100);
+    });
+
+    $("search-clear").addEventListener("click", () => {
+      $("search-input").value = "";
+      $("search-clear").classList.remove("visible");
+      state.searchQuery = "";
+      applyFilters();
+      $("search-input").focus();
+    });
+
+    $("load-more-btn").addEventListener("click", () => {
+      state.shownCount += PAGE_SIZE;
+      renderCatalog();
+    });
+
+    $("catalog-area").addEventListener("click", (e) => {
+      const infoBtn = e.target.closest("[data-detail-item]");
+      if (infoBtn) {
+        e.stopPropagation();
+        openDetailModal(Number(infoBtn.dataset.detailItem));
+        return;
+      }
+      const expandBtn = e.target.closest("[data-expand-variants]");
+      if (expandBtn) {
+        e.stopPropagation();
+        const itemId = Number(expandBtn.dataset.expandVariants);
+        state.expandedVariants.add(itemId);
+        updateSingleCard(itemId);
+        return;
+      }
+      const dot = e.target.closest(".variant-dot");
+      if (dot) {
+        e.stopPropagation();
+        const itemId = Number(dot.dataset.itemId);
+        state.selectedVariants.set(itemId, Number(dot.dataset.variantIdx));
+        updateSingleCard(itemId);
+        return;
+      }
+      const card = e.target.closest("[data-add-item]");
+      if (card) addToPocket(Number(card.dataset.addItem));
+    });
+
+    $("catalog-area").addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        const card = e.target.closest("[data-add-item]");
+        if (card) {
+          e.preventDefault();
+          addToPocket(Number(card.dataset.addItem));
+        }
+      }
+    });
+
+    $("detail-modal").addEventListener("click", (e) => {
+      if (e.target.id === "detail-modal") closeDetailModal();
+    });
+
+    $("pocket-grid").addEventListener("click", (e) => {
+      const slot = e.target.closest("[data-slot]");
+      if (slot) removeFromPocket(Number(slot.dataset.slot));
+    });
+
+    $("btn-fill").addEventListener("click", fillRemainingSlots);
+    $("btn-copy-hex").addEventListener("click", copyHexList);
+    $("btn-clear").addEventListener("click", clearPocket);
+    $("order-form").addEventListener("submit", handleOrderSubmit);
+
+    $("refresh-orders-btn").addEventListener("click", loadOrders);
+    $("order-filter-pills").addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-order-filter]");
+      if (!btn) return;
+      state.orderFilter = btn.dataset.orderFilter;
+      renderOrdersPage();
+    });
+
+    $("orders-list-wrap").addEventListener("click", async (e) => {
+      const cp = e.target.closest("[data-copy-dodo]");
+      if (cp) {
+        const code = cp.dataset.copyDodo;
+        if (await copyToClipboard(code)) showToast(t("copiedDodo", { code }));
+        return;
+      }
+      const re = e.target.closest("[data-reorder]");
+      if (re) {
+        const ord = state.orders.find((o) => (o.order_id || o.id) === re.dataset.reorder);
+        if (ord) {
+          const n = loadHexArrayIntoPocket(ord.items || []);
+          switchPage("store");
+          showToast(t("reorderedToast", { n }));
+        }
+        return;
+      }
+      const rt = e.target.closest("[data-retry-order]");
+      if (rt) retryOfflineOrder(rt.dataset.retryOrder, rt);
+    });
+
+    $("profile-form").addEventListener("submit", handleProfileSave);
+    $("password-form").addEventListener("submit", handlePasswordChange);
+    $("refresh-wallet-btn").addEventListener("click", loadWalletLogs);
+
+    $("save-api-url-btn").addEventListener("click", () => {
+      const val = $("api-url-input").value.trim().replace(/\/$/, "");
+      if (!/^https?:\/\/.+/i.test(val)) return;
+      try { localStorage.setItem(API_URL_STORAGE_KEY, val); } catch {}
+      showToast(t("urlSavedToast", { url: val }));
+    });
+    $("reset-api-url-btn").addEventListener("click", () => {
+      try { localStorage.removeItem(API_URL_STORAGE_KEY); } catch {}
+      $("api-url-input").value = DEFAULT_API_BASE_URL;
+      showToast(t("urlSavedToast", { url: DEFAULT_API_BASE_URL }));
+    });
+    $("test-api-url-btn").addEventListener("click", testBotConnection);
+
+    $("mobile-pocket-btn").addEventListener("click", () => setDrawerOpen(true));
+    $("drawer-close").addEventListener("click", () => setDrawerOpen(false));
+    $("drawer-backdrop").addEventListener("click", () => setDrawerOpen(false));
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        setDrawerOpen(false);
+        closeDetailModal();
+      }
+    });
+
+    (function init() {
+      $("api-url-input").value = getOrderApiBase();
+      let savedLang = null;
+      try { savedLang = localStorage.getItem(LANG_STORAGE_KEY); } catch {}
+
+      if (savedLang && I18N[savedLang]) {
+        applyLanguage(savedLang, true);
+      } else {
+        applyLanguage("en", false);
+      }
+      fetchItemsDatabase();
+    })();
+  </script>
+</body>
+</html>
