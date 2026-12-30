@@ -2470,6 +2470,290 @@ button, input, select {
       .cm-order-actions .btn { flex: 1 1 auto; min-height: 42px; }
     }
   </style>
+<style id="cm-overhaul-css">
+html { scrollbar-gutter: stable; }
+#order-status { display: none !important; }
+
+@media (min-width: 1024px) {
+  .store-layout { display: block !important; padding-right: 458px !important; }
+  .side-col {
+    position: fixed !important;
+    top: var(--cm-side-top, 84px) !important;
+    right: var(--cm-side-right, max(22px, calc((100vw - 1480px) / 2 + 22px))) !important;
+    width: var(--cm-side-w, 412px) !important;
+    height: calc(100dvh - var(--cm-side-top, 84px) - 18px) !important;
+    max-height: none !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    overscroll-behavior: contain;
+    scrollbar-gutter: stable;
+    z-index: 30;
+    padding: 2px 6px 20px 2px !important;
+    contain: layout style;
+  }
+  .side-col::-webkit-scrollbar { width: 7px; }
+  .side-col::-webkit-scrollbar-track { background: transparent; }
+  .side-col::-webkit-scrollbar-thumb { background: rgba(61, 53, 46, 0.16); border-radius: 999px; }
+  .side-col::-webkit-scrollbar-thumb:hover { background: rgba(61, 53, 46, 0.28); }
+}
+@media (min-width: 1024px) and (max-width: 1120px) {
+  .store-layout { padding-right: 402px !important; }
+  .side-col { width: var(--cm-side-w, 368px) !important; }
+}
+@media (max-width: 1023px) {
+  .side-col {
+    max-height: 86dvh !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    overflow-y: auto;
+  }
+  #live-order-dock.on-store {
+    bottom: max(76px, calc(env(safe-area-inset-bottom) + 70px)) !important;
+  }
+}
+
+.items-grid { grid-template-columns: repeat(auto-fill, minmax(166px, 1fr)); gap: 14px; }
+.item-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 8px !important;
+  padding: 10px 10px 11px !important;
+  border-radius: 18px !important;
+  cursor: default !important;
+  position: relative;
+  min-height: 238px;
+  background: var(--surface);
+  border: 2px solid var(--border);
+  box-shadow: var(--bevel-top), 0 4px 0 var(--ledge-soft);
+  transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.12s ease;
+}
+.item-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--bevel-top), 0 6px 0 var(--ledge-soft), 0 10px 22px rgba(61, 53, 46, 0.08);
+  transform: translateY(-2px);
+}
+.item-card:active { transform: translateY(0) !important; }
+.item-card.is-in-pocket {
+  border-color: rgba(40, 168, 125, 0.72) !important;
+  box-shadow: var(--bevel-top), 0 5px 0 rgba(40, 168, 125, 0.25), 0 10px 20px rgba(40, 168, 125, 0.08) !important;
+}
+.cm-card-qty-pill {
+  position: absolute; top: 8px; left: 8px; z-index: 3;
+  min-width: 24px; height: 22px; padding: 0 7px; border-radius: 999px;
+  background: var(--teal); color: #FFFFFF;
+  font-family: var(--font-mono); font-size: 0.72rem; font-weight: 800;
+  display: inline-flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 0 rgba(25, 118, 86, 0.35); pointer-events: none;
+}
+.cm-card-qty-pill.hidden { display: none !important; }
+.item-info-btn {
+  top: 8px !important; right: 8px !important; opacity: 0.78 !important;
+  width: 24px !important; height: 24px !important; border-radius: 50% !important; z-index: 3;
+}
+.item-card:hover .item-info-btn { opacity: 1 !important; }
+.item-thumb {
+  width: 100%; height: 98px !important; border-radius: 13px;
+  background: linear-gradient(180deg, #FCF9F2 0%, #F4EFE3 100%);
+  border: 1.5px solid rgba(214, 206, 192, 0.58);
+  display: grid; place-items: center; cursor: pointer; overflow: hidden;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
+}
+.item-thumb:hover { border-color: var(--teal); background: linear-gradient(180deg, #FFFFFF 0%, #EFFAF5 100%); }
+.item-thumb img { width: 74px !important; height: 74px !important; object-fit: contain; transition: transform 0.16s var(--ease-spring); }
+.item-thumb:hover img { transform: scale(1.06); }
+.item-name {
+  text-align: center; font-size: 0.84rem !important; font-weight: 800 !important;
+  line-height: 1.28 !important; min-height: 2.56em !important; cursor: pointer; padding: 0 2px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.cm-card-meta-row { min-height: 26px; display: flex; align-items: center; justify-content: center; }
+.cm-card-cat-chip {
+  font-size: 0.67rem; font-weight: 800; color: var(--text-muted);
+  background: var(--surface-soft); border: 1px solid rgba(214, 206, 192, 0.8);
+  border-radius: 999px; padding: 2px 9px; line-height: 1.4;
+  max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.cm-var-trigger {
+  display: inline-flex; align-items: center; gap: 5px; max-width: 100%;
+  padding: 3px 8px 3px 5px; border-radius: 999px;
+  border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--text);
+  font-size: 0.68rem; font-weight: 800; cursor: pointer; line-height: 1.2;
+  box-shadow: 0 2px 0 var(--ledge-soft);
+  transition: border-color 0.12s ease, background-color 0.12s ease, transform 0.1s ease;
+}
+.cm-var-trigger:hover { border-color: var(--teal); background: var(--teal-soft); transform: translateY(-1px); }
+.cm-var-stack { display: inline-flex; align-items: center; flex-shrink: 0; }
+.cm-var-stack span {
+  width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #FFFFFF;
+  box-shadow: 0 0 0 1px rgba(61, 53, 46, 0.18); margin-left: -4px;
+}
+.cm-var-stack span:first-child { margin-left: 0; }
+.cm-var-trigger-lbl { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 82px; }
+.cm-stepper-row {
+  margin-top: auto; display: grid; grid-template-columns: 36px 1fr 36px; align-items: center; gap: 4px;
+  background: var(--surface-soft); border: 1.5px solid var(--border); border-radius: 12px; padding: 3px;
+}
+.item-card.is-in-pocket .cm-stepper-row { border-color: rgba(40, 168, 125, 0.45); background: #F1FBF6; }
+.cm-step-btn {
+  width: 100%; height: 32px; border-radius: 9px; border: 1.5px solid var(--border);
+  background: #FFFFFF; color: var(--text); font-size: 1.1rem; font-weight: 800; line-height: 1;
+  display: grid; place-items: center; cursor: pointer; padding: 0; touch-action: manipulation;
+  box-shadow: 0 2px 0 var(--ledge-soft);
+  transition: transform 0.08s ease, background-color 0.12s ease, border-color 0.12s ease, opacity 0.12s ease;
+}
+.cm-step-btn:hover:not(:disabled) { border-color: var(--border-strong); background: #FFFDF8; }
+.cm-step-btn:active:not(:disabled) { transform: translateY(1px); box-shadow: 0 1px 0 var(--ledge-soft); }
+.cm-step-btn.inc { background: var(--teal); border-color: var(--teal-hover); color: #FFFFFF; box-shadow: 0 2px 0 rgba(23, 120, 88, 0.42); }
+.cm-step-btn.inc:hover:not(:disabled) { background: var(--teal-hover); border-color: var(--teal-hover); }
+.cm-step-btn:disabled { opacity: 0.34; cursor: not-allowed; box-shadow: none; background: transparent; border-color: transparent; }
+.cm-step-val {
+  text-align: center; font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+  font-size: 0.88rem; font-weight: 800; color: var(--text-muted); user-select: none;
+  cursor: pointer; line-height: 1; padding: 6px 0; border-radius: 7px;
+}
+.cm-step-val.nonzero { color: var(--teal-hover); }
+.cm-step-val:hover { background: rgba(61, 53, 46, 0.05); }
+
+#detail-modal .detail-card {
+  max-width: 560px !important; max-height: 88dvh !important; padding: 0 !important; gap: 0 !important;
+  overflow: hidden !important; border-radius: 24px !important; display: flex !important; flex-direction: column !important;
+}
+.cm-vmod-grip { display: none; }
+.cm-vmod-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 16px 20px 14px; border-bottom: 1.5px solid var(--border); background: var(--surface); flex-shrink: 0;
+}
+.cm-vmod-title-wrap { min-width: 0; }
+.cm-vmod-title { font-size: 1.08rem; font-weight: 900; color: var(--text); line-height: 1.25; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cm-vmod-sub { font-size: 0.76rem; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
+.cm-vmod-body { padding: 16px 20px; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 14px; flex: 1 1 auto; }
+.cm-vmod-hero { display: flex; align-items: center; gap: 16px; padding: 14px; border-radius: 18px; background: linear-gradient(135deg, #FCF9F2 0%, #F2ECE0 100%); border: 1.5px solid var(--border); }
+.cm-vmod-img { width: 96px; height: 96px; border-radius: 15px; background: #FFFFFF; border: 1.5px solid var(--border); display: grid; place-items: center; flex-shrink: 0; box-shadow: 0 3px 0 var(--ledge-soft); }
+.cm-vmod-img img { width: 76px; height: 76px; object-fit: contain; }
+.cm-vmod-hero-meta { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+.cm-vmod-active-name { font-size: 0.96rem; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.cm-vmod-swatch-lg { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(61, 53, 46, 0.2); flex-shrink: 0; }
+.cm-vmod-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.cm-vmod-tag { font-size: 0.7rem; font-weight: 800; color: var(--text-muted); background: rgba(255, 255, 255, 0.85); border: 1px solid var(--border); border-radius: 999px; padding: 2px 9px; }
+.cm-vmod-tag.hex { font-family: var(--font-mono); font-size: 0.68rem; opacity: 0.78; }
+.cm-vmod-tag.in-bag { background: var(--teal-soft); border-color: rgba(40, 168, 125, 0.45); color: var(--teal-hover); }
+.cm-vmod-grid-lbl { font-size: 0.73rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between; }
+.cm-vmod-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); gap: 9px; }
+.cm-vmod-tile {
+  position: relative; border: 2px solid var(--border); background: var(--surface-soft); border-radius: 14px;
+  padding: 9px 7px 8px; display: flex; flex-direction: column; align-items: center; gap: 6px;
+  cursor: pointer; text-align: center; box-shadow: var(--bevel-top), 0 3px 0 var(--ledge-soft);
+  transition: transform 0.1s ease, border-color 0.12s ease, background-color 0.12s ease, box-shadow 0.12s ease;
+}
+.cm-vmod-tile:hover { transform: translateY(-1px); border-color: var(--border-strong); background: #FFFFFF; }
+.cm-vmod-tile.active { border-color: var(--teal); background: var(--teal-soft); box-shadow: var(--bevel-top), 0 3px 0 rgba(40, 168, 125, 0.35); }
+.cm-vmod-tile img { width: 52px; height: 52px; object-fit: contain; }
+.cm-vmod-tile-lbl { display: flex; align-items: center; justify-content: center; gap: 5px; width: 100%; font-size: 0.7rem; font-weight: 800; color: var(--text); line-height: 1.2; }
+.cm-vmod-tile-lbl span.txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 72px; }
+.cm-vmod-tile-dot { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid rgba(61, 53, 46, 0.22); flex-shrink: 0; }
+.cm-vmod-tile-cnt { position: absolute; top: 5px; right: 5px; background: var(--teal); color: #FFFFFF; font-family: var(--font-mono); font-size: 0.65rem; font-weight: 800; padding: 1px 6px; border-radius: 999px; }
+.cm-vmod-foot {
+  padding: 14px 20px max(16px, env(safe-area-inset-bottom)); border-top: 1.5px solid var(--border); background: var(--surface);
+  display: grid; grid-template-columns: 142px 1fr 1fr; gap: 10px; align-items: center; flex-shrink: 0;
+}
+.cm-vmod-stepper { display: grid; grid-template-columns: 38px 1fr 38px; align-items: center; gap: 4px; background: var(--surface-soft); border: 1.5px solid var(--border-strong); border-radius: 13px; padding: 3px; }
+.cm-vmod-stepper .cm-step-btn { height: 34px; }
+
+.cm-notif { position: relative; overflow: hidden; border-radius: 16px !important; }
+.cm-notif-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(61, 53, 46, 0.08); pointer-events: none; }
+.cm-notif-bar-fill { height: 100%; width: 100%; transform-origin: left center; background: var(--teal); }
+.cm-notif.warn .cm-notif-bar-fill, .cm-notif.refund .cm-notif-bar-fill { background: var(--amber); }
+.cm-notif.danger .cm-notif-bar-fill { background: var(--danger); }
+@keyframes cmNotifShrink { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+.cm-dodo-pass { border-style: dashed !important; }
+
+@media (max-width: 720px) {
+  .items-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 10px !important; }
+  .item-card { min-height: 222px; padding: 9px 9px 10px !important; }
+  .item-thumb { height: 84px !important; }
+  .item-thumb img { width: 64px !important; height: 64px !important; }
+  .cm-stepper-row { grid-template-columns: 38px 1fr 38px; }
+  .cm-step-btn { height: 36px; font-size: 1.15rem; }
+  .cm-vmod-foot { grid-template-columns: 1fr 1fr; }
+  .cm-vmod-stepper { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  #detail-modal.open { align-items: flex-end !important; padding: 0 !important; }
+  #detail-modal .detail-card { width: 100% !important; max-width: 100% !important; max-height: 90dvh !important; border-radius: 26px 26px 0 0 !important; }
+  .cm-vmod-grip { display: block; width: 40px; height: 4px; border-radius: 999px; background: var(--border-strong); margin: 9px auto 0; flex-shrink: 0; }
+  .cm-vmod-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+  .cm-vmod-hero { padding: 11px; gap: 12px; }
+  .cm-vmod-img { width: 78px; height: 78px; }
+  .cm-vmod-img img { width: 60px; height: 60px; }
+}
+</style>
+<style id="cm-hotfix-css">
+  .cm-timer-box {
+    margin-top: 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(61, 53, 46, 0.045);
+    border: 1px solid var(--border, rgba(61, 53, 46, 0.12));
+  }
+  .cm-timer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .cm-timer-box .cm-timer-lbl {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--text-muted, #6e6358);
+  }
+  .cm-timer-box .cm-timer-val {
+    font-size: 13px;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--teal-hover, #1f8a65);
+  }
+  .cm-timer-box .cm-timer-val.warn { color: var(--amber-text, #a66a00); }
+  .cm-timer-box .cm-timer-val.urgent { color: var(--danger, #c93b3b); }
+  .cm-progress {
+    position: relative;
+    height: 7px;
+    border-radius: 999px;
+    background: rgba(61, 53, 46, 0.10);
+    overflow: hidden;
+  }
+  .cm-progress-fill {
+    position: relative;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--teal, #28a87d);
+    transition: width 0.45s linear, background-color 0.25s ease;
+  }
+  .cm-progress-fill.amber { background: var(--amber, #e09f24); }
+  .cm-progress-fill.danger { background: var(--danger, #d94343); }
+  .cm-progress-fill.spent { background: rgba(61, 53, 46, 0.25); }
+  .cm-progress-fill.indet {
+    width: 38%;
+    animation: cmIndetSlide 1.5s ease-in-out infinite;
+  }
+  @keyframes cmIndetSlide {
+    0% { transform: translateX(-110%); }
+    100% { transform: translateX(280%); }
+  }
+  .cm-budget-note {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted, #7a6f64);
+  }
+</style>
 </head>
 <body class="modal-open">
   <!-- Language Selection Gate (shown once if no saved preference) -->
@@ -2704,7 +2988,6 @@ button, input, select {
           </form>
 
           <div class="checkout-hint" id="checkout-rule-hint"></div>
-          <div id="order-status" class="status-box" role="status" aria-live="polite"></div>
         </div>
       </aside>
     </main>
@@ -4375,19 +4658,19 @@ button, input, select {
       return "0x" + Number(id).toString(16).toUpperCase().padStart(4, "0");
     }
 
-    function mapCategory(sourceSheet, tag) {
-      const s = String(sourceSheet || "");
+        function mapCategory(sourceSheet, tag) {
+      const s = String(sourceSheet || "").trim();
       const tg = String(tag || "").toLowerCase();
-      if (s === "Housewares") return "Housewares";
+      if (s === "Housewares" || s === "Fencing") return "Housewares";
       if (s === "Miscellaneous") return "Miscellaneous";
       if (s === "Wall-mounted" || s === "Ceiling Decor") return "Wall-mounted";
       if (s === "Wallpaper" || s === "Floors" || s === "Rugs") return "Interior";
       if (s === "Tops" || s === "Bottoms" || s === "Dress-Up") return "Tops";
-      if (["Accessories", "Headwear", "Socks", "Shoes", "Bags"].includes(s)) return "Accessories";
-      if (["Tools/Goods", "Tools", "Umbrellas", "Fencing", "Wetsuits"].includes(s)) return "Tools";
+      if (["Accessories", "Headwear", "Socks", "Shoes", "Bags", "Wetsuits"].includes(s)) return "Accessories";
+      if (["Tools/Goods", "Tools", "Umbrellas"].includes(s)) return "Tools";
       if (s === "Recipes") return "Recipes";
       if (["Artwork", "Music", "Photos", "Posters", "Gyroids"].includes(s)) return "ArtMusic";
-      if (tg.includes("material") || ["Other", "Materials", "Fossils", "Fish", "Insects", "Sea Creatures"].includes(s)) {
+      if (tg.includes("material") || ["Other", "Materials", "Fossils", "Fish", "Insects", "Sea Creatures", "Message Cards"].includes(s)) {
         return "Materials";
       }
       return "Materials";
@@ -4733,6 +5016,7 @@ button, input, select {
 
       state.lastBouncedSlot = -1;
       updateWalletAndCheckoutUI();
+          syncVisibleCardSteppers();
     }
 
     // =========================================================================
@@ -4765,47 +5049,259 @@ button, input, select {
       renderCatalog();
     }
 
-    function buildCardHtml(item) {
+            function cmSafeT(k, fallback) {
+      try {
+        const v = t(k);
+        return v && v !== k ? v : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function cmVariantLabel(variant, idx = 0) {
+      const parts = [];
+      for (const raw of [variant?.variation, variant?.pattern, variant?.bodyTitle, variant?.patternTitle]) {
+        const s = String(raw || "").trim();
+        if (!s || s === "NA" || s === "None" || s.toLowerCase() === "no variation") continue;
+        if (!parts.some((p) => p.toLowerCase() === s.toLowerCase())) parts.push(s);
+      }
+      if (parts.length) return parts.join(" · ");
+      const cols = Array.isArray(variant?.colors) ? variant.colors.filter((c) => c && c !== "NA") : [];
+      if (cols.length) return cols.join(" / ");
+      return `#${idx + 1}`;
+    }
+
+    function cmCatShortLabel(cat) {
+      return cmSafeT("cat" + cat, String(cat || ""));
+    }
+
+    function cmColorsWord(count) {
+      if (state.lang === "zh") return `${count} 款色`;
+      if (state.lang === "ja") return `${count} 色`;
+      return `${count} colors`;
+    }
+
+    function cmInPocketLabel(n) {
+      if (state.lang === "zh") return `已放入 ${n} 件`;
+      if (state.lang === "ja") return `ポケット内 ${n}`;
+      return `${n} in pocket`;
+    }
+
+    function cmOpenVariantModal(itemId) {
+      state.detailItemId = itemId;
+      if (typeof openDetailModal === "function") {
+        openDetailModal(itemId);
+        return;
+      }
+      renderDetailModal(itemId);
+      $("detail-modal")?.classList.add("open");
+    }
+
+    function cmCloseVariantModal() {
+      if (typeof closeDetailModal === "function") {
+        closeDetailModal();
+        return;
+      }
+      $("detail-modal")?.classList.remove("open");
+    }
+
+    function getItemPocketCount(itemId) {
+      if (!state.pocket || !itemId) return 0;
+      let n = 0;
+      for (let i = 0; i < state.pocket.length; i++) {
+        if (state.pocket[i]?.itemId === itemId) n++;
+      }
+      return n;
+    }
+
+    function getVariantPocketCount(itemId, variantIdx) {
+      if (!state.pocket || !itemId) return 0;
+      let n = 0;
+      for (let i = 0; i < state.pocket.length; i++) {
+        const e = state.pocket[i];
+        if (e?.itemId === itemId && Number(e.variantIdx) === Number(variantIdx)) n++;
+      }
+      return n;
+    }
+
+    function removeOneFromPocket(itemId, preferredVariantIdx = null) {
+      if (!state.pocket || !itemId) return false;
+      let targetIdx = -1;
+      if (preferredVariantIdx !== null && preferredVariantIdx !== undefined) {
+        for (let i = state.pocket.length - 1; i >= 0; i--) {
+          const e = state.pocket[i];
+          if (e?.itemId === itemId && Number(e.variantIdx) === Number(preferredVariantIdx)) {
+            targetIdx = i;
+            break;
+          }
+        }
+      }
+      if (targetIdx === -1) {
+        for (let i = state.pocket.length - 1; i >= 0; i--) {
+          if (state.pocket[i]?.itemId === itemId) {
+            targetIdx = i;
+            break;
+          }
+        }
+      }
+      if (targetIdx === -1) return false;
+      state.pocket[targetIdx] = null;
+      renderPocket();
+      return true;
+    }
+
+    function cmGetItemById(id) {
+      if (id === null || id === undefined || id === "") return null;
+      const mapRef = state.itemById;
+      if (mapRef && typeof mapRef.get === "function") {
+        const hit = mapRef.get(id) ?? mapRef.get(Number(id)) ?? mapRef.get(String(id));
+        if (hit) return hit;
+      }
+      const n = Number(id);
+      if (Number.isFinite(n) && Array.isArray(state.allItems) && state.allItems[n] && String(state.allItems[n].id) === String(n)) {
+        return state.allItems[n];
+      }
+      return Array.isArray(state.allItems)
+        ? (state.allItems.find((x) => x && String(x.id) === String(id)) || null)
+        : null;
+    }
+
+    function syncVisibleCardSteppers() {
+      const pocketCount = state.pocket ? state.pocket.filter(Boolean).length : 0;
+      const isFull = pocketCount >= MAX_POCKET;
+      document.querySelectorAll(".item-card[data-item-card]").forEach((card) => {
+        const _rawCardId = card.dataset.itemCard;
+        const itemId = _rawCardId !== "" && Number.isFinite(Number(_rawCardId)) ? Number(_rawCardId) : _rawCardId;
+        const qty = getItemPocketCount(itemId);
+        card.classList.toggle("is-in-pocket", qty > 0);
+        const valEl = card.querySelector("[data-cm-qty]");
+        if (valEl) {
+          valEl.textContent = String(qty);
+          valEl.classList.toggle("nonzero", qty > 0);
+        }
+        const pillEl = card.querySelector("[data-cm-qty-pill]");
+        if (pillEl) {
+          pillEl.textContent = `×${qty}`;
+          pillEl.classList.toggle("hidden", qty <= 0);
+        }
+        const decBtn = card.querySelector("[data-cm-step-dec]");
+        if (decBtn) decBtn.disabled = qty <= 0;
+        const incBtn = card.querySelector("[data-cm-step-inc]");
+        if (incBtn) incBtn.disabled = isFull;
+      });
+      if (state.detailItemId !== null && state.detailItemId !== undefined && $("detail-modal")?.classList.contains("open")) {
+        const item = cmGetItemById(state.detailItemId);
+        if (item) {
+          const vIdx = state.selectedVariants.get(item.id) || 0;
+          const vQty = getVariantPocketCount(item.id, vIdx);
+          const totalQty = getItemPocketCount(item.id);
+          const mVal = $("cm-vmod-val");
+          if (mVal) {
+            mVal.textContent = String(vQty);
+            mVal.classList.toggle("nonzero", vQty > 0);
+          }
+          const mDec = $("cm-vmod-dec");
+          if (mDec) mDec.disabled = vQty <= 0;
+          const mInc = $("cm-vmod-inc");
+          if (mInc) mInc.disabled = isFull;
+          const mAdd10 = $("cm-vmod-add10");
+          if (mAdd10) mAdd10.disabled = isFull;
+          const mFill = $("cm-vmod-fill");
+          if (mFill) mFill.disabled = isFull;
+          const mBag = $("cm-vmod-bag-tag");
+          if (mBag) {
+            mBag.textContent = cmInPocketLabel(totalQty);
+            mBag.classList.toggle("in-bag", totalQty > 0);
+          }
+          document.querySelectorAll(".cm-vmod-tile[data-cm-vt]").forEach((tile) => {
+            const idx = Number(tile.dataset.cmVt);
+            const cnt = getVariantPocketCount(item.id, idx);
+            let badge = tile.querySelector(".cm-vmod-tile-cnt");
+            if (cnt > 0) {
+              if (!badge) {
+                badge = document.createElement("span");
+                badge.className = "cm-vmod-tile-cnt";
+                tile.appendChild(badge);
+              }
+              badge.textContent = `×${cnt}`;
+            } else if (badge) {
+              badge.remove();
+            }
+          });
+        }
+      }
+    }
+
+    function syncSidePanelBounds() {
+      const side = $("side-panel");
+      if (!side) return;
+      if (window.innerWidth < 1024) {
+        side.style.removeProperty("--cm-side-top");
+        side.style.removeProperty("--cm-side-right");
+        side.style.removeProperty("--cm-side-w");
+        return;
+      }
+      const storePage = $("page-store");
+      if (!storePage || !storePage.classList.contains("active")) return;
+      const topbar = document.querySelector(".topbar");
+      const layout = document.querySelector(".store-layout");
+      const topPx = Math.max(72, Math.round((topbar ? topbar.getBoundingClientRect().height : 68) + 14));
+      const sideW = window.innerWidth <= 1120 ? 368 : 412;
+      let rightPx = 22;
+      if (layout) {
+        const rect = layout.getBoundingClientRect();
+        const padRight = window.innerWidth <= 1120 ? 16 : 22;
+        rightPx = Math.max(padRight, Math.round(document.documentElement.clientWidth - rect.right + padRight));
+      }
+      side.style.setProperty("--cm-side-top", `${topPx}px`);
+      side.style.setProperty("--cm-side-right", `${rightPx}px`);
+      side.style.setProperty("--cm-side-w", `${sideW}px`);
+    }
+
+function buildCardHtml(item) {
       const vIdx = state.selectedVariants.get(item.id) || 0;
       const variant = item.variants[vIdx] || item.variants[0];
       const name = getDisplayName(item);
-      const expanded = state.expandedVariants.has(item.id);
-      const maxDots = expanded ? item.variants.length : 7;
+      const qty = getItemPocketCount(item.id);
+      const isFull = state.pocket ? state.pocket.filter(Boolean).length >= MAX_POCKET : false;
+      const hasMulti = item.variants.length > 1;
+      const lblDetail = cmSafeT("detailBtn", state.lang === "zh" ? "款式" : state.lang === "ja" ? "詳細" : "Details");
 
-      const dotsHtml =
-        item.variants.length > 1
-          ? `<div class="variant-dots">` +
-            item.variants
-              .slice(0, maxDots)
-              .map(
-                (v) =>
-                  `<button type="button" class="variant-dot ${v.idx === variant.idx ? "active" : ""}" data-item-id="${item.id}" data-variant-idx="${v.idx}" style="${getSwatchStyle(v)}" title="${escHtml(v.label || v.colors.join("/") || `#${v.idx + 1}`)}" aria-label="${escHtml(v.label || `Variant ${v.idx + 1}`)}"></button>`
-              )
-              .join("") +
-            (!expanded && item.variants.length > maxDots
-              ? `<button type="button" class="variant-more" data-expand-variants="${item.id}">+${item.variants.length - maxDots}</button>`
-              : "") +
-            `</div>`
-          : "";
+      let metaRowHtml = "";
+      if (hasMulti) {
+        const stackSwatches = item.variants.slice(0, 4).map((v) => `<span style="${getSwatchStyle(v)}"></span>`).join("");
+        const vLbl = cmVariantLabel(variant, vIdx);
+        const btnText = vIdx > 0 || (vLbl && !vLbl.startsWith("#")) ? `${item.variants.length} · ${vLbl}` : cmColorsWord(item.variants.length);
+        metaRowHtml = `<button type="button" class="cm-var-trigger" data-cm-open-variants="${escHtml(item.id)}" aria-label="${escHtml(cmColorsWord(item.variants.length))}">
+          <span class="cm-var-stack">${stackSwatches}</span>
+          <span class="cm-var-trigger-lbl">${escHtml(btnText)}</span>
+        </button>`;
+      } else {
+        metaRowHtml = `<span class="cm-card-cat-chip">${escHtml(cmCatShortLabel(item.category))}</span>`;
+      }
 
-      return `
-        <article class="item-card" data-add-item="${item.id}" tabindex="0" role="button" aria-label="${escHtml(name)}">
-          <button type="button" class="item-info-btn" data-detail-item="${item.id}" aria-label="Details">i</button>
-          <div class="item-thumb">${renderImg(variant.image, name, 'width="64" height="64"')}</div>
-          <div class="item-name">${escHtml(name)}</div>
-          <div class="item-hex">${escHtml(variant.hex)}</div>
-          ${dotsHtml}
-        </article>
-      `;
+      return `<article class="item-card${qty > 0 ? " is-in-pocket" : ""}" data-item-card="${escHtml(item.id)}">
+        <span class="cm-card-qty-pill${qty > 0 ? "" : " hidden"}" data-cm-qty-pill="${escHtml(item.id)}">×${qty}</span>
+        <button type="button" class="item-info-btn" data-cm-open-variants="${escHtml(item.id)}" aria-label="${escHtml(lblDetail)}" title="${escHtml(lblDetail)}">i</button>
+        <div class="item-thumb" data-cm-open-variants="${escHtml(item.id)}" role="button" tabindex="0" aria-label="${escHtml(name)}">${renderImg(variant.image, name)}</div>
+        <div class="item-name" data-cm-open-variants="${escHtml(item.id)}">${escHtml(name)}</div>
+        <div class="cm-card-meta-row">${metaRowHtml}</div>
+        <div class="cm-stepper-row">
+          <button type="button" class="cm-step-btn dec" data-cm-step-dec="${escHtml(item.id)}" aria-label="Remove one" ${qty <= 0 ? "disabled" : ""}>−</button>
+          <span class="cm-step-val${qty > 0 ? " nonzero" : ""}" data-cm-qty="${escHtml(item.id)}" data-cm-open-variants="${escHtml(item.id)}" title="${escHtml(cmColorsWord(item.variants.length))}">${qty}</span>
+          <button type="button" class="cm-step-btn inc" data-cm-step-inc="${escHtml(item.id)}" aria-label="Add one" ${isFull ? "disabled" : ""}>+</button>
+        </div>
+      </article>`;
     }
 
-    function updateSingleCard(itemId) {
-      const item = state.allItems[itemId];
-      const el = document.querySelector(`.item-card[data-add-item="${itemId}"]`);
-      if (!item || !el) return;
-      const tmp = document.createElement("div");
-      tmp.innerHTML = buildCardHtml(item).trim();
-      if (tmp.firstElementChild) el.replaceWith(tmp.firstElementChild);
+        function updateSingleCard(itemId) {
+      const item = cmGetItemById(itemId);
+      if (!item) return;
+      const _escId = CSS.escape(String(itemId));
+      const card = document.querySelector(`.item-card[data-item-card="${_escId}"]`)
+        || document.querySelector(`.item-card[data-add-item="${_escId}"]`);
+      if (!card) return;
+      card.outerHTML = buildCardHtml(item);
     }
 
     function renderCatalog() {
@@ -4868,65 +5364,92 @@ button, input, select {
       syncModalLock();
     }
 
-    function renderDetailModal(itemId) {
-      const item = state.allItems[itemId];
+        function renderDetailModal(itemId) {
+      const item = cmGetItemById(itemId);
       if (!item) return;
-      const vIdx = state.selectedVariants.get(item.id) || 0;
+      state.detailItemId = itemId;
+      const vIdx = state.selectedVariants.get(itemId) || 0;
       const variant = item.variants[vIdx] || item.variants[0];
+      const name = getDisplayName(item);
+      const subName = state.lang === "en" ? (item.zh || item.ja || "") : item.en;
+      const activeLbl = item.variants.length > 1 ? cmVariantLabel(variant, vIdx) : cmCatShortLabel(item.category);
+      const vQty = getVariantPocketCount(item.id, vIdx);
+      const totalQty = getItemPocketCount(item.id);
+      const isFull = state.pocket ? state.pocket.filter(Boolean).length >= MAX_POCKET : false;
+      const colorsLabel = (variant.colors || []).join(" / ") || "";
+      const pickTitle = state.lang === "zh" ? "選擇款式 / 顏色" : state.lang === "ja" ? "カラー・バリエーション" : "Colors & Variants";
+      const lblAdd10 = cmSafeT("addTen", "+10");
+      const lblFill = cmSafeT("fillRemaining", state.lang === "zh" ? "補滿" : state.lang === "ja" ? "満杯" : "Fill");
 
-      const varGrid =
-        item.variants.length > 1
-          ? `<div class="label">${escHtml(t("allVariants", { n: item.variants.length }))}</div>
-             <div class="detail-variants">
-               ${item.variants
-                 .map(
-                   (v) => `
-                 <button type="button" class="detail-var ${v.idx === variant.idx ? "active" : ""}" data-detail-var="${v.idx}">
-                   <span class="detail-swatch" style="${getSwatchStyle(v)}"></span>
-                   <span>${escHtml(v.label || v.colors.join("/") || `#${v.idx + 1}`)}</span>
-                   <span style="font-family:var(--font-mono);color:var(--text-muted);font-size:0.62rem;">${escHtml(v.hex)}</span>
-                 </button>`
-                 )
-                 .join("")}
-             </div>`
-          : "";
+      const gridHtml = item.variants.length > 1
+        ? `<div class="cm-vmod-grid-lbl"><span>${escHtml(pickTitle)}</span><span>${escHtml(cmColorsWord(item.variants.length))}</span></div>
+           <div class="cm-vmod-grid">${item.variants.map((v, i) => {
+             const lbl = cmVariantLabel(v, i);
+             const cnt = getVariantPocketCount(item.id, i);
+             return `<button type="button" class="cm-vmod-tile${i === vIdx ? " active" : ""}" data-cm-vt="${i}" data-detail-var="${i}">
+               ${cnt > 0 ? `<span class="cm-vmod-tile-cnt">×${cnt}</span>` : ""}
+               ${renderImg(v.image, lbl)}
+               <span class="cm-vmod-tile-lbl">
+                 <span class="cm-vmod-tile-dot" style="${getSwatchStyle(v)}"></span>
+                 <span class="txt">${escHtml(lbl)}</span>
+               </span>
+             </button>`;
+           }).join("")}</div>`
+        : "";
 
-      $("detail-card-inner").innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span class="count-pill">${escHtml(item.sourceSheet || item.category)}</span>
-          <button type="button" class="btn btn-ghost" id="detail-close-btn">${escHtml(t("close"))} ×</button>
-        </div>
-        <div class="detail-top">
-          <div class="detail-img-box">${renderImg(variant.image, getDisplayName(item), 'width="76" height="76"')}</div>
-          <div style="min-width:0;flex:1;display:flex;flex-direction:column;gap:3px;">
-            <h3 id="detail-title" style="margin:0;font-size:1.1rem;font-weight:800;">${escHtml(getDisplayName(item))}</h3>
-            <div style="font-size:0.78rem;color:var(--text-muted);">EN: ${escHtml(item.en)}</div>
-            ${item.zh ? `<div style="font-size:0.78rem;color:var(--text-muted);">中文: ${escHtml(item.zh)}</div>` : ""}
-            ${item.ja ? `<div style="font-size:0.78rem;color:var(--text-muted);">日本語: ${escHtml(item.ja)}</div>` : ""}
-            <div style="margin-top:3px;"><span class="item-hex">${escHtml(variant.hex)}</span></div>
+      $("detail-body").innerHTML = `
+        <div class="cm-vmod-grip"></div>
+        <div class="cm-vmod-head">
+          <div class="cm-vmod-title-wrap">
+            <div class="cm-vmod-title">${escHtml(name)}</div>
+            ${subName ? `<div class="cm-vmod-sub">${escHtml(subName)}</div>` : ""}
           </div>
+          <button type="button" class="icon-close" id="cm-vmod-close" aria-label="Close">×</button>
         </div>
-        ${varGrid}
-        <div class="detail-actions">
-          <button type="button" class="btn btn-primary" id="detail-add-1">${escHtml(t("add1"))}</button>
-          <button type="button" class="btn btn-secondary" id="detail-add-10">${escHtml(t("add10"))}</button>
-          <button type="button" class="btn btn-secondary" id="detail-fill-40">${escHtml(t("fill40"))}</button>
+        <div class="cm-vmod-body">
+          <div class="cm-vmod-hero">
+            <div class="cm-vmod-img">${renderImg(variant.image, name)}</div>
+            <div class="cm-vmod-hero-meta">
+              <div class="cm-vmod-active-name">
+                ${item.variants.length > 1 ? `<span class="cm-vmod-swatch-lg" style="${getSwatchStyle(variant)}"></span>` : ""}
+                <span>${escHtml(activeLbl)}</span>
+              </div>
+              <div class="cm-vmod-tags">
+                <span class="cm-vmod-tag">${escHtml(cmCatShortLabel(item.category))}</span>
+                ${colorsLabel ? `<span class="cm-vmod-tag">${escHtml(colorsLabel)}</span>` : ""}
+                <span class="cm-vmod-tag${totalQty > 0 ? " in-bag" : ""}" id="cm-vmod-bag-tag">${escHtml(cmInPocketLabel(totalQty))}</span>
+                <span class="cm-vmod-tag hex">${escHtml(variant.hex)}</span>
+              </div>
+            </div>
+          </div>
+          ${gridHtml}
+        </div>
+        <div class="cm-vmod-foot">
+          <div class="cm-vmod-stepper">
+            <button type="button" class="cm-step-btn dec" id="cm-vmod-dec" aria-label="Remove one" ${vQty <= 0 ? "disabled" : ""}>−</button>
+            <span class="cm-step-val${vQty > 0 ? " nonzero" : ""}" id="cm-vmod-val">${vQty}</span>
+            <button type="button" class="cm-step-btn inc" id="cm-vmod-inc" aria-label="Add one" ${isFull ? "disabled" : ""}>+</button>
+          </div>
+          <button type="button" class="btn btn-secondary btn-sm" id="cm-vmod-add10" ${isFull ? "disabled" : ""}>${escHtml(lblAdd10)}</button>
+          <button type="button" class="btn btn-primary btn-sm" id="cm-vmod-fill" ${isFull ? "disabled" : ""}>${escHtml(lblFill)}</button>
         </div>
       `;
 
-      $("detail-close-btn")?.addEventListener("click", closeDetailModal);
-      $("detail-add-1")?.addEventListener("click", () => addToPocket(item.id, 1));
-      $("detail-add-10")?.addEventListener("click", () => addToPocket(item.id, 10));
-      $("detail-fill-40")?.addEventListener("click", () => {
-        addToPocket(item.id, MAX_POCKET);
-        closeDetailModal();
-      });
-      $("detail-card-inner").querySelectorAll("[data-detail-var]").forEach((btn) => {
+      $("cm-vmod-close")?.addEventListener("click", cmCloseVariantModal);
+      $("detail-body").querySelectorAll("[data-cm-vt]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          state.selectedVariants.set(item.id, Number(btn.dataset.detailVar));
-          updateSingleCard(item.id);
-          renderDetailModal(item.id);
+          const idx = Number(btn.dataset.cmVt);
+          state.selectedVariants.set(itemId, idx);
+          updateSingleCard(itemId);
+          renderDetailModal(itemId);
         });
+      });
+      $("cm-vmod-dec")?.addEventListener("click", () => removeOneFromPocket(itemId, state.selectedVariants.get(itemId) || 0));
+      $("cm-vmod-inc")?.addEventListener("click", () => addToPocket(itemId, 1));
+      $("cm-vmod-add10")?.addEventListener("click", () => addToPocket(itemId, 10));
+      $("cm-vmod-fill")?.addEventListener("click", () => {
+        const rem = MAX_POCKET - state.pocket.filter(Boolean).length;
+        if (rem > 0) addToPocket(itemId, rem);
       });
     }
 
@@ -5287,7 +5810,7 @@ button, input, select {
         passMode: "Timed Pass",
         itemsHeader: "Items Reserved",
         totalItems: "{n} total",
-        termGate: "Once gates open, you have <strong>3:00</strong> to land (2:00 prep deducted from the 5:00 order window).",
+        termGate: "Once gates open, you have <strong>{gate}</strong> to land (~{prep} prep est. within ~{total} total).",
         termFull: "Please pick up your items and depart through the airport promptly.",
         termRefundCredits: "No-show protection: <strong>+{r} credit(s)</strong> (50%, rounded to 1) refunded automatically if you miss arrival.",
         termRefundPass: "Timed Pass orders do not issue credit refunds for missed arrivals.",
@@ -5300,8 +5823,8 @@ button, input, select {
         estPrepLbl: "Prep Window",
         gateCloseLbl: "Gate Closes In",
         arrivedLbl: "On Island",
-        prepDoneLbl: "2:00 prep done",
-        budgetLbl: "5:00 total (−2:00 prep)",
+        prepDoneLbl: "Prep est. ~{prep}",
+        budgetLbl: "~{total} total ({gate} gate)",
         almostReady: "Starting soon",
         openingGates: "Opening gates",
         msgQueuedFirst: "You're next in line (#1). Preparation begins as soon as the current visit finishes.",
@@ -5352,7 +5875,7 @@ button, input, select {
         passMode: "計時通行證",
         itemsHeader: "訂單物品清單",
         totalItems: "共 {n} 件",
-        termGate: "開門後將有 <strong>3:00</strong> 登島時間（已從 5:00 總時限中扣除 2:00 準備）。",
+        termGate: "開門後將有 <strong>{gate}</strong> 登島時間（總時限約 {total}，含約 {prep} 準備）。",
         termFull: "請於取完物品後立即由機場返程。",
         termRefundCredits: "未抵達保護：逾時未登島將退還 50% 點數（四捨五入退 <strong>+{r} 點</strong>）。",
         termRefundPass: "計時通行證訂單未抵達不退還點數。",
@@ -5365,8 +5888,8 @@ button, input, select {
         estPrepLbl: "準備倒數",
         gateCloseLbl: "關門倒數",
         arrivedLbl: "已登島取件",
-        prepDoneLbl: "準備 2:00 已扣除",
-        budgetLbl: "總時限 5:00（餘 3:00 登島）",
+        prepDoneLbl: "準備約 {prep}",
+        budgetLbl: "總時限約 {total}（登島 {gate}）",
         almostReady: "即將開始",
         openingGates: "開門中",
         msgQueuedFirst: "已為您保留順位 #1，上一組離島後將立即開始準備。",
@@ -5417,7 +5940,7 @@ button, input, select {
         passMode: "時間制パス",
         itemsHeader: "注文アイテム",
         totalItems: "合計 {n} 個",
-        termGate: "開門後は <strong>3:00</strong> 以内にご来島ください（5:00 のうち準備 2:00 を差引済）。",
+        termGate: "開門後は <strong>{gate}</strong> 以内にご来島ください（全体目安 {total} / 準備約 {prep}）。",
         termFull: "受け取り後は速やかに飛行場からお戻りください。",
         termRefundCredits: "未到着保証：期限切れ時は 50%（<strong>+{r}</strong> クレジット）を返金します。",
         termRefundPass: "時間制パスの注文は未到着返金の対象外です。",
@@ -5430,8 +5953,8 @@ button, input, select {
         estPrepLbl: "準備残り",
         gateCloseLbl: "閉門まで",
         arrivedLbl: "来島済み",
-        prepDoneLbl: "準備 2:00 差引済",
-        budgetLbl: "全体 5:00（残り 3:00）",
+        prepDoneLbl: "準備約 {prep}",
+        budgetLbl: "全体目安 {total}（開門 {gate}）",
         almostReady: "まもなく開始",
         openingGates: "開門中",
         msgQueuedFirst: "順番待ち #1 です。前のご利用が終わり次第すぐ準備を始めます。",
@@ -5470,10 +5993,16 @@ button, input, select {
       },
     };
 
-    function cmT(key, vars = {}) {
+        function cmT(key, vars = {}) {
       const pack = CM_I18N[cmLang()] || CM_I18N.en;
       let str = pack[key] ?? CM_I18N.en[key] ?? key;
-      for (const [k, v] of Object.entries(vars)) {
+      const merged = {
+        prep: cmFmtSec(CM_PREP_SEC),
+        gate: cmFmtSec(CM_GATE_SEC),
+        total: cmFmtSec(CM_PREP_SEC + CM_GATE_SEC),
+        ...vars,
+      };
+      for (const [k, v] of Object.entries(merged)) {
         str = str.replaceAll(`{${k}}`, String(v));
       }
       return str;
@@ -5598,7 +6127,7 @@ button, input, select {
     function cmSetTabTitle(activeReadyOrder) {
       if (window._cmOrigTitle === undefined) window._cmOrigTitle = document.title;
       if (activeReadyOrder && activeReadyOrder.dodo_code) {
-        const tms = cmComputeTimers(activeReadyOrder, Date.now());
+        const tms = cmComputeTimers(activeReadyOrder, typeof cmNowMs === "function" ? cmNowMs() : Date.now());
         const clock = tms.arrived ? "" : cmFmtSec(tms.gateLeft);
         document.title = `(${activeReadyOrder.dodo_code}${clock ? ` · ${clock}` : ""}) CrossingMart`;
       } else if (document.title !== window._cmOrigTitle) {
@@ -5606,17 +6135,79 @@ button, input, select {
       }
     }
 
-    function pushCmNotif({ id = null, type = "info", title = "", body = "", dodoCode = null, persist = false, actionLabel = null, onAction = null }) {
+        function cmPruneOrderNotifs(orderId, keepStage = null) {
+      const stack = $("cm-notif-stack");
+      if (!stack || !orderId) return;
+      const oid = String(orderId);
+      stack.querySelectorAll(".cm-notif[data-cm-oid]").forEach((el) => {
+        if (el.dataset.cmOid !== oid) return;
+        if (keepStage && el.dataset.cmStage === keepStage) return;
+        el.remove();
+      });
+    }
+
+    function cmSweepExpiredNotifs(nowMs = cmNowMs()) {
       const stack = $("cm-notif-stack");
       if (!stack) return;
+      const orders = Array.isArray(state.orders) ? state.orders : [];
+      stack.querySelectorAll(".cm-notif").forEach((el) => {
+        const exp = Number(el.dataset.cmExpiresAt || 0);
+        if (exp > 0 && nowMs >= exp) { el.remove(); return; }
+        const oid = el.dataset.cmOid;
+        const stg = el.dataset.cmStage;
+        if (oid && stg && orders.length) {
+          const ord = orders.find((o) =>
+            String(o.bot_order_id || "") === oid ||
+            String(o.order_id || "") === oid ||
+            String(o.id || "") === oid
+          );
+          if (ord) {
+            const curSt = normalizeBotOrderState(ord.status);
+            if (stg !== curSt) { el.remove(); return; }
+            if (stg === "ready" && ord.gate_close_at_ms && nowMs >= Number(ord.gate_close_at_ms)) el.remove();
+          }
+        }
+      });
+    }
+
+    function pushCmNotif({
+      id = null, orderId = null, stage = null, eventAtMs = null, expiresAtMs = null,
+      ttlMs = null, maxAgeMs = CM_NOTIF_MAX_AGE_MS, type = "info", title = "",
+      body = "", dodoCode = null, persist = false, actionLabel = null, onAction = null,
+    }) {
+      const stack = $("cm-notif-stack");
+      if (!stack) return;
+      const nowMs = cmNowMs();
+
+      if (eventAtMs && Number.isFinite(Number(eventAtMs)) && (nowMs - Number(eventAtMs)) > maxAgeMs) return;
+      if (expiresAtMs && Number.isFinite(Number(expiresAtMs)) && nowMs >= Number(expiresAtMs)) return;
+
+      if (orderId && stage) cmPruneOrderNotifs(orderId, stage);
       if (id) {
         const prev = stack.querySelector(`[data-cm-nid="${CSS.escape(id)}"]`);
         if (prev) prev.remove();
       }
+
+      let effectiveTtl = 0;
+      if (expiresAtMs && Number.isFinite(Number(expiresAtMs))) {
+        effectiveTtl = Math.max(1000, Number(expiresAtMs) - nowMs);
+      } else if (ttlMs && Number.isFinite(Number(ttlMs))) {
+        effectiveTtl = Math.max(1000, Number(ttlMs));
+      } else if (persist) {
+        effectiveTtl = stage === "ready" ? (CM_GATE_SEC * 1000 + 4000) : 25000;
+      } else {
+        effectiveTtl = type === "danger" ? 9000 : type === "warn" ? 7500 : 6000;
+      }
+      const computedExpAt = nowMs + effectiveTtl;
+
       const iconName = type === "success" ? "plane" : type === "danger" ? "alert" : type === "refund" ? "refund" : type === "warn" ? "clock" : "queue";
       const card = document.createElement("div");
       card.className = `cm-notif ${type}`;
       if (id) card.dataset.cmNid = id;
+      if (orderId) card.dataset.cmOid = String(orderId);
+      if (stage) card.dataset.cmStage = String(stage);
+      card.dataset.cmExpiresAt = String(Math.round(computedExpAt));
+
       card.innerHTML = `
         <div class="cm-ico-badge ${type}">${cmIcon(iconName)}</div>
         <div class="cm-notif-main">
@@ -5630,103 +6221,116 @@ button, input, select {
             ${actionLabel ? `<button type="button" class="btn btn-secondary btn-sm" data-cm-n-act="1">${escHtml(actionLabel)}</button>` : ""}
           </div>` : ""}
         </div>
+        <div class="cm-notif-bar"><div class="cm-notif-bar-fill" style="animation: cmNotifShrink ${Math.round(effectiveTtl)}ms linear forwards;"></div></div>
       `;
-      const removeCard = () => card.remove();
+      let timerId = null;
+      const removeCard = () => {
+        if (timerId) { clearTimeout(timerId); timerId = null; }
+        card.remove();
+      };
       card.querySelector(".cm-notif-close")?.addEventListener("click", removeCard);
       card.querySelector("[data-cm-n-copy]")?.addEventListener("click", async (e) => {
         const c = e.currentTarget.dataset.cmNCopy || "";
         if (c && (await copyToClipboard(c))) showToast(t("copiedDodo", { code: c }));
       });
       if (onAction) {
-        card.querySelector("[data-cm-n-act]")?.addEventListener("click", () => {
-          onAction();
-          removeCard();
-        });
+        card.querySelector("[data-cm-n-act]")?.addEventListener("click", () => { onAction(); removeCard(); });
       }
       stack.prepend(card);
       const maxVisible = window.innerWidth <= 640 ? 2 : 3;
       while (stack.children.length > maxVisible) stack.lastElementChild?.remove();
-      if (!persist) setTimeout(removeCard, type === "danger" ? 8500 : 6000);
+      timerId = setTimeout(removeCard, effectiveTtl + 150);
     }
 
     // Synced timestamps: 2:00 prep + 3:00 gate (WaitForArriverTime = 180) = 5:00 total.
     // Once gates open, the 2:00 prep budget is cut off immediately.
-    function cmBuildOrderPatch(prevOrder, status, queuePos, message, nowMs) {
+        function cmBuildOrderPatch(prevOrder, status, queuePos, message, nowMs, serverMeta = null) {
+      if (serverMeta) cmApplyServerTimings(serverMeta);
       const prev = prevOrder || {};
       const patch = {};
+      const curNow = Number.isFinite(Number(nowMs)) ? Number(nowMs) : cmNowMs();
+      const rawUpd = Number(serverMeta?.updated_at_ms);
+      const eventAtMs = Number.isFinite(rawUpd) && rawUpd > 1e12 && rawUpd <= curNow + 15000 ? rawUpd : curNow;
+      const gateTotal = Math.max(60, Number(serverMeta?.wait_for_arriver_sec || prev.gate_total_sec || CM_GATE_SEC));
+      const prepTotal = Math.max(30, Number(serverMeta?.prep_est_sec || prev.prep_total_sec || CM_PREP_SEC));
+
+      patch.gate_total_sec = gateTotal;
+      patch.prep_total_sec = prepTotal;
+
       if (status === "queued") {
-        const qAt = Number(prev.queued_at_ms || prev.created_at_ms || nowMs);
+        const qAt = Number(prev.queued_at_ms || prev.created_at_ms || eventAtMs);
         patch.queued_at_ms = qAt;
         const pos = Math.max(1, Number(queuePos || 1));
+        const slotDur = Math.max(180, Math.min(420, prepTotal + gateTotal));
         if (!prev.est_ready_at_ms || (queuePos != null && Number(prev.queue_position) !== Number(queuePos))) {
-          patch.est_ready_at_ms = nowMs + (150 + (pos - 1) * 300) * 1000;
+          patch.est_ready_at_ms = curNow + (prepTotal + (pos - 1) * slotDur) * 1000;
         } else {
           patch.est_ready_at_ms = Number(prev.est_ready_at_ms);
         }
       } else if (status === "preparing") {
-        const pAt = Number(prev.preparing_started_at_ms || nowMs);
+        const firstPrep = normalizeBotOrderState(prev.status) !== "preparing";
+        const pAt = firstPrep ? eventAtMs : Number(prev.preparing_started_at_ms || eventAtMs);
         patch.preparing_started_at_ms = pAt;
-        if (normalizeBotOrderState(prev.status) !== "preparing" || !prev.est_ready_at_ms) {
-          patch.est_ready_at_ms = pAt + CM_PREP_SEC * 1000;
-        } else {
-          patch.est_ready_at_ms = Number(prev.est_ready_at_ms);
-        }
+        patch.est_ready_at_ms = firstPrep ? pAt + prepTotal * 1000 : Number(prev.est_ready_at_ms || (pAt + prepTotal * 1000));
       } else if (status === "ready") {
-        const parsedSec = parseArriveSeconds(message);
         const firstReady = normalizeBotOrderState(prev.status) !== "ready";
-        if (parsedSec !== null && (firstReady || !prev.gate_close_at_ms || prev.status_message !== message)) {
-          const closeAt = nowMs + parsedSec * 1000;
-          patch.gate_close_at_ms = closeAt;
-          patch.gate_opened_at_ms = Number(prev.gate_opened_at_ms || Math.min(nowMs, closeAt - CM_GATE_SEC * 1000));
+        const parsedSec = parseArriveSeconds(message);
+        const arrived = isVisitorArrivedMessage(message);
+        const gAt = firstReady ? eventAtMs : Number(prev.gate_opened_at_ms || eventAtMs);
+        patch.gate_opened_at_ms = gAt;
+        if (parsedSec !== null && !arrived && (firstReady || !prev.gate_close_at_ms || prev.status_message !== message)) {
+          patch.gate_close_at_ms = eventAtMs + parsedSec * 1000;
+          patch.announced_gate_sec = parsedSec;
         } else {
-          const gAt = Number(prev.gate_opened_at_ms || nowMs);
-          patch.gate_opened_at_ms = gAt;
-          patch.gate_close_at_ms = Number(prev.gate_close_at_ms || (gAt + CM_GATE_SEC * 1000));
+          patch.gate_close_at_ms = Number(prev.gate_close_at_ms || (gAt + gateTotal * 1000));
+          if (prev.announced_gate_sec) patch.announced_gate_sec = Number(prev.announced_gate_sec);
         }
-        // Always clamp order deadline to the gate window (5:00 total minus 2:00 prep = 3:00 left)
         patch.order_deadline_at_ms = patch.gate_close_at_ms;
-        if (isVisitorArrivedMessage(message)) {
-          patch.arrived_at_ms = Number(prev.arrived_at_ms || nowMs);
-        }
+        if (arrived) patch.arrived_at_ms = Number(prev.arrived_at_ms || eventAtMs);
       } else if (status === "completed" || status === "failed") {
-        patch.finished_at_ms = Number(prev.finished_at_ms || nowMs);
+        patch.finished_at_ms = Number(prev.finished_at_ms || eventAtMs);
       }
       return patch;
     }
 
-    function cmComputeTimers(o, nowMs = Date.now()) {
+        function cmComputeTimers(o, nowMs = cmNowMs()) {
       const st = normalizeBotOrderState(o?.status);
+      const prepTotal = Math.max(30, Number(o?.prep_total_sec || CM_PREP_SEC));
+      const gateTotal = Math.max(60, Number(o?.gate_total_sec || CM_GATE_SEC));
       const res = {
         st,
-        estLeft: null, estTotal: 150, estOverdue: false,
-        prepPct: 0,
-        gateLeft: 0, gatePct: 0,
+        estLeft: null, estTotal: prepTotal, estOverdue: false,
+        prepPct: 0, prepTotal,
+        gateLeft: 0, gatePct: 0, gateTotal,
         arrived: isVisitorArrivedMessage(o?.status_message),
         elapsedSec: 0,
       };
       if (!o) return res;
       if (st === "queued") {
         const pos = Math.max(1, Number(o.queue_position || 1));
-        res.estTotal = 150 + (pos - 1) * 300;
+        const slotDur = Math.max(180, Math.min(420, prepTotal + gateTotal));
+        res.estTotal = prepTotal + (pos - 1) * slotDur;
         const base = Number(o.est_ready_at_ms || (Number(o.queued_at_ms || o.created_at_ms || nowMs) + res.estTotal * 1000));
         const diff = Math.ceil((base - nowMs) / 1000);
         res.estLeft = Math.max(0, diff);
         res.estOverdue = diff <= 0;
       } else if (st === "preparing") {
-        res.estTotal = CM_PREP_SEC;
+        res.estTotal = prepTotal;
         const pAt = Number(o.preparing_started_at_ms || nowMs);
-        const base = Number(o.est_ready_at_ms || (pAt + CM_PREP_SEC * 1000));
+        const base = Number(o.est_ready_at_ms || (pAt + prepTotal * 1000));
         const diff = Math.ceil((base - nowMs) / 1000);
         res.estLeft = Math.max(0, diff);
         res.estOverdue = diff <= 0;
-        res.prepPct = Math.max(0, Math.min(100, ((CM_PREP_SEC - res.estLeft) / CM_PREP_SEC) * 100));
+        res.prepPct = Math.max(0, Math.min(100, ((prepTotal - res.estLeft) / prepTotal) * 100));
       } else if (st === "ready") {
         const opened = Number(o.gate_opened_at_ms || nowMs);
-        // Recompute dynamically against CM_GATE_SEC so stale 300s Firestore entries immediately show corrected math
-        const closeAt = Number(o.gate_close_at_ms || (opened + CM_GATE_SEC * 1000));
-        const cappedCloseAt = Math.min(closeAt, opened + CM_GATE_SEC * 1000);
-        res.gateLeft = Math.max(0, Math.ceil((cappedCloseAt - nowMs) / 1000));
-        res.gatePct = Math.max(0, Math.min(100, (res.gateLeft / CM_GATE_SEC) * 100));
+        const closeAt = Number(o.gate_close_at_ms || (opened + gateTotal * 1000));
+        const _annSec = Number(o.announced_gate_sec || 0);
+        const _spanSec = Math.ceil((closeAt - opened) / 1000);
+        const denom = Math.max(60, _spanSec > 0 ? _spanSec : (_annSec > 0 ? _annSec : gateTotal));
+        res.gateTotal = denom;
+        res.gateLeft = Math.max(0, Math.ceil((closeAt - nowMs) / 1000));
+        res.gatePct = Math.max(0, Math.min(100, (res.gateLeft / Math.max(1, denom)) * 100));
         res.prepPct = 100;
         if (res.arrived) {
           const arrAt = Number(o.arrived_at_ms || opened || nowMs);
@@ -5758,60 +6362,60 @@ button, input, select {
       }).join("")}</div>`;
     }
 
-    function cmBuildTimersHtml(order, scope) {
+        function cmBuildTimersHtml(order, scope) {
       if (!order) return "";
-      const oid = order.order_id || order.id || order.bot_order_id || "";
-      if (!oid) return "";
-      const st = normalizeBotOrderState(order.status);
-      const tms = cmComputeTimers(order, Date.now());
-      const keyBase = `${scope}:${oid}`;
-
-      if (st === "queued") {
-        const pct = Math.max(0, Math.min(100, (tms.estLeft / Math.max(1, tms.estTotal)) * 100));
-        const valText = tms.estOverdue ? cmT("almostReady") : cmFmtSec(tms.estLeft);
-        return `<div class="cm-timer-card ${tms.estOverdue ? "warn" : ""}" data-cm-tbox="${escHtml(keyBase)}:est">
-          <div class="cm-timer-row">
+      const oid = order.order_id || order.id || order.bot_order_id;
+      const tms = cmComputeTimers(order, cmNowMs());
+      if (tms.st === "queued") {
+        const val = tms.estOverdue ? cmT("almostReady") : `~${cmFmtSec(tms.estLeft)}`;
+        return `<div class="cm-timer-box">
+          <div class="cm-timer-head">
             <span class="cm-timer-lbl">${cmIcon("clock")} ${escHtml(cmT("estWaitLbl"))}</span>
-            <span class="cm-timer-val" data-cm-timer="${escHtml(keyBase)}:est">${escHtml(valText)}</span>
+            <span class="cm-timer-val" data-cm-timer="${escHtml(scope)}:${escHtml(oid)}:est">${escHtml(val)}</span>
           </div>
-          <div class="cm-timer-track"><div class="cm-timer-fill" data-cm-bar="${escHtml(keyBase)}:est" style="width:${pct.toFixed(1)}%;"></div></div>
+          <div class="cm-progress"><div class="cm-progress-fill indet"></div></div>
         </div>`;
       }
-      if (st === "preparing") {
-        const valText = tms.estOverdue ? cmT("openingGates") : cmFmtSec(tms.estLeft);
-        return `<div class="cm-timer-card warn" data-cm-tbox="${escHtml(keyBase)}:prep">
-          <div class="cm-timer-row">
+      if (tms.st === "preparing") {
+        const val = tms.estOverdue ? cmT("openingGates") : cmFmtSec(tms.estLeft);
+        const gridCols = `${tms.prepTotal}fr ${tms.gateTotal}fr`;
+        return `<div class="cm-timer-box">
+          <div class="cm-timer-head">
             <span class="cm-timer-lbl">${cmIcon("clock")} ${escHtml(cmT("estPrepLbl"))}</span>
-            <span class="cm-timer-val" data-cm-timer="${escHtml(keyBase)}:prep">${escHtml(valText)}</span>
+            <span class="cm-timer-val" data-cm-timer="${escHtml(scope)}:${escHtml(oid)}:est">${escHtml(val)}</span>
           </div>
-          <div class="cm-split-track">
-            <div class="cm-split-seg prep active"><div class="cm-split-fill" data-cm-bar="${escHtml(keyBase)}:prep" style="width:${tms.prepPct.toFixed(1)}%;"></div></div>
-            <div class="cm-split-seg gate"><div class="cm-split-fill" style="width:0%;"></div></div>
+          <div class="cm-split-track" style="grid-template-columns:${gridCols};">
+            <div class="cm-progress"><div class="cm-progress-fill amber" data-cm-prog="${escHtml(scope)}:${escHtml(oid)}:prep" style="width:${tms.prepPct.toFixed(1)}%"></div></div>
+            <div class="cm-progress"><div class="cm-progress-fill" style="width:0%"></div></div>
           </div>
-          <div class="cm-timer-sub"><span>${escHtml(cmT("budgetLbl"))}</span></div>
+          <div class="cm-budget-note"><span>${escHtml(cmT("prepDoneLbl"))}</span><span>${escHtml(cmT("budgetLbl"))}</span></div>
         </div>`;
       }
-      if (st === "ready") {
+      if (tms.st === "ready") {
         if (tms.arrived) {
-          return `<div class="cm-timer-card arrived" data-cm-tbox="${escHtml(keyBase)}:arr">
-            <div class="cm-timer-row">
+          return `<div class="cm-timer-box">
+            <div class="cm-timer-head">
               <span class="cm-timer-lbl">${cmIcon("check")} ${escHtml(cmT("arrivedLbl"))}</span>
-              <span class="cm-timer-val" data-cm-timer="${escHtml(keyBase)}:arr">${escHtml(cmFmtSec(tms.elapsedSec))}</span>
+              <span class="cm-timer-val" data-cm-timer="${escHtml(scope)}:${escHtml(oid)}:elapsed">${escHtml(cmFmtSec(tms.elapsedSec))}</span>
             </div>
-            <div class="cm-timer-sub"><span>${escHtml(cmT("onIslandElapsed"))}</span><span>${escHtml(cmT("prepDoneLbl"))}</span></div>
+            <div class="cm-progress"><div class="cm-progress-fill" style="width:100%"></div></div>
           </div>`;
         }
-        const cls = tms.gateLeft <= 30 ? "urgent" : tms.gateLeft <= 60 ? "warn" : "";
-        return `<div class="cm-timer-card ${cls}" data-cm-tbox="${escHtml(keyBase)}:gate">
-          <div class="cm-timer-row">
-            <span class="cm-timer-lbl">${cmIcon("clock")} ${escHtml(cmT("gateCloseLbl"))}</span>
-            <span class="cm-timer-val" data-cm-timer="${escHtml(keyBase)}:gate">${escHtml(cmFmtSec(tms.gateLeft))}</span>
+        const urgentCut = Math.max(30, Math.round(tms.gateTotal * 0.15));
+        const warnCut = Math.max(60, Math.round(tms.gateTotal * 0.30));
+        const tone = tms.gateLeft <= urgentCut ? "urgent" : tms.gateLeft <= warnCut ? "warn" : "";
+        const fillCls = tms.gateLeft <= urgentCut ? "danger" : tms.gateLeft <= warnCut ? "amber" : "";
+        const gridCols = `${tms.prepTotal}fr ${tms.gateTotal}fr`;
+        return `<div class="cm-timer-box">
+          <div class="cm-timer-head">
+            <span class="cm-timer-lbl">${cmIcon("plane")} ${escHtml(cmT("gateCloseLbl"))}</span>
+            <span class="cm-timer-val ${tone}" data-cm-timer="${escHtml(scope)}:${escHtml(oid)}:gate">${escHtml(cmFmtSec(tms.gateLeft))}</span>
           </div>
-          <div class="cm-split-track">
-            <div class="cm-split-seg prep"><div class="cm-split-fill" style="width:100%;"></div></div>
-            <div class="cm-split-seg gate"><div class="cm-split-fill" data-cm-bar="${escHtml(keyBase)}:gate" style="width:${tms.gatePct.toFixed(1)}%;"></div></div>
+          <div class="cm-split-track" style="grid-template-columns:${gridCols};">
+            <div class="cm-progress"><div class="cm-progress-fill spent" style="width:100%"></div></div>
+            <div class="cm-progress"><div class="cm-progress-fill ${fillCls}" data-cm-prog="${escHtml(scope)}:${escHtml(oid)}:gate" style="width:${tms.gatePct.toFixed(1)}%"></div></div>
           </div>
-          <div class="cm-timer-sub"><span>${escHtml(cmT("prepDoneLbl"))}</span><span>${escHtml(cmT("budgetLbl"))}</span></div>
+          <div class="cm-budget-note"><span>${escHtml(cmT("prepDoneLbl"))}</span><span>${escHtml(cmT("budgetLbl"))}</span></div>
         </div>`;
       }
       return "";
@@ -5828,64 +6432,66 @@ button, input, select {
     }
 
     function tickLiveOrderCountdowns() {
-      if (window._cmLastLang && window._cmLastLang !== state.lang) {
+      const nowMs = cmNowMs();
+      cmSweepExpiredNotifs(nowMs);
+      if (window._cmLastLang !== state.lang) {
         window._cmLastLang = state.lang;
-        updateLiveOrderDock();
-        if (state.page === "purchases") renderOrdersPage();
-      } else if (!window._cmLastLang) {
-        window._cmLastLang = state.lang;
-      }
-
-      const dock = $("live-order-dock");
-      if (dock) dock.classList.toggle("on-store", state.page === "store");
-
-      const nowMs = Date.now();
-      document.querySelectorAll("[data-cm-timer]").forEach((el) => {
-        const key = String(el.dataset.cmTimer || "");
-        const parts = key.split(":");
-        if (parts.length < 3) return;
-        const kind = parts.pop();
-        const oid = parts.slice(1).join(":");
-        const o = cmFindOrderByAnyId(oid);
-        if (!o) return;
-        const tms = cmComputeTimers(o, nowMs);
-        const box = el.closest("[data-cm-tbox]");
-        const bar = document.querySelector(`[data-cm-bar="${CSS.escape(key)}"]`);
-
-        if (kind === "est") {
-          el.textContent = tms.estOverdue ? cmT("almostReady") : cmFmtSec(tms.estLeft);
-          const pct = Math.max(0, Math.min(100, (tms.estLeft / Math.max(1, tms.estTotal)) * 100));
-          if (bar) bar.style.width = `${pct.toFixed(1)}%`;
-          if (box) box.classList.toggle("warn", tms.estOverdue);
-        } else if (kind === "prep") {
-          el.textContent = tms.estOverdue ? cmT("openingGates") : cmFmtSec(tms.estLeft);
-          if (bar) bar.style.width = `${tms.prepPct.toFixed(1)}%`;
-        } else if (kind === "gate") {
-          el.textContent = cmFmtSec(tms.gateLeft);
-          if (bar) bar.style.width = `${tms.gatePct.toFixed(1)}%`;
-          if (box) {
-            box.classList.toggle("urgent", tms.gateLeft <= 30);
-            box.classList.toggle("warn", tms.gateLeft > 30 && tms.gateLeft <= 60);
-          }
-        } else if (kind === "arr") {
-          el.textContent = cmFmtSec(tms.elapsedSec);
-        }
-      });
-
-      const activeReady = Array.isArray(state.orders)
-        ? state.orders.find((o) => normalizeBotOrderState(o.status) === "ready" && o.dodo_code)
-        : null;
-      cmSetTabTitle(activeReady);
-    }
-
-    function updateLiveOrderDock() {
-      const dock = $("live-order-dock");
-      if (!dock) return;
-      if (window._cmDockCollapsed === undefined) {
-        window._cmDockCollapsed = window.innerWidth <= 720;
+        if (typeof updateLiveOrderDock === "function") updateLiveOrderDock();
       }
       const list = Array.isArray(state.orders) ? state.orders : [];
-      const nowMs = Date.now();
+      let anyLive = false;
+      let activeReadyOrder = null;
+      for (const o of list) {
+        const oid = o.order_id || o.id || o.bot_order_id;
+        const tms = cmComputeTimers(o, nowMs);
+        if (["queued", "preparing", "ready"].includes(tms.st)) anyLive = true;
+        if (tms.st === "ready" && o.dodo_code && !activeReadyOrder) activeReadyOrder = o;
+        if (!oid) continue;
+        const escOid = CSS.escape(String(oid));
+        document.querySelectorAll(`[data-cm-timer$=":${escOid}:est"]`).forEach((el) => {
+          el.textContent = tms.estOverdue
+            ? (tms.st === "preparing" ? cmT("openingGates") : cmT("almostReady"))
+            : (tms.st === "queued" ? `~${cmFmtSec(tms.estLeft)}` : cmFmtSec(tms.estLeft));
+        });
+        document.querySelectorAll(`[data-cm-timer$=":${escOid}:gate"]`).forEach((el) => {
+          el.textContent = cmFmtSec(tms.gateLeft);
+          const urgentCut = Math.max(30, Math.round(tms.gateTotal * 0.15));
+          const warnCut = Math.max(60, Math.round(tms.gateTotal * 0.30));
+          el.classList.toggle("urgent", tms.gateLeft <= urgentCut);
+          el.classList.toggle("warn", tms.gateLeft > urgentCut && tms.gateLeft <= warnCut);
+        });
+        document.querySelectorAll(`[data-cm-timer$=":${escOid}:elapsed"]`).forEach((el) => {
+          el.textContent = cmFmtSec(tms.elapsedSec);
+        });
+        document.querySelectorAll(`[data-cm-prog$=":${escOid}:prep"]`).forEach((el) => {
+          el.style.width = `${tms.prepPct.toFixed(1)}%`;
+        });
+        document.querySelectorAll(`[data-cm-prog$=":${escOid}:gate"]`).forEach((el) => {
+          el.style.width = `${tms.gatePct.toFixed(1)}%`;
+          const urgentCut = Math.max(30, Math.round(tms.gateTotal * 0.15));
+          const warnCut = Math.max(60, Math.round(tms.gateTotal * 0.30));
+          el.classList.toggle("danger", tms.gateLeft <= urgentCut);
+          el.classList.toggle("amber", tms.gateLeft > urgentCut && tms.gateLeft <= warnCut);
+        });
+      }
+      if (typeof cmSetTabTitle === "function") cmSetTabTitle(activeReadyOrder);
+      if (!anyLive && window._cmTickInterval) {
+        const dockVisible = !$("live-order-dock")?.classList.contains("hidden");
+        const hasNotifs = Boolean($("cm-notif-stack")?.children.length);
+        if (!dockVisible && !hasNotifs) {
+          clearInterval(window._cmTickInterval);
+          window._cmTickInterval = null;
+        }
+      }
+    }
+
+        function updateLiveOrderDock() {
+      const dock = $("live-order-dock");
+      if (!dock) return;
+      if (window._cmDockCollapsed === undefined) window._cmDockCollapsed = window.innerWidth <= 720;
+      const list = Array.isArray(state.orders) ? state.orders : [];
+      const nowMs = cmNowMs();
+      const maxLiveAgeMs = Math.max(15 * 60 * 1000, (CM_PREP_SEC + CM_GATE_SEC) * 3 * 1000);
       const prio = (o) => {
         const st = normalizeBotOrderState(o.status);
         if (st === "ready") return 3;
@@ -5898,11 +6504,15 @@ button, input, select {
           const st = normalizeBotOrderState(o.status);
           if (["queued", "preparing", "ready"].includes(st)) {
             const age = o.created_at_ms ? (nowMs - Number(o.created_at_ms)) : 0;
-            return age < 30 * 60 * 1000;
+            if (age > maxLiveAgeMs) return false;
+            if (st === "ready" && o.gate_close_at_ms && !isVisitorArrivedMessage(o.status_message)) {
+              if ((nowMs - Number(o.gate_close_at_ms)) > 20 * 1000) return false;
+            }
+            return true;
           }
           if (["completed", "failed"].includes(st)) {
             const doneAt = Number(o.finished_at_ms || o.refund_at_ms || 0);
-            return doneAt > 0 && (nowMs - doneAt) < 90 * 1000;
+            return doneAt > 0 && (nowMs - doneAt) < 45 * 1000;
           }
           return false;
         })
@@ -5945,10 +6555,7 @@ button, input, select {
           window._cmDockCollapsed = false;
           updateLiveOrderDock();
         };
-        $("cm-dock-expand")?.addEventListener("click", () => {
-          window._cmDockCollapsed = false;
-          updateLiveOrderDock();
-        });
+        $("cm-dock-expand")?.addEventListener("click", () => { window._cmDockCollapsed = false; updateLiveOrderDock(); });
         cmEnsureTickLoop();
         return;
       }
@@ -5971,38 +6578,31 @@ button, input, select {
           <div><div class="cm-dodo-lbl">${escHtml(t("statusDodoLabel"))}</div><div class="cm-dodo-val">${escHtml(o.dodo_code)}</div></div>
           <button type="button" class="btn btn-primary btn-sm" id="cm-dock-copy" data-dodo="${escHtml(o.dodo_code)}">${cmIcon("copy")} ${escHtml(cmT("copyDodo"))}</button>
         </div>` : ""}
+        <div style="font-size:0.8rem;line-height:1.4;font-weight:600;color:var(--text-muted);">${escHtml(cmCustomOrderMessage(o))}</div>
         ${cmBuildTimersHtml(o, "dock")}
-        <div class="cm-order-msg ${st === "ready" ? "ready" : st === "failed" ? "failed" : "muted"}" style="font-size:0.79rem;padding:8px 10px;">
-          ${cmIcon(st === "ready" ? "plane" : st === "failed" ? "alert" : st === "completed" ? "check" : "info")}
-          <span>${escHtml(cmCustomOrderMessage(o))}</span>
-        </div>
-        ${o.refund_issued ? `<div class="cm-refund-row" style="padding:7px 10px;"><span class="cm-refund-row-left">${cmIcon("refund")} ${escHtml(cmT("refundBoxTitle"))}</span><strong>+${Number(o.refund_amount || 0)}</strong></div>` : ""}
-        <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;">
-          <button type="button" class="btn btn-secondary btn-sm" id="cm-dock-orders">${escHtml(cmT("viewOrders"))}</button>
-          ${canNotify ? `<button type="button" class="cm-icon-btn" id="cm-dock-notify">${cmIcon("bell")} ${escHtml(cmT("enableAlerts"))}</button>` : ""}
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" id="cm-dock-orders" style="flex:1;">${escHtml(cmT("viewOrders"))}</button>
+          ${canNotify ? `<button type="button" class="btn btn-secondary btn-sm" id="cm-dock-notify">${cmIcon("bell")} ${escHtml(cmT("enableAlerts"))}</button>` : ""}
         </div>
       `;
 
-      $("cm-dock-mute")?.addEventListener("click", cmToggleMute);
-      $("cm-dock-collapse")?.addEventListener("click", () => {
-        window._cmDockCollapsed = true;
+      $("cm-dock-mute")?.addEventListener("click", () => {
+        try { localStorage.setItem(CM_SOUND_STORAGE_KEY, muted ? "0" : "1"); } catch {}
         updateLiveOrderDock();
       });
-      $("cm-dock-dismiss")?.addEventListener("click", () => {
-        window._cmDockDismissedId = oid;
-        updateLiveOrderDock();
-      });
+      $("cm-dock-collapse")?.addEventListener("click", () => { window._cmDockCollapsed = true; updateLiveOrderDock(); });
+      $("cm-dock-dismiss")?.addEventListener("click", () => { window._cmDockDismissedId = oid; updateLiveOrderDock(); });
       $("cm-dock-copy")?.addEventListener("click", async (e) => {
-        const c = e.currentTarget.dataset.dodo || "";
-        if (c && (await copyToClipboard(c))) showToast(t("copiedDodo", { code: c }));
+        const code = e.currentTarget.dataset.dodo || "";
+        if (code && (await copyToClipboard(code))) showToast(t("copiedDodo", { code }));
       });
       $("cm-dock-orders")?.addEventListener("click", () => switchPage("purchases"));
       $("cm-dock-notify")?.addEventListener("click", async () => {
         try {
           const perm = await Notification.requestPermission();
           if (perm === "granted") showToast(cmT("alertsEnabledToast"));
-          updateLiveOrderDock();
         } catch {}
+        updateLiveOrderDock();
       });
       cmEnsureTickLoop();
     }
@@ -6058,71 +6658,36 @@ button, input, select {
       }
     }
 
-    function renderOrderStatus({ type, title, message, queuePos, dodoCode, showDraftBtn, orderObj, status }) {
-      const box = $("order-status");
-      if (!box) return;
-      box.className = `status-box visible ${type}`;
-      const st = status || (orderObj ? normalizeBotOrderState(orderObj.status) : null);
-      const oid = orderObj ? (orderObj.order_id || orderObj.id) : null;
-      const displayMsg = orderObj ? cmCustomOrderMessage(orderObj) : String(message || "");
-      const dodoHtml = dodoCode
-        ? `<div class="cm-dodo-pass compact">
-             <div>
-               <div class="cm-dodo-lbl">${escHtml(t("statusDodoLabel"))}</div>
-               <div class="cm-dodo-val">${escHtml(dodoCode)}</div>
-             </div>
-             <button type="button" class="btn btn-primary btn-sm" id="copy-dodo-btn" data-dodo="${escHtml(dodoCode)}">${cmIcon("copy")} ${escHtml(cmT("copyDodo"))}</button>
-           </div>`
-        : "";
-      const draftHtml = showDraftBtn
-        ? `<button type="button" class="btn btn-secondary btn-sm" id="save-draft-btn">${escHtml(t("saveDraftBtn"))}</button>`
-        : "";
-      const stepperHtml = st && ["queued", "preparing", "ready", "completed", "failed"].includes(st)
-        ? cmBuildStepperHtml(st)
-        : "";
-      const timersHtml = orderObj ? cmBuildTimersHtml(orderObj, "side") : "";
-      const refundHtml = orderObj?.refund_issued
-        ? `<div class="cm-refund-row"><span class="cm-refund-row-left">${cmIcon("refund")} ${escHtml(cmT("refundBoxTitle"))}</span><strong>+${Number(orderObj.refund_amount || 0)}</strong></div>`
-        : "";
-      const viewBtnHtml = oid
-        ? `<button type="button" class="btn btn-secondary btn-sm" id="cm-side-orders-btn">${escHtml(cmT("viewOrders"))}</button>`
-        : "";
-
-      box.innerHTML = `
-        <div style="font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-          <span>${escHtml(title)}${queuePos ? ` · ${escHtml(cmT("queuePill", { pos: queuePos }))}` : ""}</span>
-          ${oid ? `<span style="font-family:var(--font-mono);font-size:0.74rem;opacity:0.7;">#${escHtml(cmShortId(oid))}</span>` : ""}
-        </div>
-        ${stepperHtml}
-        ${displayMsg ? `<div style="font-size:0.83rem;line-height:1.45;font-weight:600;">${escHtml(displayMsg)}</div>` : ""}
-        ${timersHtml}
-        ${dodoHtml}
-        ${refundHtml}
-        ${(viewBtnHtml || draftHtml) ? `<div style="display:flex;gap:8px;flex-wrap:wrap;">${viewBtnHtml}${draftHtml}</div>` : ""}
-      `;
-
-      $("copy-dodo-btn")?.addEventListener("click", async (e) => {
-        const code = e.currentTarget.dataset.dodo || "";
-        if (code && (await copyToClipboard(code))) showToast(t("copiedDodo", { code }));
-      });
-      $("cm-side-orders-btn")?.addEventListener("click", () => switchPage("purchases"));
-      $("save-draft-btn")?.addEventListener("click", async () => {
-        if (!state.lastOfflineDraft || !state.user?.uid) return;
-        const btn = $("save-draft-btn");
-        btn.disabled = true;
-        try {
-          const dbApi = await waitForNookDB();
-          await dbApi.saveDraftOrder(state.user.uid, state.lastOfflineDraft);
-          state.lastOfflineDraft = null;
-          btn.style.display = "none";
-          showToast(t("draftSavedToast"));
-          await loadOrders();
-        } catch (err) {
-          btn.disabled = false;
-          showToast(friendlyDbError(err));
-        }
-      });
-      if (orderObj) cmEnsureTickLoop();
+        function renderOrderStatus({ type, title, message, showDraftBtn, orderObj, status }) {
+      if (type === "error" || type === "warn" || type === "warning" || showDraftBtn) {
+        const oid = orderObj ? (orderObj.bot_order_id || orderObj.order_id || orderObj.id) : null;
+        pushCmNotif({
+          id: showDraftBtn ? "offline_draft_alert" : `status_${type}_${title}`,
+          orderId: oid,
+          stage: status || null,
+          type: type === "error" ? "danger" : "warn",
+          title: title || t("statusErrorTitle"),
+          body: String(message || ""),
+          ttlMs: showDraftBtn ? 22000 : 7500,
+          actionLabel: showDraftBtn ? t("saveDraftBtn") : null,
+          onAction: showDraftBtn ? async () => {
+            if (!state.lastOfflineDraft || !state.user?.uid) return;
+            try {
+              const dbApi = await waitForNookDB();
+              await dbApi.saveDraftOrder(state.user.uid, state.lastOfflineDraft);
+              state.lastOfflineDraft = null;
+              showToast(t("draftSavedToast"));
+              await loadOrders();
+            } catch (err) {
+              showToast(friendlyDbError(err));
+            }
+          } : null,
+        });
+      }
+      if (orderObj) {
+        updateLiveOrderDock();
+        cmEnsureTickLoop();
+      }
     }
 
     // Checkout confirmation sheet with 3-second accept lock
@@ -6356,7 +6921,7 @@ button, input, select {
       }
     }
 
-    function startOrderPolling({ botOrderId, statusUrl, docOrderId, initialSnapshot }) {
+        function startOrderPolling({ botOrderId, statusUrl, docOrderId, initialSnapshot }) {
       if (!botOrderId) return;
       if (!state.activeOrderPolls) state.activeOrderPolls = new Map();
       if (state.activeOrderPolls.has(botOrderId)) return;
@@ -6387,14 +6952,15 @@ button, input, select {
             consecErrors = 0;
 
             const d = res.data || {};
-            const nowMs = Date.now();
+            cmApplyServerTimings(d);
+            const nowMs = cmNowMs();
+            const eventAtMs = Number.isFinite(Number(d.updated_at_ms)) && Number(d.updated_at_ms) > 1e12 ? Number(d.updated_at_ms) : nowMs;
             const status = normalizeBotOrderState(d.state || d.status || "queued");
             const stage = d.stage || status;
             const isFinal = status === "completed" || status === "failed";
             const dodoCode = isFinal ? null : (d.dodo_code || d.result?.dodoCode || null);
             const queuePos = isFinal ? null : (d.queue_position ?? d.position ?? null);
             const message = d.message || d.result?.message || "";
-            const meta = getOrderStageMeta(status, state.lang);
 
             const sig = sigOf({ status, stage, queuePos, dodoCode, message });
             if (sig !== lastSig) {
@@ -6410,7 +6976,7 @@ button, input, select {
                 );
               }
               const prevObj = idx >= 0 ? state.orders[idx] : {};
-              const tsPatch = cmBuildOrderPatch(prevObj, status, queuePos, message, nowMs);
+              const tsPatch = cmBuildOrderPatch(prevObj, status, queuePos, message, nowMs, d);
               const updateFields = { status, stage, queue_position: queuePos, dodo_code: dodoCode, status_message: message, ...tsPatch };
               const mergedOrder = idx >= 0
                 ? (state.orders[idx] = { ...state.orders[idx], ...updateFields })
@@ -6424,57 +6990,40 @@ button, input, select {
               }
 
               const customMsg = cmCustomOrderMessage(mergedOrder);
-              if (state.activeModalBotOrderId === botOrderId) {
-                renderOrderStatus({
-                  type: meta.type,
-                  title: meta.title,
-                  message: customMsg,
-                  queuePos,
-                  dodoCode,
-                  status,
-                  orderObj: mergedOrder,
-                });
-              }
+              cmPruneOrderNotifs(botOrderId, status);
               updateLiveOrderDock();
 
-              if (status === "preparing" && lastStatus !== "preparing") {
+              const isFreshEvent = (nowMs - eventAtMs) <= CM_NOTIF_MAX_AGE_MS;
+              if (status === "preparing" && lastStatus !== "preparing" && isFreshEvent) {
                 pushCmNotif({
-                  id: `prep_${botOrderId}`,
-                  type: "warn",
-                  title: cmT("prepNotifTitle"),
-                  body: customMsg,
-                  actionLabel: cmT("viewOrders"),
-                  onAction: () => switchPage("purchases"),
+                  id: `prep_${botOrderId}`, orderId: botOrderId, stage: "preparing", eventAtMs,
+                  type: "warn", title: cmT("prepNotifTitle"), body: customMsg, ttlMs: 8000,
+                  actionLabel: cmT("viewOrders"), onAction: () => switchPage("purchases"),
                 });
               } else if (status === "ready" && dodoCode && dodoCode !== lastDodo) {
-                cmPlayChime("ready");
+                const closeMs = Number(mergedOrder.gate_close_at_ms || 0);
+                if (!closeMs || nowMs < closeMs) {
+                  cmPlayChime("ready");
+                  pushCmNotif({
+                    id: `ready_${botOrderId}`, orderId: botOrderId, stage: "ready", eventAtMs,
+                    expiresAtMs: closeMs || (nowMs + CM_GATE_SEC * 1000),
+                    maxAgeMs: Math.max(CM_GATE_SEC * 1000, 300000),
+                    type: "success", title: cmT("readyNotifTitle"), body: customMsg,
+                    dodoCode, persist: true,
+                    actionLabel: cmT("viewOrders"), onAction: () => switchPage("purchases"),
+                  });
+                  cmDesktopNotify(`${cmT("readyNotifTitle")} (${dodoCode})`, customMsg);
+                }
+              } else if (status === "completed" && lastStatus !== "completed" && isFreshEvent) {
                 pushCmNotif({
-                  id: `ready_${botOrderId}`,
-                  type: "success",
-                  title: cmT("readyNotifTitle"),
-                  body: customMsg,
-                  dodoCode,
-                  persist: true,
-                  actionLabel: cmT("viewOrders"),
-                  onAction: () => switchPage("purchases"),
+                  id: `done_${botOrderId}`, orderId: botOrderId, stage: "completed", eventAtMs,
+                  type: "success", title: cmT("doneNotifTitle"), body: customMsg, ttlMs: 8000,
                 });
-                cmDesktopNotify(`${cmT("readyNotifTitle")} (${dodoCode})`, customMsg);
-              } else if (status === "completed" && lastStatus !== "completed") {
+              } else if (status === "failed" && lastStatus !== "failed" && isFreshEvent) {
                 pushCmNotif({
-                  id: `done_${botOrderId}`,
-                  type: "success",
-                  title: cmT("doneNotifTitle"),
-                  body: customMsg,
-                });
-              } else if (status === "failed" && lastStatus !== "failed") {
-                pushCmNotif({
-                  id: `fail_${botOrderId}`,
-                  type: "danger",
-                  title: cmT("failNotifTitle"),
-                  body: customMsg,
-                  persist: true,
-                  actionLabel: cmT("viewOrders"),
-                  onAction: () => switchPage("purchases"),
+                  id: `fail_${botOrderId}`, orderId: botOrderId, stage: "failed", eventAtMs,
+                  type: "danger", title: cmT("failNotifTitle"), body: customMsg, ttlMs: 20000,
+                  actionLabel: cmT("viewOrders"), onAction: () => switchPage("purchases"),
                 });
                 cmDesktopNotify(cmT("failNotifTitle"), customMsg);
               }
@@ -6496,7 +7045,7 @@ button, input, select {
       job.finally(() => { state.activeOrderPolls.delete(botOrderId); });
     }
 
-    async function handleOrderSubmit(ev) {
+        async function handleOrderSubmit(ev) {
       ev.preventDefault();
       if (!state.user?.uid) return showAuthGate();
 
@@ -6506,10 +7055,12 @@ button, input, select {
       const island_name = $("island-name").value.trim();
 
       if (!check.allowed) {
-        return renderOrderStatus({ type: "error", title: t("statusErrorTitle"), message: check.hint });
+        pushCmNotif({ type: "danger", title: t("statusErrorTitle"), body: check.hint, ttlMs: 6500 });
+        return;
       }
       if (!player_name || !island_name) {
-        return renderOrderStatus({ type: "error", title: t("statusErrorTitle"), message: t("errMissingPlayer") });
+        pushCmNotif({ type: "warn", title: t("statusErrorTitle"), body: t("errMissingPlayer"), ttlMs: 6500 });
+        return;
       }
 
       const item_summary = buildOrderSummary();
@@ -6540,8 +7091,9 @@ button, input, select {
           if (onInlineErr) onInlineErr(errMsg);
           if (!retryOrderId) {
             renderOrderStatus({ type: "error", title: t("statusErrorTitle"), message: errMsg });
+          } else {
+            pushCmNotif({ type: "danger", title: t("statusErrorTitle"), body: errMsg });
           }
-          pushCmNotif({ type: "danger", title: t("statusErrorTitle"), body: errMsg });
           return false;
         }
 
@@ -6602,6 +7154,10 @@ button, input, select {
         updateLiveOrderDock();
         pushCmNotif({
           id: `q_${botOrderId || nowMs}`,
+          orderId: botOrderId || (savedDoc ? (savedDoc.order_id || savedDoc.id) : null),
+          stage: initStatus,
+          eventAtMs: nowMs,
+          ttlMs: 12000,
           type: "info",
           title: cmT("queuedNotifTitle"),
           body: cmCustomOrderMessage({ status: (typeof initStatus !== 'undefined' ? initStatus : (data?.state || data?.status || 'queued')), queue_position: (typeof initQueuePos !== 'undefined' ? initQueuePos : (data?.queue_position ?? data?.position ?? null)), island_name: (typeof island_name !== 'undefined' ? island_name : ''), item_count: (typeof items !== 'undefined' && Array.isArray(items) ? items.length : 0), status_message: (data && data.message) || '' }),
@@ -6642,8 +7198,9 @@ button, input, select {
             message: offMsg,
             showDraftBtn: true,
           });
+        } else {
+          pushCmNotif({ type: "warn", title: t("statusOfflineTitle"), body: offMsg });
         }
-        pushCmNotif({ type: "warn", title: t("statusOfflineTitle"), body: offMsg });
         return false;
       } finally {
         if (btn && !retryOrderId) {
@@ -6669,7 +7226,7 @@ button, input, select {
         for (const o of state.orders) {
           const st = normalizeBotOrderState(o.status);
           const ageMs = o.created_at_ms ? (nowMs - Number(o.created_at_ms)) : 0;
-          if (o.bot_order_id && ["queued", "preparing", "ready"].includes(st) && ageMs < 30 * 60 * 1000) {
+          if (o.bot_order_id && ["queued", "preparing", "ready"].includes(st) && ageMs < Math.max(15 * 60 * 1000, (CM_PREP_SEC + CM_GATE_SEC) * 3 * 1000)) {
             startOrderPolling({
               botOrderId: o.bot_order_id,
               statusUrl: o.status_url || `/api/order/${encodeURIComponent(o.bot_order_id)}`,
@@ -7181,6 +7738,71 @@ button, input, select {
         applyLanguage("en", false);
       }
       fetchItemsDatabase();
+    })();
+  
+    (function bindCmOverhaulOnce() {
+      if (window._cmOverhaulBound) return;
+      window._cmOverhaulBound = true;
+
+      const wireCatalog = () => {
+        const area = $("catalog-area");
+        if (!area || area.dataset.cmBound === "1") return;
+        area.dataset.cmBound = "1";
+        area.addEventListener("click", (e) => {
+          const dec = e.target.closest("[data-cm-step-dec]");
+          if (dec) {
+            e.preventDefault(); e.stopPropagation();
+            const id = dec.dataset.cmStepDec;
+            removeOneFromPocket(id, state.selectedVariants.get(id) ?? null);
+            return;
+          }
+          const inc = e.target.closest("[data-cm-step-inc]");
+          if (inc) {
+            e.preventDefault(); e.stopPropagation();
+            addToPocket(inc.dataset.cmStepInc, 1);
+            return;
+          }
+          const openBtn = e.target.closest("[data-cm-open-variants]");
+          if (openBtn) {
+            e.preventDefault(); e.stopPropagation();
+            cmOpenVariantModal(openBtn.dataset.cmOpenVariants);
+          }
+        }, true);
+        area.addEventListener("keydown", (e) => {
+          if (e.key !== "Enter" && e.key !== " ") return;
+          const openBtn = e.target.closest(".item-thumb[data-cm-open-variants]");
+          if (!openBtn) return;
+          e.preventDefault();
+          cmOpenVariantModal(openBtn.dataset.cmOpenVariants);
+        }, true);
+      };
+
+      const boot = () => {
+        wireCatalog();
+        syncSidePanelBounds();
+        cmSyncBotTimings();
+        window.addEventListener("resize", syncSidePanelBounds, { passive: true });
+        if ("ResizeObserver" in window) {
+          const tb = document.querySelector(".topbar");
+          if (tb) {
+            const ro = new ResizeObserver(() => syncSidePanelBounds());
+            ro.observe(tb);
+          }
+        }
+        if ("MutationObserver" in window) {
+          const storePage = $("page-store");
+          if (storePage) {
+            const mo = new MutationObserver(() => syncSidePanelBounds());
+            mo.observe(storePage, { attributes: true, attributeFilter: ["class"] });
+          }
+        }
+      };
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", boot, { once: true });
+      } else {
+        boot();
+      }
     })();
   </script>
 </body>
