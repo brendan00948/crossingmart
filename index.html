@@ -3,6 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F6F3EB" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="format-detection" content="telephone=no" />
   <meta name="referrer" content="no-referrer" />
   <title>CrossingMart · 動森便利店</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -2106,119 +2110,364 @@ button, input, select {
   .item-thumb { width: 74px; height: 74px; }
   .item-thumb img { width: 58px; height: 58px; }
 }
-      .badge.preparing { background: var(--amber-soft, #fef3c7); color: var(--amber-text, #92400e); border-color: var(--amber-border, #f59e0b); box-shadow: 0 2px 0 rgba(245, 158, 11, 0.25); }
-    .badge.ready { background: var(--teal-soft, #dcfce7); color: var(--teal-hover, #1f8a65); border-color: rgba(40, 168, 125, 0.55); box-shadow: 0 2px 0 rgba(40, 168, 125, 0.28); }
-    .badge.completed { background: rgba(22, 163, 74, 0.14); color: #15803d; border-color: rgba(22, 163, 74, 0.35); box-shadow: 0 2px 0 rgba(22, 163, 74, 0.18); }
-    .badge.failed { background: var(--danger-soft, #fee2e2); color: var(--danger, #b91c1c); border-color: var(--danger-border, #fca5a5); box-shadow: 0 2px 0 rgba(220, 38, 38, 0.2); }
-    .badge.cm-refund { background: #f3e8ff; color: #6d28d9; border-color: #c4b5fd; box-shadow: 0 2px 0 rgba(109, 40, 217, 0.16); }
-    .badge.cm-live { display: inline-flex; align-items: center; gap: 6px; }
-    .cm-dot { width: 8px; height: 8px; border-radius: 999px; background: currentColor; display: inline-block; flex-shrink: 0; }
-    .cm-dot.pulse { animation: cmPulse 1.35s ease-in-out infinite; }
-    @keyframes cmPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.76); } }
-    @keyframes cmSlideIn { from { opacity: 0; transform: translateY(-10px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    @keyframes cmPop { from { opacity: 0; transform: translateY(16px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
-    @keyframes cmReadyGlow { 0%, 100% { box-shadow: var(--bevel-top, inset 0 1px 0 #fff), 0 5px 0 rgba(40, 168, 125, 0.3), 0 10px 24px rgba(40, 168, 125, 0.16); } 50% { box-shadow: var(--bevel-top, inset 0 1px 0 #fff), 0 5px 0 rgba(40, 168, 125, 0.55), 0 12px 30px rgba(40, 168, 125, 0.32); } }
+    /* Refined Tactile Status Badges */
+    .badge.preparing { background: var(--amber-soft); color: var(--amber-text); border-color: var(--amber-border); box-shadow: 0 2px 0 rgba(199, 132, 30, 0.22); }
+    .badge.ready { background: var(--teal-soft); color: var(--teal-hover); border-color: rgba(40, 168, 125, 0.5); box-shadow: 0 2px 0 rgba(26, 125, 92, 0.2); }
+    .badge.completed { background: #ECF7F0; color: #1E6B47; border-color: #B8DEC7; box-shadow: 0 2px 0 rgba(30, 107, 71, 0.14); }
+    .badge.failed { background: var(--danger-soft); color: var(--danger); border-color: var(--danger-border); box-shadow: 0 2px 0 rgba(158, 59, 48, 0.16); }
+    .badge.cm-refund { background: var(--amber-soft); color: var(--amber-text); border-color: var(--amber-border); box-shadow: 0 2px 0 rgba(199, 132, 30, 0.18); }
+    .badge.cm-live { display: inline-flex; align-items: center; gap: 6px; line-height: 1.1; }
+    .cm-dot { width: 7px; height: 7px; border-radius: 999px; background: currentColor; display: inline-block; flex-shrink: 0; }
+    .cm-dot.pulse { animation: cmPulse 1.5s ease-in-out infinite; }
+    @keyframes cmPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.75); } }
+    @keyframes cmBannerIn { from { opacity: 0; transform: translateY(-12px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes cmDockIn { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes cmSheetIn { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
     body.cm-modal-open { overflow: hidden; }
+    button, .nav-tab, .cat-pill, .seg-btn { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
 
-    /* Notification stack */
-    #cm-notif-stack { position: fixed; top: 18px; right: 18px; z-index: 1200; display: flex; flex-direction: column; gap: 10px; width: min(370px, calc(100vw - 28px)); pointer-events: none; }
-    .cm-notif { pointer-events: auto; background: var(--surface, #fff); border: 2px solid var(--border-strong, #d7cec0); border-left-width: 6px; border-radius: 16px; padding: 13px 14px; box-shadow: 0 6px 0 var(--ledge, rgba(61,53,46,0.12)), 0 16px 32px rgba(38, 32, 26, 0.18); display: flex; flex-direction: column; gap: 8px; animation: cmSlideIn 0.2s var(--ease-spring, ease); color: var(--text, #3d352e); }
-    .cm-notif.info { border-left-color: var(--blue-shadow, #3b82f6); }
-    .cm-notif.warn { border-left-color: var(--amber-shadow, #d97706); }
-    .cm-notif.success { border-left-color: var(--teal, #28a87d); }
-    .cm-notif.danger { border-left-color: var(--danger, #dc2626); }
-    .cm-notif.refund { border-left-color: #7c3aed; background: linear-gradient(180deg, #faf5ff 0%, #fff 100%); }
-    .cm-notif-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
-    .cm-notif-title { font-weight: 800; font-size: 0.92rem; line-height: 1.3; display: flex; align-items: center; gap: 7px; }
-    .cm-notif-body { font-size: 0.82rem; color: var(--text-muted, #6e6358); line-height: 1.45; }
-    .cm-notif-body strong { color: var(--text, #3d352e); }
-    .cm-notif-close { border: none; background: transparent; color: var(--text-muted, #6e6358); font-size: 1.05rem; font-weight: 800; cursor: pointer; padding: 0 4px; line-height: 1; border-radius: 6px; }
-    .cm-notif-close:hover { background: var(--surface-soft, #f3efe6); color: var(--text, #3d352e); }
-    .cm-notif-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .cm-notif-dodo { font-family: var(--font-mono, monospace); font-weight: 900; font-size: 1.05rem; letter-spacing: 0.16em; padding: 3px 9px; border-radius: 8px; background: var(--teal-soft, #e6f7f1); color: var(--teal-hover, #1f8a65); border: 1.5px solid rgba(40, 168, 125, 0.45); }
+    /* Shared crisp SVG icon holder */
+    .cm-ico { width: 16px; height: 16px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+    .cm-ico-badge {
+      width: 34px; height: 34px; border-radius: 11px; flex-shrink: 0;
+      display: grid; place-items: center;
+      background: var(--surface-soft); border: 1.5px solid var(--border); color: var(--text);
+    }
+    .cm-ico-badge.success { background: var(--teal-soft); border-color: rgba(40, 168, 125, 0.35); color: var(--teal-hover); }
+    .cm-ico-badge.warn, .cm-ico-badge.refund { background: var(--amber-soft); border-color: var(--amber-border); color: var(--amber-text); }
+    .cm-ico-badge.danger { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
+    .cm-ico-badge.info { background: var(--blue-soft); border-color: var(--blue-border); color: var(--blue-shadow); }
 
-    /* Live order floating dock */
-    #live-order-dock { position: fixed; right: 18px; bottom: 18px; z-index: 1050; width: min(350px, calc(100vw - 24px)); background: var(--surface, #fff); border: 2px solid var(--border-strong, #d7cec0); border-radius: 18px; padding: 14px; box-shadow: var(--bevel-top, inset 0 1px 0 #fff), 0 6px 0 var(--ledge, #d8cfc0), 0 18px 34px rgba(45, 38, 30, 0.2); display: flex; flex-direction: column; gap: 10px; animation: cmPop 0.22s var(--ease-spring, ease); color: var(--text, #3d352e); }
+    /* Notification Stack (Boutique Toast Cards) */
+    #cm-notif-stack {
+      position: fixed;
+      top: max(16px, env(safe-area-inset-top));
+      right: max(16px, env(safe-area-inset-right));
+      z-index: 1200;
+      display: flex; flex-direction: column; gap: 10px;
+      width: min(364px, calc(100vw - 24px));
+      pointer-events: none;
+    }
+    .cm-notif {
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.96);
+      -webkit-backdrop-filter: saturate(1.4) blur(14px);
+      backdrop-filter: saturate(1.4) blur(14px);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 13px 14px;
+      box-shadow: var(--bevel-top), 0 5px 0 var(--ledge-soft), 0 18px 34px rgba(61, 53, 46, 0.14);
+      display: flex; gap: 11px; align-items: flex-start;
+      animation: cmBannerIn 0.24s var(--ease-spring);
+      color: var(--text);
+    }
+    .cm-notif.success { border-color: rgba(40, 168, 125, 0.42); }
+    .cm-notif.danger { border-color: var(--danger-border); }
+    .cm-notif.refund, .cm-notif.warn { border-color: var(--amber-border); }
+    .cm-notif-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+    .cm-notif-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+    .cm-notif-title { font-weight: 800; font-size: 0.9rem; line-height: 1.28; color: var(--text); letter-spacing: -0.005em; }
+    .cm-notif-body { font-size: 0.8rem; color: var(--text-muted); line-height: 1.45; }
+    .cm-notif-close {
+      width: 26px; height: 26px; border-radius: 8px; flex-shrink: 0;
+      border: 1px solid transparent; background: transparent; color: var(--text-muted);
+      display: grid; place-items: center; cursor: pointer; padding: 0;
+    }
+    .cm-notif-close:hover { background: var(--surface-muted); color: var(--text); }
+    .cm-notif-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 2px; }
+    .cm-notif-dodo {
+      font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+      font-weight: 800; font-size: 0.96rem; letter-spacing: 0.16em; padding: 4px 10px 4px 12px;
+      border-radius: 10px; background: var(--teal-soft); color: var(--teal-hover);
+      border: 1.5px solid rgba(40, 168, 125, 0.42);
+    }
+
+    /* Floating Live Order Dock */
+    #live-order-dock {
+      position: fixed;
+      right: max(18px, env(safe-area-inset-right));
+      bottom: max(18px, env(safe-area-inset-bottom));
+      z-index: 1050;
+      width: min(344px, calc(100vw - 24px));
+      background: rgba(255, 255, 255, 0.97);
+      -webkit-backdrop-filter: saturate(1.3) blur(14px);
+      backdrop-filter: saturate(1.3) blur(14px);
+      border: 2px solid var(--border);
+      border-radius: 20px;
+      padding: 14px;
+      box-shadow: var(--bevel-top), 0 6px 0 var(--ledge), 0 20px 38px rgba(61, 53, 46, 0.16);
+      display: flex; flex-direction: column; gap: 11px;
+      animation: cmDockIn 0.24s var(--ease-spring);
+      color: var(--text);
+    }
     #live-order-dock.hidden { display: none !important; }
-    #live-order-dock.is-ready { border-color: rgba(40, 168, 125, 0.72); animation: cmReadyGlow 2s ease-in-out infinite; }
-    #live-order-dock.is-collapsed { width: auto; max-width: calc(100vw - 24px); padding: 10px 14px; cursor: pointer; }
+    #live-order-dock.is-ready { border-color: rgba(40, 168, 125, 0.58); box-shadow: var(--bevel-top), 0 6px 0 rgba(26, 125, 92, 0.26), 0 20px 38px rgba(40, 168, 125, 0.16); }
+    #live-order-dock.is-collapsed {
+      width: auto; max-width: calc(100vw - 24px);
+      border-radius: 999px; padding: 8px 12px;
+      cursor: pointer; gap: 0;
+      box-shadow: var(--bevel-top), 0 4px 0 var(--ledge), 0 12px 24px rgba(61, 53, 46, 0.14);
+    }
     .cm-dock-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-    .cm-dock-tools { display: flex; align-items: center; gap: 4px; }
-    .cm-icon-btn { border: 1.5px solid var(--border, #e6dfd3); background: var(--surface-soft, #f7f3ea); color: var(--text, #3d352e); border-radius: 9px; padding: 4px 8px; font-size: 0.75rem; font-weight: 800; cursor: pointer; line-height: 1.2; }
-    .cm-icon-btn:hover { background: var(--surface, #fff); border-color: var(--border-strong, #c7bcaa); }
-    .cm-dock-msg { font-size: 0.8rem; color: var(--text-muted, #6b6156); line-height: 1.4; }
-    .cm-dock-msg strong { color: var(--text, #3d352e); }
+    .cm-dock-tools { display: flex; align-items: center; gap: 5px; }
+    .cm-icon-btn {
+      min-width: 30px; height: 30px; padding: 0 8px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      border: 1.5px solid var(--border); background: var(--surface-soft); color: var(--text-muted);
+      border-radius: 10px; font-size: 0.74rem; font-weight: 800; cursor: pointer;
+      box-shadow: 0 2px 0 var(--ledge-soft);
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .cm-icon-btn:hover { background: var(--surface); border-color: var(--border-strong); color: var(--text); }
+    .cm-icon-btn:active { transform: translateY(1px); box-shadow: 0 1px 0 var(--ledge-soft); }
+    .cm-pill-meta { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 0.8rem; font-weight: 800; color: var(--text); letter-spacing: 0.04em; }
+    .cm-pill-dodo { font-family: var(--font-mono); font-size: 0.84rem; font-weight: 800; letter-spacing: 0.12em; color: var(--teal-hover); }
 
-    /* Stepper */
-    .cm-stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin: 2px 0; }
-    .cm-step { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
-    .cm-step-bar { height: 7px; border-radius: 999px; background: var(--surface-muted, #ebe5d9); border: 1px solid var(--border, #ddd5c7); overflow: hidden; }
-    .cm-step.done .cm-step-bar { background: var(--teal, #28a87d); border-color: var(--teal-shadow, #1a7d5c); }
-    .cm-step.active .cm-step-bar { background: linear-gradient(90deg, #f59e0b, #fbbf24); border-color: #d97706; }
-    .cm-step.active.ready .cm-step-bar { background: linear-gradient(90deg, #28a87d, #34d399); border-color: #1a7d5c; }
-    .cm-step.failed .cm-step-bar { background: var(--danger, #dc2626); border-color: #b91c1c; }
-    .cm-step-lbl { font-size: 0.68rem; font-weight: 800; color: var(--text-muted, #7a7064); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .cm-step.done .cm-step-lbl, .cm-step.active.ready .cm-step-lbl { color: var(--teal-hover, #1f8a65); }
-    .cm-step.active .cm-step-lbl { color: #b45309; }
-    .cm-step.failed .cm-step-lbl { color: var(--danger, #b91c1c); }
+    /* Tactile 4-Stage Stepper */
+    .cm-stepper { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .cm-step { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .cm-step-bar { height: 6px; border-radius: 999px; background: var(--surface-muted); border: 1px solid var(--border); overflow: hidden; }
+    .cm-step.done .cm-step-bar { background: var(--teal); border-color: var(--teal-shadow); }
+    .cm-step.active .cm-step-bar { background: var(--amber); border-color: var(--amber-shadow); }
+    .cm-step.active.ready .cm-step-bar { background: var(--teal); border-color: var(--teal-shadow); }
+    .cm-step.failed .cm-step-bar { background: var(--danger); border-color: var(--danger-shadow); }
+    .cm-step-lbl { font-size: 0.68rem; font-weight: 800; color: var(--text-muted); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cm-step.done .cm-step-lbl, .cm-step.active.ready .cm-step-lbl { color: var(--teal-hover); }
+    .cm-step.active .cm-step-lbl { color: var(--amber-text); }
+    .cm-step.failed .cm-step-lbl { color: var(--danger); }
 
-    /* Live countdown grid */
-    .cm-timers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-    .cm-timers.single { grid-template-columns: 1fr; }
-    .cm-timer-box { background: var(--surface-soft, #f9f6ef); border: 1.5px solid var(--border, #e2dacd); border-radius: 12px; padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; }
-    .cm-timer-box.urgent { background: var(--danger-soft, #fee2e2); border-color: var(--danger-border, #f87171); }
-    .cm-timer-box.warn { background: var(--amber-soft, #fef3c7); border-color: var(--amber-border, #f59e0b); }
-    .cm-timer-lbl { font-size: 0.68rem; font-weight: 800; color: var(--text-muted, #6e6358); text-transform: uppercase; letter-spacing: 0.03em; }
-    .cm-timer-val { font-family: var(--font-mono, monospace); font-size: 1.15rem; font-weight: 900; color: var(--text, #3d352e); line-height: 1.1; }
-    .cm-timer-box.urgent .cm-timer-val { color: var(--danger, #b91c1c); }
-    .cm-timer-box.warn .cm-timer-val { color: var(--amber-text, #92400e); }
-    .cm-timer-bar-track { height: 5px; border-radius: 999px; background: rgba(61, 53, 46, 0.1); overflow: hidden; }
-    .cm-timer-bar-fill { height: 100%; width: 100%; border-radius: 999px; background: var(--teal, #28a87d); transition: width 0.5s linear, background-color 0.3s ease; }
-    .cm-timer-box.warn .cm-timer-bar-fill { background: #f59e0b; }
-    .cm-timer-box.urgent .cm-timer-bar-fill { background: var(--danger, #dc2626); }
+    /* Synced Countdown Panel & 5m Split Budget Bar */
+    .cm-timer-card {
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 12px;
+      box-shadow: var(--well-inset);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .cm-timer-card.warn { background: var(--amber-soft); border-color: var(--amber-border); }
+    .cm-timer-card.urgent { background: var(--danger-soft); border-color: var(--danger-border); }
+    .cm-timer-card.arrived { background: var(--teal-soft); border-color: rgba(40, 168, 125, 0.35); }
+    .cm-timer-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .cm-timer-lbl { font-size: 0.72rem; font-weight: 800; color: var(--text-muted); letter-spacing: 0.02em; display: inline-flex; align-items: center; gap: 5px; }
+    .cm-timer-card.warn .cm-timer-lbl { color: var(--amber-text); }
+    .cm-timer-card.urgent .cm-timer-lbl { color: var(--danger); }
+    .cm-timer-card.arrived .cm-timer-lbl { color: var(--teal-hover); }
+    .cm-timer-val { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 1.24rem; font-weight: 800; color: var(--text); line-height: 1.1; }
+    .cm-timer-card.warn .cm-timer-val { color: var(--amber-text); }
+    .cm-timer-card.urgent .cm-timer-val { color: var(--danger); }
+    .cm-timer-card.arrived .cm-timer-val { color: var(--teal-hover); }
+    .cm-timer-sub { font-size: 0.72rem; font-weight: 700; color: var(--text-muted); display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .cm-timer-track { height: 6px; border-radius: 999px; background: rgba(61, 53, 46, 0.1); overflow: hidden; display: flex; }
+    .cm-timer-fill { height: 100%; border-radius: 999px; background: var(--teal); transition: width 0.45s linear, background-color 0.25s ease; }
+    .cm-timer-card.warn .cm-timer-fill { background: var(--amber); }
+    .cm-timer-card.urgent .cm-timer-fill { background: var(--danger); }
+    /* 5-min split budget track: 40% prep (2:00) + 60% gate (3:00) */
+    .cm-split-track { height: 7px; border-radius: 999px; background: rgba(61, 53, 46, 0.09); overflow: hidden; display: grid; grid-template-columns: 2fr 3fr; gap: 3px; }
+    .cm-split-seg { position: relative; background: rgba(61, 53, 46, 0.08); border-radius: 999px; overflow: hidden; }
+    .cm-split-fill { position: absolute; inset: 0 auto 0 0; border-radius: 999px; background: var(--teal); transition: width 0.45s linear, background-color 0.25s ease; }
+    .cm-split-seg.prep .cm-split-fill { background: var(--text-muted); opacity: 0.35; }
+    .cm-split-seg.prep.active .cm-split-fill { background: var(--amber); opacity: 1; }
+    .cm-timer-card.warn .cm-split-seg.gate .cm-split-fill { background: var(--amber); }
+    .cm-timer-card.urgent .cm-split-seg.gate .cm-split-fill { background: var(--danger); }
 
-    /* Enhanced order card extras */
-    .cm-dodo-spotlight { background: linear-gradient(180deg, #effcf7 0%, #e1f7ef 100%); border: 2px dashed var(--teal, #28a87d); border-radius: 14px; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; box-shadow: 0 3px 0 rgba(40, 168, 125, 0.18); }
-    .cm-dodo-spotlight .cm-dodo-lbl { font-size: 0.72rem; font-weight: 800; color: var(--teal-hover, #1f8a65); text-transform: uppercase; letter-spacing: 0.04em; }
-    .cm-dodo-spotlight .cm-dodo-val { font-family: var(--font-mono, monospace); font-size: 1.65rem; font-weight: 900; letter-spacing: 0.2em; color: var(--teal-hover, #166e51); line-height: 1.1; }
-    .cm-order-msg { font-size: 0.84rem; color: var(--text-muted, #60574d); background: var(--surface-soft, #faf7f0); border: 1.5px solid var(--border, #e8e1d5); border-radius: 11px; padding: 8px 11px; line-height: 1.45; }
-    .cm-order-msg strong { color: var(--text, #3d352e); }
-    .cm-refund-box { font-size: 0.82rem; font-weight: 700; color: #5b21b6; background: #f5f3ff; border: 1.5px solid #c4b5fd; border-radius: 11px; padding: 8px 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    /* Enhanced Order Card Internals */
+    .order-card { border: 2px solid var(--border); border-radius: 20px; box-shadow: var(--shadow-3d-md); }
+    .order-card.cm-card-ready { border-color: rgba(40, 168, 125, 0.55); box-shadow: var(--bevel-top), 0 5px 0 rgba(26, 125, 92, 0.22), 0 12px 24px rgba(40, 168, 125, 0.09); }
+    .order-card.cm-card-failed { border-color: var(--danger-border); }
+    .cm-card-head-left { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-width: 0; }
+    .cm-card-date { font-size: 0.75rem; font-weight: 700; color: var(--text-muted); white-space: nowrap; }
+    .cm-dodo-pass {
+      background: var(--teal-soft);
+      border: 2px solid rgba(40, 168, 125, 0.42);
+      border-radius: 16px;
+      padding: 12px 14px;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.65), 0 3px 0 rgba(26, 125, 92, 0.16);
+    }
+    .cm-dodo-pass.compact { padding: 9px 11px; border-radius: 13px; }
+    .cm-dodo-lbl { font-size: 0.68rem; font-weight: 800; color: var(--teal-hover); letter-spacing: 0.06em; text-transform: uppercase; }
+    .cm-dodo-val { font-family: var(--font-mono); font-variant-numeric: tabular-nums; font-size: 1.6rem; font-weight: 800; letter-spacing: 0.2em; color: var(--teal-shadow); line-height: 1.15; margin-top: 2px; }
+    .cm-dodo-pass.compact .cm-dodo-val { font-size: 1.32rem; letter-spacing: 0.16em; }
+    .cm-order-msg {
+      display: flex; align-items: flex-start; gap: 9px;
+      font-size: 0.83rem; font-weight: 600; color: var(--text);
+      background: var(--surface-soft); border: 1.5px solid var(--border);
+      border-radius: 13px; padding: 9px 12px; line-height: 1.45;
+    }
+    .cm-order-msg.muted { color: var(--text-muted); }
+    .cm-order-msg .cm-ico { margin-top: 2px; color: var(--text-muted); }
+    .cm-order-msg.ready { background: var(--teal-soft); border-color: rgba(40, 168, 125, 0.3); }
+    .cm-order-msg.ready .cm-ico { color: var(--teal-hover); }
+    .cm-order-msg.failed { background: var(--danger-soft); border-color: var(--danger-border); color: var(--danger); }
+    .cm-order-msg.failed .cm-ico { color: var(--danger); }
+    .cm-refund-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+      background: var(--amber-soft); border: 1.5px solid var(--amber-border);
+      border-radius: 13px; padding: 9px 12px; font-size: 0.82rem; font-weight: 700; color: var(--amber-text);
+    }
+    .cm-refund-row-left { display: inline-flex; align-items: center; gap: 8px; }
+    .cm-order-meta-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px;
+      background: var(--surface-soft); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: 10px 12px;
+    }
+    .cm-meta-k { font-size: 0.68rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+    .cm-meta-v { font-size: 0.88rem; font-weight: 800; color: var(--text); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cm-order-strip { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .cm-order-strip::-webkit-scrollbar { display: none; }
+    .cm-order-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding-top: 2px; }
+    .cm-order-actions .btn { min-height: 38px; }
 
-    /* Checkout Confirmation Modal */
-    .cm-overlay { position: fixed; inset: 0; z-index: 1150; background: rgba(34, 29, 24, 0.56); backdrop-filter: blur(4px); display: flex; align-items: center; justify-content: center; padding: 16px; }
+    /* Checkout Confirmation Modal (Desktop Dialog / iOS Bottom Sheet) */
+    .cm-overlay {
+      position: fixed; inset: 0; z-index: 1150;
+      background: rgba(61, 53, 46, 0.44);
+      -webkit-backdrop-filter: blur(5px);
+      backdrop-filter: blur(5px);
+      display: flex; align-items: center; justify-content: center;
+      padding: max(16px, env(safe-area-inset-top)) 16px max(16px, env(safe-area-inset-bottom));
+    }
     .cm-overlay.hidden { display: none !important; }
-    .cm-dialog { width: min(560px, 100%); max-height: min(90vh, 760px); background: var(--surface, #fff); border: 2px solid var(--border-strong, #cfc4b3); border-radius: 22px; box-shadow: var(--bevel-top, inset 0 2px 0 #fff), 0 8px 0 var(--ledge, #d4cab9), 0 24px 48px rgba(24, 20, 16, 0.3); display: flex; flex-direction: column; overflow: hidden; animation: cmPop 0.2s var(--ease-spring, ease); color: var(--text, #3d352e); }
-    .cm-dialog-head { padding: 16px 20px; border-bottom: 2px solid var(--border, #ece5d9); display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface-soft, #faf7f0); }
-    .cm-dialog-title { font-size: 1.15rem; font-weight: 900; margin: 0; display: flex; align-items: center; gap: 8px; }
-    .cm-dialog-body { padding: 16px 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    .cm-dialog {
+      width: min(520px, 100%); max-height: min(88dvh, 740px);
+      background: var(--bg);
+      border: 2px solid var(--border-strong);
+      border-radius: 24px;
+      box-shadow: var(--bevel-top), 0 10px 0 rgba(61, 53, 46, 0.14), 0 28px 56px rgba(61, 53, 46, 0.28);
+      display: flex; flex-direction: column; overflow: hidden;
+      animation: cmSheetIn 0.24s var(--ease-spring);
+      color: var(--text);
+    }
+    .cm-sheet-grab { display: none; width: 40px; height: 4px; border-radius: 999px; background: var(--border-strong); margin: 10px auto 0; flex-shrink: 0; }
+    .cm-dialog-head {
+      padding: 15px 18px; background: var(--surface); border-bottom: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+    }
+    .cm-dialog-title-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .cm-dialog-title { font-size: 1.08rem; font-weight: 800; margin: 0; color: var(--text); line-height: 1.2; }
+    .cm-dialog-sub { font-size: 0.74rem; font-weight: 700; color: var(--text-muted); margin-top: 2px; }
+    .cm-dialog-body {
+      padding: 15px 18px; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain;
+      display: flex; flex-direction: column; gap: 13px;
+    }
     .cm-co-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
-    .cm-co-card { background: var(--surface-soft, #faf7f0); border: 1.5px solid var(--border, #e5ddd0); border-radius: 13px; padding: 10px 12px; }
-    .cm-co-k { font-size: 0.7rem; font-weight: 800; color: var(--text-muted, #786e62); text-transform: uppercase; letter-spacing: 0.03em; }
-    .cm-co-v { font-size: 0.92rem; font-weight: 800; margin-top: 2px; word-break: break-word; }
-    .cm-co-list-wrap { border: 1.5px solid var(--border, #e5ddd0); border-radius: 14px; overflow: hidden; }
-    .cm-co-list-head { background: var(--surface-soft, #f6f2e8); padding: 8px 12px; font-size: 0.78rem; font-weight: 800; display: flex; justify-content: space-between; border-bottom: 1.5px solid var(--border, #e5ddd0); }
-    .cm-co-list { max-height: 240px; overflow-y: auto; divide-y: 1px solid var(--border); }
-    .cm-co-row { display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-bottom: 1px solid var(--border, #efe9de); }
+    .cm-co-card {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 10px 12px; box-shadow: var(--shadow-3d-xs);
+    }
+    .cm-co-k { font-size: 0.68rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .cm-co-v { font-size: 0.9rem; font-weight: 800; margin-top: 3px; word-break: break-word; color: var(--text); }
+    .cm-co-list-wrap { background: var(--surface); border: 1.5px solid var(--border); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-3d-xs); }
+    .cm-co-list-head {
+      background: var(--surface-soft); padding: 9px 13px; font-size: 0.76rem; font-weight: 800;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1.5px solid var(--border); color: var(--text-muted);
+    }
+    .cm-co-list { max-height: 224px; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+    .cm-co-row { display: flex; align-items: center; gap: 10px; padding: 8px 13px; border-bottom: 1px solid var(--surface-muted); }
     .cm-co-row:last-child { border-bottom: none; }
-    .cm-co-thumb { width: 38px; height: 38px; border-radius: 10px; background: var(--surface-soft, #f5f1e8); border: 1.5px solid var(--border, #e5ddd0); display: flex; align-items: center; justify-content: center; flex-shrink: 0; overflow: hidden; }
+    .cm-co-thumb {
+      width: 40px; height: 40px; border-radius: 11px; background: var(--surface-soft);
+      border: 1.5px solid var(--border); display: grid; place-items: center; flex-shrink: 0; overflow: hidden;
+    }
     .cm-co-thumb img { width: 32px; height: 32px; object-fit: contain; }
-    .cm-co-name { font-size: 0.86rem; font-weight: 800; line-height: 1.25; }
-    .cm-co-hex { font-family: var(--font-mono, monospace); font-size: 0.7rem; color: var(--text-muted, #786e62); }
-    .cm-co-qty { margin-left: auto; font-family: var(--font-mono, monospace); font-weight: 900; font-size: 0.88rem; background: var(--teal-soft, #e5f7f0); color: var(--teal-hover, #1f8a65); padding: 3px 9px; border-radius: 999px; border: 1.5px solid rgba(40, 168, 125, 0.35); flex-shrink: 0; }
-    .cm-co-terms { background: var(--amber-soft, #fef6e4); border: 1.5px solid var(--amber-border, #f4c66a); border-radius: 13px; padding: 11px 13px; font-size: 0.8rem; color: var(--amber-text, #7a4c0e); display: flex; flex-direction: column; gap: 5px; line-height: 1.42; }
-    .cm-co-terms ul { margin: 2px 0 0 18px; padding: 0; display: flex; flex-direction: column; gap: 3px; }
-    .cm-co-err { background: var(--danger-soft, #fee2e2); border: 1.5px solid var(--danger-border, #fca5a5); color: var(--danger, #b91c1c); border-radius: 11px; padding: 9px 12px; font-size: 0.82rem; font-weight: 700; display: none; }
+    .cm-co-name { font-size: 0.86rem; font-weight: 800; line-height: 1.25; color: var(--text); }
+    .cm-co-hex { font-family: var(--font-mono); font-size: 0.69rem; color: var(--text-muted); margin-top: 1px; }
+    .cm-co-qty {
+      margin-left: auto; font-family: var(--font-mono); font-variant-numeric: tabular-nums;
+      font-weight: 800; font-size: 0.84rem; background: var(--teal-soft); color: var(--teal-hover);
+      padding: 3px 9px; border-radius: 999px; border: 1.5px solid rgba(40, 168, 125, 0.32); flex-shrink: 0;
+    }
+    .cm-co-terms {
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 14px;
+      padding: 11px 13px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .cm-co-term-row { display: flex; align-items: flex-start; gap: 9px; font-size: 0.8rem; font-weight: 600; color: var(--text-muted); line-height: 1.4; }
+    .cm-co-term-row strong { color: var(--text); }
+    .cm-co-term-row .cm-ico { color: var(--teal-hover); margin-top: 2px; }
+    .cm-co-err {
+      background: var(--danger-soft); border: 1.5px solid var(--danger-border); color: var(--danger);
+      border-radius: 12px; padding: 9px 12px; font-size: 0.82rem; font-weight: 700; display: none;
+    }
     .cm-co-err.show { display: block; }
-    .cm-dialog-foot { padding: 14px 20px; border-top: 2px solid var(--border, #ece5d9); background: var(--surface-soft, #faf7f0); display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex-wrap: wrap; }
-    .cm-accept-btn { position: relative; overflow: hidden; min-width: 210px; }
-    .cm-accept-fill { position: absolute; inset: 0; width: 0%; background: rgba(255, 255, 255, 0.24); pointer-events: none; transition: width 0.08s linear; }
-    .cm-accept-btn > .cm-accept-lbl { position: relative; z-index: 1; }
-    @media (max-width: 560px) {
-      #cm-notif-stack { top: 10px; right: 10px; left: 10px; width: auto; }
-      #live-order-dock { right: 10px; left: 10px; bottom: 10px; width: auto; }
+    .cm-dialog-foot {
+      padding: 13px 18px max(14px, env(safe-area-inset-bottom));
+      border-top: 2px solid var(--border); background: var(--surface);
+      display: flex; align-items: center; justify-content: flex-end; gap: 10px;
+    }
+    .cm-accept-btn { position: relative; overflow: hidden; min-width: 214px; min-height: 46px; }
+    .cm-accept-fill { position: absolute; inset: 0; width: 0%; background: rgba(255, 255, 255, 0.22); pointer-events: none; transition: width 0.08s linear; }
+    .cm-accept-btn > .cm-accept-lbl { position: relative; z-index: 1; font-variant-numeric: tabular-nums; }
+
+    /* Mobile & iOS Safari Refinements */
+    @media (max-width: 720px) {
+      /* Remove ×1 / ×5 / ×10 multiplier buttons on tight screens so search bar breathes */
+      .search-bar-row { flex-wrap: nowrap !important; gap: 0 !important; }
+      .search-bar-row .segmented { display: none !important; }
+      .search-box { flex: 1 1 100% !important; width: 100% !important; min-width: 0 !important; }
+
+      /* Single-row swipeable filter pills (no tall blocking stacks) */
+      .chips-row {
+        flex-wrap: nowrap !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding: 2px 2px 6px !important;
+        scroll-snap-type: x proximity;
+      }
+      .chips-row::-webkit-scrollbar { display: none; }
+      .chips-row .cat-pill { flex: 0 0 auto; scroll-snap-align: start; min-height: 36px; padding: 6px 13px; }
+
+      /* Prevent iOS Safari input auto-zoom */
+      .search-input, .input, #player-name, #island-name, #api-url-input { font-size: 16px !important; }
+
+      /* Safe-area spacing & dock clearance above bottom pocket drawer bar */
+      .topbar { padding-top: env(safe-area-inset-top); }
+      #live-order-dock {
+        left: max(12px, env(safe-area-inset-left));
+        right: max(12px, env(safe-area-inset-right));
+        width: auto;
+        bottom: calc(16px + env(safe-area-inset-bottom));
+      }
+      #live-order-dock.on-store {
+        bottom: calc(84px + env(safe-area-inset-bottom));
+      }
+      #live-order-dock.is-collapsed {
+        left: auto;
+        right: max(12px, env(safe-area-inset-right));
+      }
+      .page-wrap { padding-bottom: calc(120px + env(safe-area-inset-bottom)); }
+    }
+
+    @media (max-width: 640px) {
+      #cm-notif-stack {
+        top: max(10px, env(safe-area-inset-top));
+        left: max(12px, env(safe-area-inset-left));
+        right: max(12px, env(safe-area-inset-right));
+        width: auto;
+      }
+      .cm-overlay {
+        align-items: flex-end;
+        padding: 0;
+      }
+      .cm-dialog {
+        width: 100%; max-height: 92dvh;
+        border-radius: 26px 26px 0 0;
+        border-bottom: none; border-left: none; border-right: none;
+        box-shadow: 0 -10px 36px rgba(61, 53, 46, 0.22);
+      }
+      .cm-sheet-grab { display: block; }
+      .cm-dialog-head { border-radius: 24px 24px 0 0; padding: 12px 16px 13px; }
+      .cm-dialog-body { padding: 14px 16px; }
       .cm-co-meta { grid-template-columns: 1fr; }
-      .cm-accept-btn { width: 100%; }
+      .cm-co-hex { display: none; }
+      .cm-co-list { max-height: 36dvh; }
+      .cm-dialog-foot { flex-direction: column-reverse; align-items: stretch; gap: 8px; }
+      .cm-dialog-foot .btn { width: 100%; min-height: 48px; }
+      .cm-accept-btn { min-width: 0; }
+      .cm-order-meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .cm-order-actions .btn { flex: 1 1 auto; min-height: 42px; }
     }
   </style>
 </head>
@@ -2612,9 +2861,20 @@ button, input, select {
   <div id="live-order-dock" class="hidden" role="region" aria-label="Live order tracker"></div>
   <div id="checkout-modal" class="cm-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="cm-checkout-title">
     <div class="cm-dialog">
+      <div class="cm-sheet-grab" aria-hidden="true"></div>
       <div class="cm-dialog-head">
-        <h2 class="cm-dialog-title" id="cm-checkout-title">Checkout</h2>
-        <button type="button" class="cm-icon-btn" id="cm-checkout-close" aria-label="Close">✕</button>
+        <div class="cm-dialog-title-wrap">
+          <div class="cm-ico-badge success" aria-hidden="true">
+            <svg class="cm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          </div>
+          <div>
+            <h2 class="cm-dialog-title" id="cm-checkout-title">Checkout</h2>
+            <div class="cm-dialog-sub" id="cm-checkout-sub"></div>
+          </div>
+        </div>
+        <button type="button" class="cm-icon-btn" id="cm-checkout-close" aria-label="Close">
+          <svg class="cm-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
       <div class="cm-dialog-body" id="cm-checkout-body"></div>
       <div class="cm-dialog-foot">
@@ -4978,12 +5238,35 @@ button, input, select {
     }
 
     // =========================================================================
-    // CHECKOUT, LIVE COUNTDOWNS, NOTIFICATIONS & 50% NO-SHOW REFUNDS
+    // CHECKOUT, LIVE COUNTDOWNS, CUSTOM COPY, NOTIFICATIONS & 50% REFUNDS
     // =========================================================================
-    const CM_GATE_FALLBACK_SEC = 180;      // ~3 min waiting window for arrival
-    const CM_ORDER_FULL_SEC = 300;         // 5 min full completion limit
-    const CM_CHECKOUT_LOCK_MS = 3000;      // 3-second accept countdown
+    const CM_PREP_SEC = 120;               // 2 min prep/startup cut from the 5 min budget
+    const CM_GATE_SEC = 180;               // 3 min arrival window (matches SysBot WaitForArriverTime = 180)
+    const CM_TOTAL_SEC = CM_PREP_SEC + CM_GATE_SEC; // 5 min total order completion budget
+    const CM_CHECKOUT_LOCK_MS = 3000;      // 3-second accept lock
     const CM_SOUND_STORAGE_KEY = "cm_sound_muted";
+
+    function cmIcon(name, cls = "cm-ico") {
+      const paths = {
+        check: '<polyline points="20 6 9 17 4 12"/>',
+        x: '<line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>',
+        clock: '<circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/>',
+        plane: '<path d="M22 2L11 13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/>',
+        alert: '<circle cx="12" cy="12" r="9"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/>',
+        bag: '<path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/>',
+        refund: '<polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"/>',
+        copy: '<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+        bell: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
+        volOn: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>',
+        volOff: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>',
+        chevDown: '<polyline points="6 9 12 15 18 9"/>',
+        chevUp: '<polyline points="18 15 12 9 6 15"/>',
+        queue: '<line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><circle cx="4" cy="6" r="1"/><circle cx="4" cy="12" r="1"/><circle cx="4" cy="18" r="1"/>',
+        box: '<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/>',
+        info: '<circle cx="12" cy="12" r="9"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/>',
+      };
+      return `<svg class="${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${paths[name] || paths.info}</svg>`;
+    }
 
     function cmLang() {
       return state.lang === "zh" ? "zh" : state.lang === "ja" ? "ja" : "en";
@@ -4992,183 +5275,198 @@ button, input, select {
     const CM_I18N = {
       en: {
         checkoutTitle: "Checkout",
+        checkoutSub: "Review your order before we reserve the island.",
+        checkoutRetrySub: "Review this draft before sending it back to the queue.",
         cancelBtn: "Cancel",
-        acceptLocked: "Accept & Place Order ({s}s)",
-        acceptReady: "Accept & Place Order",
-        sendingOrder: "Submitting Order…",
+        acceptLocked: "Confirm & Place Order ({s}s)",
+        acceptReady: "Confirm & Place Order",
+        sendingOrder: "Sending Order…",
         playerIsland: "Player / Island",
         paymentLabel: "Payment",
-        creditsMode: "{n} Credits ({after} left)",
-        passMode: "Timed Pass (unlimited)",
-        itemsHeader: "Items in This Order",
-        totalItems: "Total: {n} items",
-        termsTitle: "Before you confirm — timing & refund policy:",
-        termGate: "Gate stays open ~3 minutes (180s) once your Dodo Code appears.",
-        termFull: "Please finish pickup and leave via the airport within 5 minutes.",
-        termRefundCredits: "50% refund ({r} credit(s), rounded to 1) if you fail to arrive.",
-        termRefundPass: "Timed Pass orders do not receive credit refunds on no-show.",
+        creditsMode: "{n} credits ({after} left)",
+        passMode: "Timed Pass",
+        itemsHeader: "Items Reserved",
+        totalItems: "{n} total",
+        termGate: "Once gates open, you have <strong>3:00</strong> to land (2:00 prep deducted from the 5:00 order window).",
+        termFull: "Please pick up your items and depart through the airport promptly.",
+        termRefundCredits: "No-show protection: <strong>+{r} credit(s)</strong> (50%, rounded to 1) refunded automatically if you miss arrival.",
+        termRefundPass: "Timed Pass orders do not issue credit refunds for missed arrivals.",
         stepQueued: "Queued",
         stepPrep: "Prep",
-        stepReady: "Ready",
+        stepReady: "Open",
         stepDone: "Done",
-        stepFailed: "Failed",
+        stepFailed: "Closed",
         estWaitLbl: "Est. Wait",
-        estPrepLbl: "Prep Time Left",
+        estPrepLbl: "Prep Window",
         gateCloseLbl: "Gate Closes In",
-        orderLeftLbl: "Order Limit (5m)",
-        arrivedLbl: "Visitor Arrived",
-        almostReady: "Almost ready…",
-        openingGates: "Opening gates…",
-        expiredLbl: "00:00",
-        liveOrderLbl: "LIVE ORDER",
-        recentOrderLbl: "ORDER UPDATE",
+        arrivedLbl: "On Island",
+        prepDoneLbl: "2:00 prep done",
+        budgetLbl: "5:00 total (−2:00 prep)",
+        almostReady: "Starting soon",
+        openingGates: "Opening gates",
+        msgQueuedFirst: "You're next in line (#1). Preparation begins as soon as the current visit finishes.",
+        msgQueuedPos: "Queue position #{pos}. Your island opens automatically once earlier orders complete.",
+        msgPrep: "Placing your {n} item(s) and opening the airport for {island}. Get ready at Dodo Airlines.",
+        msgReady: "Gates are open for {island}. Enter the Dodo Code above and fly in before the countdown ends.",
+        msgArrived: "Arrival confirmed. Pick up your items and leave through the airport when finished.",
+        msgCompleted: "Order complete. Thanks for visiting—this Dodo Code is now closed.",
+        msgFailedNoShowRefunded: "Arrival window expired before touchdown. Order closed and +{r} credit(s) (50%) returned.",
+        msgFailedNoShowPending: "Arrival window expired before touchdown. Order closed and your Dodo Code has been cleared.",
+        msgFailedGeneric: "This order could not be completed. The Dodo Code has been cleared—please try again.",
+        msgOffline: "Saved offline before reaching the bot. Tap Retry Send whenever you're ready.",
         viewOrders: "View Orders",
-        copyDodo: "Copy Code",
-        soundOn: "Sound On",
+        copyDodo: "Copy",
+        copiedShort: "Copied",
+        soundOn: "Sound on",
         soundOff: "Muted",
-        enableAlerts: "Enable Alerts",
-        alertsEnabledToast: "Browser alerts enabled!",
+        enableAlerts: "Alerts",
+        alertsEnabledToast: "Browser alerts enabled.",
         filterActive: "Active",
         filterFailed: "Failed",
-        refundBadge: "+{r} cr Refunded",
+        refundBadge: "+{r} cr",
         refundBoxTitle: "50% No-Show Refund Issued",
-        refundBoxSub: "+{r} credit(s) returned to your wallet.",
-        refundNotifTitle: "50% Refund Issued (+{r} cr)",
-        refundNotifBody: "You did not arrive in time for order #{id}. {r} credit(s) were returned to your wallet.",
+        refundBoxSub: "+{r} credit(s) returned to wallet",
+        refundNotifTitle: "50% Refund Issued",
+        refundNotifBody: "+{r} credit(s) returned to your wallet for order #{id}.",
         noShowBadge: "No-Show",
         queuedNotifTitle: "Order Queued",
-        prepNotifTitle: "Preparing Your Items",
-        prepNotifBody: "Bot is restarting and placing your order on the island.",
-        readyNotifTitle: "Island Ready! Fly In Now",
-        readyNotifBody: "Dodo Code is open (~3 min to arrive, 5 min total to finish).",
+        prepNotifTitle: "Preparing Items",
+        readyNotifTitle: "Island Open",
         doneNotifTitle: "Order Completed",
-        doneNotifBody: "Thanks for visiting! The Dodo Code has been cleared.",
-        failNotifTitle: "Order Failed / Timed Out",
-        failNotifBody: "The Dodo Code has been cleared automatically.",
-        checkoutRetryTag: "Retry Offline Order",
-        noCreditsShort: "—",
-        balanceAfterLbl: "Wallet After",
-        creditsUnit: "{n} credits",
+        failNotifTitle: "Order Closed",
+        balanceAfterLbl: "Balance After",
+        queuePill: "#{pos}",
+        onIslandElapsed: "Elapsed",
       },
       zh: {
-        checkoutTitle: "結帳確認 (Checkout)",
-        cancelBtn: "取消",
-        acceptLocked: "確認並送出訂單 ({s}秒)",
+        checkoutTitle: "結帳確認",
+        checkoutSub: "確認物品與規則後才會正式排隊開島。",
+        checkoutRetrySub: "重新確認這筆離線草稿並送出排隊。",
+        cancelBtn: "返回修改",
+        acceptLocked: "確認並送出訂單 ({s}s)",
         acceptReady: "確認並送出訂單",
         sendingOrder: "正在送出訂單…",
-        playerIsland: "角色名稱 / 島名",
+        playerIsland: "角色 / 島名",
         paymentLabel: "付款方式",
-        creditsMode: "扣除 {n} 點（剩餘 {after} 點）",
-        passMode: "計時通行證（不扣點）",
-        itemsHeader: "本次訂單物品清單",
-        totalItems: "合計：{n} 件",
-        termsTitle: "送出前請確認 — 時間與退款規則：",
-        termGate: "機場密碼開放後，約保留 3 分鐘（180 秒）供登島。",
-        termFull: "請於 5 分鐘內完成取物並從機場離開。",
-        termRefundCredits: "若未在時限內抵達，將退還 50% 點數（四捨五入退 {r} 點）。",
+        creditsMode: "{n} 點（餘額 {after} 點）",
+        passMode: "計時通行證",
+        itemsHeader: "訂單物品清單",
+        totalItems: "共 {n} 件",
+        termGate: "開門後將有 <strong>3:00</strong> 登島時間（已從 5:00 總時限中扣除 2:00 準備）。",
+        termFull: "請於取完物品後立即由機場返程。",
+        termRefundCredits: "未抵達保護：逾時未登島將退還 50% 點數（四捨五入退 <strong>+{r} 點</strong>）。",
         termRefundPass: "計時通行證訂單未抵達不退還點數。",
-        stepQueued: "排隊中",
-        stepPrep: "準備中",
-        stepReady: "已開放",
-        stepDone: "已完成",
-        stepFailed: "失敗",
+        stepQueued: "排隊",
+        stepPrep: "準備",
+        stepReady: "開放",
+        stepDone: "完成",
+        stepFailed: "結束",
         estWaitLbl: "預估等待",
-        estPrepLbl: "預估準備",
+        estPrepLbl: "準備倒數",
         gateCloseLbl: "關門倒數",
-        orderLeftLbl: "訂單時限 (5分)",
-        arrivedLbl: "已抵達島嶼",
-        almostReady: "即將開始…",
-        openingGates: "正在開門…",
-        expiredLbl: "00:00",
-        liveOrderLbl: "即時訂單",
-        recentOrderLbl: "訂單通知",
+        arrivedLbl: "已登島取件",
+        prepDoneLbl: "準備 2:00 已扣除",
+        budgetLbl: "總時限 5:00（餘 3:00 登島）",
+        almostReady: "即將開始",
+        openingGates: "開門中",
+        msgQueuedFirst: "已為您保留順位 #1，上一組離島後將立即開始準備。",
+        msgQueuedPos: "目前排隊順位 #{pos}，輪到您時會自動開島準備。",
+        msgPrep: "正在為 {island} 擺放 {n} 件物品並開啟機場，請先前往機場等待。",
+        msgReady: "已為 {island} 開放機場，請於倒數結束前輸入上方密碼登島。",
+        msgArrived: "已偵測到您登島！請取完物品後由機場返程。",
+        msgCompleted: "取件完成，感謝光臨。機場密碼已自動失效。",
+        msgFailedNoShowRefunded: "逾時未偵測到登島，訂單已關閉並退回 +{r} 點（50%）。",
+        msgFailedNoShowPending: "逾時未偵測到登島，訂單已關閉且密碼已自動失效。",
+        msgFailedGeneric: "本次訂單未能完成，密碼已清除，請稍後再試。",
+        msgOffline: "尚未連線至機器人，已存為草稿，稍後可點擊重新送出。",
         viewOrders: "查看訂單",
-        copyDodo: "複製密碼",
+        copyDodo: "複製",
+        copiedShort: "已複製",
         soundOn: "音效開",
         soundOff: "靜音",
-        enableAlerts: "開啟通知",
-        alertsEnabledToast: "已開啟瀏覽器桌面通知！",
+        enableAlerts: "通知",
+        alertsEnabledToast: "已開啟瀏覽器桌面通知。",
         filterActive: "進行中",
-        filterFailed: "失敗",
-        refundBadge: "已退 +{r} 點",
-        refundBoxTitle: "已發放 50% 未抵達退款",
-        refundBoxSub: "已退回 {r} 點至您的錢包。",
-        refundNotifTitle: "已退還 50% 點數 (+{r} 點)",
-        refundNotifBody: "訂單 #{id} 因逾時未抵達，已退還 {r} 點至您的帳號。",
+        filterFailed: "未完成",
+        refundBadge: "+{r} 點",
+        refundBoxTitle: "已退還 50% 點數",
+        refundBoxSub: "已返還 +{r} 點至錢包",
+        refundNotifTitle: "已發放未抵達退款",
+        refundNotifBody: "訂單 #{id} 已退還 +{r} 點（50%）至您的錢包。",
         noShowBadge: "未抵達",
-        queuedNotifTitle: "訂單已加入排隊",
-        prepNotifTitle: "正在準備您的物品",
-        prepNotifBody: "機器人正在重啟並將物品放置到島上。",
-        readyNotifTitle: "島嶼已開放！請立即前往",
-        readyNotifBody: "密碼已開啟（約 3 分鐘內登島，總計 5 分鐘完成）。",
+        queuedNotifTitle: "訂單已排隊",
+        prepNotifTitle: "正在準備物品",
+        readyNotifTitle: "島嶼已開放",
         doneNotifTitle: "訂單已完成",
-        doneNotifBody: "感謝光臨！機場密碼已自動清除失效。",
-        failNotifTitle: "訂單失敗 / 已逾時",
-        failNotifBody: "機場密碼已自動清除。",
-        checkoutRetryTag: "重新送出離線訂單",
-        noCreditsShort: "—",
-        balanceAfterLbl: "完成後餘額",
-        creditsUnit: "{n} 點",
+        failNotifTitle: "訂單已結束",
+        balanceAfterLbl: "剩餘點數",
+        queuePill: "#{pos}",
+        onIslandElapsed: "停留時間",
       },
       ja: {
         checkoutTitle: "チェックアウト確認",
+        checkoutSub: "内容とルールをご確認のうえ確定してください。",
+        checkoutRetrySub: "この下書きを確認して再度キューに送信します。",
         cancelBtn: "キャンセル",
-        acceptLocked: "承認して注文を確定 ({s}秒)",
-        acceptReady: "承認して注文を確定",
+        acceptLocked: "承認して注文する ({s}s)",
+        acceptReady: "承認して注文する",
         sendingOrder: "送信中…",
         playerIsland: "プレイヤー / 島名",
-        paymentLabel: "支払い方法",
+        paymentLabel: "お支払い",
         creditsMode: "{n} クレジット（残り {after}）",
-        passMode: "時間制パス（消費なし）",
-        itemsHeader: "注文アイテム一覧",
-        totalItems: "合計：{n} 個",
-        termsTitle: "確定前のご案内（制限時間・返金ルール）：",
-        termGate: "パスワード発行後、到着受付は約3分間（180秒）です。",
-        termFull: "5分以内にアイテム回収・飛行場から帰宅してください。",
-        termRefundCredits: "未到着の場合、50%を返金します（四捨五入で {r} クレジット）。",
+        passMode: "時間制パス",
+        itemsHeader: "注文アイテム",
+        totalItems: "合計 {n} 個",
+        termGate: "開門後は <strong>3:00</strong> 以内にご来島ください（5:00 のうち準備 2:00 を差引済）。",
+        termFull: "受け取り後は速やかに飛行場からお戻りください。",
+        termRefundCredits: "未到着保証：期限切れ時は 50%（<strong>+{r}</strong> クレジット）を返金します。",
         termRefundPass: "時間制パスの注文は未到着返金の対象外です。",
-        stepQueued: "待機中",
-        stepPrep: "準備中",
-        stepReady: "オープン",
+        stepQueued: "待機",
+        stepPrep: "準備",
+        stepReady: "開門",
         stepDone: "完了",
-        stepFailed: "失敗",
-        estWaitLbl: "予想待ち時間",
-        estPrepLbl: "準備残り目安",
-        gateCloseLbl: "ゲート閉鎖まで",
-        orderLeftLbl: "注文上限 (5分)",
-        arrivedLbl: "到着済み",
-        almostReady: "まもなく…",
-        openingGates: "開門中…",
-        expiredLbl: "00:00",
-        liveOrderLbl: "進行中の注文",
-        recentOrderLbl: "注文ステータス",
+        stepFailed: "終了",
+        estWaitLbl: "待ち目安",
+        estPrepLbl: "準備残り",
+        gateCloseLbl: "閉門まで",
+        arrivedLbl: "来島済み",
+        prepDoneLbl: "準備 2:00 差引済",
+        budgetLbl: "全体 5:00（残り 3:00）",
+        almostReady: "まもなく開始",
+        openingGates: "開門中",
+        msgQueuedFirst: "順番待ち #1 です。前のご利用が終わり次第すぐ準備を始めます。",
+        msgQueuedPos: "順番待ち #{pos} です。順番になり次第、自動で開門準備を行います。",
+        msgPrep: "{island} 向けに {n} 個のアイテムを配置して開門中です。飛行場でお待ちください。",
+        msgReady: "ゲートがオープンしました。上のパスワードで時間内にご来島ください。",
+        msgArrived: "到着を確認しました。受け取り後は飛行場からお戻りください。",
+        msgCompleted: "受け取りが完了しました。パスワードは自動的にクリアされました。",
+        msgFailedNoShowRefunded: "時間内に到着が確認できなかったため終了し、+{r} クレジットを返金しました。",
+        msgFailedNoShowPending: "時間内に到着が確認できなかったため終了し、パスワードをクリアしました。",
+        msgFailedGeneric: "注文を完了できませんでした。パスワードはクリア済みです。",
+        msgOffline: "未送信の下書きです。準備ができたら再送信してください。",
         viewOrders: "注文を見る",
-        copyDodo: "コードをコピー",
+        copyDodo: "コピー",
+        copiedShort: "コピー済",
         soundOn: "音あり",
         soundOff: "消音",
-        enableAlerts: "通知ON",
-        alertsEnabledToast: "ブラウザ通知を有効にしました！",
+        enableAlerts: "通知",
+        alertsEnabledToast: "ブラウザ通知を有効にしました。",
         filterActive: "進行中",
-        filterFailed: "失敗",
-        refundBadge: "+{r} 返金済",
-        refundBoxTitle: "未到着50%返金済み",
-        refundBoxSub: "{r} クレジットをウォレットに返金しました。",
-        refundNotifTitle: "50%返金完了 (+{r})",
-        refundNotifBody: "注文 #{id} に未到着のため、{r} クレジットを返金しました。",
+        filterFailed: "未完了",
+        refundBadge: "+{r} 返金",
+        refundBoxTitle: "50% 返金済み",
+        refundBoxSub: "+{r} クレジットを返金",
+        refundNotifTitle: "未到着返金完了",
+        refundNotifBody: "注文 #{id} の 50%（+{r}）を返金しました。",
         noShowBadge: "未到着",
-        queuedNotifTitle: "注文をキューに追加しました",
-        prepNotifTitle: "アイテムを準備中",
-        prepNotifBody: "ボットが再起動して島にアイテムを配置しています。",
-        readyNotifTitle: "島がオープンしました！",
-        readyNotifBody: "約3分以内に到着し、5分以内に完了してください。",
+        queuedNotifTitle: "順番待ちに登録",
+        prepNotifTitle: "アイテム準備中",
+        readyNotifTitle: "ゲートオープン",
         doneNotifTitle: "注文完了",
-        doneNotifBody: "ご利用ありがとうございました。パスワードはクリアされました。",
-        failNotifTitle: "失敗・タイムアウト",
-        failNotifBody: "パスワードは自動的にクリアされました。",
-        checkoutRetryTag: "オフライン注文を再送信",
-        noCreditsShort: "—",
+        failNotifTitle: "注文終了",
         balanceAfterLbl: "残高予定",
-        creditsUnit: "{n} クレジット",
+        queuePill: "#{pos}",
+        onIslandElapsed: "滞在時間",
       },
     };
 
@@ -5193,10 +5491,6 @@ button, input, select {
       const r = s % 60;
       const pad = (n) => String(n).padStart(2, "0");
       return h > 0 ? `${h}:${pad(m)}:${pad(r)}` : `${pad(m)}:${pad(r)}`;
-    }
-
-    function formatBotMsgHtml(raw) {
-      return escHtml(String(raw || "")).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
     }
 
     function parseArriveSeconds(msg) {
@@ -5225,6 +5519,40 @@ button, input, select {
       return m.includes("has arrived") || m.includes("visitor arrived") || m.includes("enjoy your items");
     }
 
+    // Custom storefront status message (never leaks raw SysBot strings)
+    function cmCustomOrderMessage(o) {
+      if (!o) return "";
+      const st = normalizeBotOrderState(o.status);
+      const island = (o.island_name && String(o.island_name).trim()) || (cmLang() === "zh" ? "您的島嶼" : cmLang() === "ja" ? "お客様の島" : "your island");
+      const n = Number(o.item_count || (o.items || []).length || 0);
+      const pos = Number(o.queue_position || 0);
+      if (st === "queued") {
+        return pos <= 1 ? cmT("msgQueuedFirst") : cmT("msgQueuedPos", { pos });
+      }
+      if (st === "preparing") {
+        return cmT("msgPrep", { n: n || "—", island });
+      }
+      if (st === "ready") {
+        return isVisitorArrivedMessage(o.status_message) ? cmT("msgArrived") : cmT("msgReady", { island });
+      }
+      if (st === "completed" || st === "delivered") {
+        return cmT("msgCompleted");
+      }
+      if (st === "failed") {
+        if (isNoShowMessage(o.status_message)) {
+          if (o.refund_issued && Number(o.refund_amount || 0) > 0) {
+            return cmT("msgFailedNoShowRefunded", { r: Number(o.refund_amount) });
+          }
+          return cmT("msgFailedNoShowPending");
+        }
+        return cmT("msgFailedGeneric");
+      }
+      if (st === "pending_offline") {
+        return cmT("msgOffline");
+      }
+      return cmT("msgQueuedFirst");
+    }
+
     function cmIsMuted() {
       try { return localStorage.getItem(CM_SOUND_STORAGE_KEY) === "1"; } catch { return false; }
     }
@@ -5248,7 +5576,7 @@ button, input, select {
           osc.type = "triangle";
           osc.frequency.setValueAtTime(freq, now + idx * 0.11);
           gain.gain.setValueAtTime(0.001, now + idx * 0.11);
-          gain.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.11 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.09, now + idx * 0.11 + 0.02);
           gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.11 + 0.28);
           osc.connect(gain);
           gain.connect(ctx.destination);
@@ -5271,8 +5599,8 @@ button, input, select {
       if (window._cmOrigTitle === undefined) window._cmOrigTitle = document.title;
       if (activeReadyOrder && activeReadyOrder.dodo_code) {
         const tms = cmComputeTimers(activeReadyOrder, Date.now());
-        const clock = tms.gateLeft !== null ? cmFmtSec(tms.gateLeft) : "";
-        document.title = `(${activeReadyOrder.dodo_code}${clock ? ` • ${clock}` : ""}) CrossingMart`;
+        const clock = tms.arrived ? "" : cmFmtSec(tms.gateLeft);
+        document.title = `(${activeReadyOrder.dodo_code}${clock ? ` · ${clock}` : ""}) CrossingMart`;
       } else if (document.title !== window._cmOrigTitle) {
         document.title = window._cmOrigTitle;
       }
@@ -5285,19 +5613,22 @@ button, input, select {
         const prev = stack.querySelector(`[data-cm-nid="${CSS.escape(id)}"]`);
         if (prev) prev.remove();
       }
-      const icons = { info: "📬", warn: "⏳", success: "✈️", danger: "⚠️", refund: "💰" };
+      const iconName = type === "success" ? "plane" : type === "danger" ? "alert" : type === "refund" ? "refund" : type === "warn" ? "clock" : "queue";
       const card = document.createElement("div");
       card.className = `cm-notif ${type}`;
       if (id) card.dataset.cmNid = id;
       card.innerHTML = `
-        <div class="cm-notif-head">
-          <div class="cm-notif-title"><span>${icons[type] || "🔔"}</span><span>${escHtml(title)}</span></div>
-          <button type="button" class="cm-notif-close" aria-label="Dismiss">✕</button>
-        </div>
-        ${body ? `<div class="cm-notif-body">${formatBotMsgHtml(body)}</div>` : ""}
-        <div class="cm-notif-actions">
-          ${dodoCode ? `<span class="cm-notif-dodo">${escHtml(dodoCode)}</span><button type="button" class="btn btn-primary btn-sm" data-cm-n-copy="${escHtml(dodoCode)}">${escHtml(cmT("copyDodo"))}</button>` : ""}
-          ${actionLabel ? `<button type="button" class="btn btn-secondary btn-sm" data-cm-n-act="1">${escHtml(actionLabel)}</button>` : ""}
+        <div class="cm-ico-badge ${type}">${cmIcon(iconName)}</div>
+        <div class="cm-notif-main">
+          <div class="cm-notif-head">
+            <div class="cm-notif-title">${escHtml(title)}</div>
+            <button type="button" class="cm-notif-close" aria-label="Dismiss">${cmIcon("x")}</button>
+          </div>
+          ${body ? `<div class="cm-notif-body">${escHtml(body)}</div>` : ""}
+          ${(dodoCode || actionLabel) ? `<div class="cm-notif-actions">
+            ${dodoCode ? `<span class="cm-notif-dodo">${escHtml(dodoCode)}</span><button type="button" class="btn btn-primary btn-sm" data-cm-n-copy="${escHtml(dodoCode)}">${cmIcon("copy")} ${escHtml(cmT("copyDodo"))}</button>` : ""}
+            ${actionLabel ? `<button type="button" class="btn btn-secondary btn-sm" data-cm-n-act="1">${escHtml(actionLabel)}</button>` : ""}
+          </div>` : ""}
         </div>
       `;
       const removeCard = () => card.remove();
@@ -5313,10 +5644,13 @@ button, input, select {
         });
       }
       stack.prepend(card);
-      while (stack.children.length > 4) stack.lastElementChild?.remove();
-      if (!persist) setTimeout(removeCard, type === "danger" ? 9000 : 6500);
+      const maxVisible = window.innerWidth <= 640 ? 2 : 3;
+      while (stack.children.length > maxVisible) stack.lastElementChild?.remove();
+      if (!persist) setTimeout(removeCard, type === "danger" ? 8500 : 6000);
     }
 
+    // Synced timestamps: 2:00 prep + 3:00 gate (WaitForArriverTime = 180) = 5:00 total.
+    // Once gates open, the 2:00 prep budget is cut off immediately.
     function cmBuildOrderPatch(prevOrder, status, queuePos, message, nowMs) {
       const prev = prevOrder || {};
       const patch = {};
@@ -5333,21 +5667,26 @@ button, input, select {
         const pAt = Number(prev.preparing_started_at_ms || nowMs);
         patch.preparing_started_at_ms = pAt;
         if (normalizeBotOrderState(prev.status) !== "preparing" || !prev.est_ready_at_ms) {
-          patch.est_ready_at_ms = pAt + 90 * 1000;
+          patch.est_ready_at_ms = pAt + CM_PREP_SEC * 1000;
         } else {
           patch.est_ready_at_ms = Number(prev.est_ready_at_ms);
         }
       } else if (status === "ready") {
-        const gAt = Number(prev.gate_opened_at_ms || nowMs);
-        patch.gate_opened_at_ms = gAt;
-        patch.order_deadline_at_ms = Number(prev.order_deadline_at_ms || (gAt + CM_ORDER_FULL_SEC * 1000));
         const parsedSec = parseArriveSeconds(message);
-        if (parsedSec !== null && (!prev.gate_close_at_ms || prev.status_message !== message)) {
-          patch.gate_close_at_ms = nowMs + parsedSec * 1000;
-        } else if (!prev.gate_close_at_ms) {
-          patch.gate_close_at_ms = gAt + CM_GATE_FALLBACK_SEC * 1000;
+        const firstReady = normalizeBotOrderState(prev.status) !== "ready";
+        if (parsedSec !== null && (firstReady || !prev.gate_close_at_ms || prev.status_message !== message)) {
+          const closeAt = nowMs + parsedSec * 1000;
+          patch.gate_close_at_ms = closeAt;
+          patch.gate_opened_at_ms = Number(prev.gate_opened_at_ms || Math.min(nowMs, closeAt - CM_GATE_SEC * 1000));
         } else {
-          patch.gate_close_at_ms = Number(prev.gate_close_at_ms);
+          const gAt = Number(prev.gate_opened_at_ms || nowMs);
+          patch.gate_opened_at_ms = gAt;
+          patch.gate_close_at_ms = Number(prev.gate_close_at_ms || (gAt + CM_GATE_SEC * 1000));
+        }
+        // Always clamp order deadline to the gate window (5:00 total minus 2:00 prep = 3:00 left)
+        patch.order_deadline_at_ms = patch.gate_close_at_ms;
+        if (isVisitorArrivedMessage(message)) {
+          patch.arrived_at_ms = Number(prev.arrived_at_ms || nowMs);
         }
       } else if (status === "completed" || status === "failed") {
         patch.finished_at_ms = Number(prev.finished_at_ms || nowMs);
@@ -5360,9 +5699,10 @@ button, input, select {
       const res = {
         st,
         estLeft: null, estTotal: 150, estOverdue: false,
-        gateLeft: null, gateTotal: CM_GATE_FALLBACK_SEC,
-        orderLeft: null, orderTotal: CM_ORDER_FULL_SEC,
+        prepPct: 0,
+        gateLeft: 0, gatePct: 0,
         arrived: isVisitorArrivedMessage(o?.status_message),
+        elapsedSec: 0,
       };
       if (!o) return res;
       if (st === "queued") {
@@ -5373,19 +5713,25 @@ button, input, select {
         res.estLeft = Math.max(0, diff);
         res.estOverdue = diff <= 0;
       } else if (st === "preparing") {
-        res.estTotal = 90;
-        const base = Number(o.est_ready_at_ms || (Number(o.preparing_started_at_ms || nowMs) + 90 * 1000));
+        res.estTotal = CM_PREP_SEC;
+        const pAt = Number(o.preparing_started_at_ms || nowMs);
+        const base = Number(o.est_ready_at_ms || (pAt + CM_PREP_SEC * 1000));
         const diff = Math.ceil((base - nowMs) / 1000);
         res.estLeft = Math.max(0, diff);
         res.estOverdue = diff <= 0;
+        res.prepPct = Math.max(0, Math.min(100, ((CM_PREP_SEC - res.estLeft) / CM_PREP_SEC) * 100));
       } else if (st === "ready") {
         const opened = Number(o.gate_opened_at_ms || nowMs);
-        const orderEnd = Number(o.order_deadline_at_ms || (opened + CM_ORDER_FULL_SEC * 1000));
-        const gateEnd = Number(o.gate_close_at_ms || (opened + CM_GATE_FALLBACK_SEC * 1000));
-        res.orderTotal = Math.max(60, Math.round((orderEnd - opened) / 1000));
-        res.gateTotal = Math.max(30, Math.round((gateEnd - opened) / 1000));
-        res.orderLeft = Math.max(0, Math.ceil((orderEnd - nowMs) / 1000));
-        res.gateLeft = Math.max(0, Math.ceil((gateEnd - nowMs) / 1000));
+        // Recompute dynamically against CM_GATE_SEC so stale 300s Firestore entries immediately show corrected math
+        const closeAt = Number(o.gate_close_at_ms || (opened + CM_GATE_SEC * 1000));
+        const cappedCloseAt = Math.min(closeAt, opened + CM_GATE_SEC * 1000);
+        res.gateLeft = Math.max(0, Math.ceil((cappedCloseAt - nowMs) / 1000));
+        res.gatePct = Math.max(0, Math.min(100, (res.gateLeft / CM_GATE_SEC) * 100));
+        res.prepPct = 100;
+        if (res.arrived) {
+          const arrAt = Number(o.arrived_at_ms || opened || nowMs);
+          res.elapsedSec = Math.max(0, Math.floor((nowMs - arrAt) / 1000));
+        }
       }
       return res;
     }
@@ -5393,10 +5739,10 @@ button, input, select {
     function cmBuildStepperHtml(status) {
       const st = normalizeBotOrderState(status);
       const defs = [
-        { k: "queued", lbl: cmT("stepQueued") },
-        { k: "preparing", lbl: cmT("stepPrep") },
-        { k: "ready", lbl: cmT("stepReady") },
-        { k: "final", lbl: st === "failed" ? cmT("stepFailed") : cmT("stepDone") },
+        { lbl: cmT("stepQueued") },
+        { lbl: cmT("stepPrep") },
+        { lbl: cmT("stepReady") },
+        { lbl: st === "failed" ? cmT("stepFailed") : cmT("stepDone") },
       ];
       let idx = 0;
       if (st === "preparing") idx = 1;
@@ -5418,35 +5764,54 @@ button, input, select {
       if (!oid) return "";
       const st = normalizeBotOrderState(order.status);
       const tms = cmComputeTimers(order, Date.now());
-      if (st === "queued" || st === "preparing") {
+      const keyBase = `${scope}:${oid}`;
+
+      if (st === "queued") {
         const pct = Math.max(0, Math.min(100, (tms.estLeft / Math.max(1, tms.estTotal)) * 100));
-        const valText = tms.estOverdue
-          ? (st === "preparing" ? cmT("openingGates") : cmT("almostReady"))
-          : cmFmtSec(tms.estLeft);
-        return `<div class="cm-timers single">
-          <div class="cm-timer-box ${tms.estOverdue ? "warn" : ""}" data-cm-tbox="${escHtml(scope)}:${escHtml(oid)}:est">
-            <div class="cm-timer-lbl">${escHtml(st === "preparing" ? cmT("estPrepLbl") : cmT("estWaitLbl"))}</div>
-            <div class="cm-timer-val" data-cm-timer="${escHtml(scope)}:${escHtml(oid)}:est">${escHtml(valText)}</div>
-            <div class="cm-timer-bar-track"><div class="cm-timer-bar-fill" data-cm-bar="${escHtml(scope)}:${escHtml(oid)}:est" style="width:${pct.toFixed(1)}%;"></div></div>
+        const valText = tms.estOverdue ? cmT("almostReady") : cmFmtSec(tms.estLeft);
+        return `<div class="cm-timer-card ${tms.estOverdue ? "warn" : ""}" data-cm-tbox="${escHtml(keyBase)}:est">
+          <div class="cm-timer-row">
+            <span class="cm-timer-lbl">${cmIcon("clock")} ${escHtml(cmT("estWaitLbl"))}</span>
+            <span class="cm-timer-val" data-cm-timer="${escHtml(keyBase)}:est">${escHtml(valText)}</span>
           </div>
+          <div class="cm-timer-track"><div class="cm-timer-fill" data-cm-bar="${escHtml(keyBase)}:est" style="width:${pct.toFixed(1)}%;"></div></div>
+        </div>`;
+      }
+      if (st === "preparing") {
+        const valText = tms.estOverdue ? cmT("openingGates") : cmFmtSec(tms.estLeft);
+        return `<div class="cm-timer-card warn" data-cm-tbox="${escHtml(keyBase)}:prep">
+          <div class="cm-timer-row">
+            <span class="cm-timer-lbl">${cmIcon("clock")} ${escHtml(cmT("estPrepLbl"))}</span>
+            <span class="cm-timer-val" data-cm-timer="${escHtml(keyBase)}:prep">${escHtml(valText)}</span>
+          </div>
+          <div class="cm-split-track">
+            <div class="cm-split-seg prep active"><div class="cm-split-fill" data-cm-bar="${escHtml(keyBase)}:prep" style="width:${tms.prepPct.toFixed(1)}%;"></div></div>
+            <div class="cm-split-seg gate"><div class="cm-split-fill" style="width:0%;"></div></div>
+          </div>
+          <div class="cm-timer-sub"><span>${escHtml(cmT("budgetLbl"))}</span></div>
         </div>`;
       }
       if (st === "ready") {
-        const gPct = Math.max(0, Math.min(100, (tms.gateLeft / Math.max(1, tms.gateTotal)) * 100));
-        const oPct = Math.max(0, Math.min(100, (tms.orderLeft / Math.max(1, tms.orderTotal)) * 100));
-        const gCls = tms.arrived ? "" : tms.gateLeft <= 30 ? "urgent" : tms.gateLeft <= 60 ? "warn" : "";
-        const oCls = tms.orderLeft <= 30 ? "urgent" : tms.orderLeft <= 90 ? "warn" : "";
-        return `<div class="cm-timers">
-          <div class="cm-timer-box ${gCls}" data-cm-tbox="${escHtml(scope)}:${escHtml(oid)}:gate">
-            <div class="cm-timer-lbl">${escHtml(tms.arrived ? cmT("arrivedLbl") : cmT("gateCloseLbl"))}</div>
-            <div class="cm-timer-val" data-cm-timer="${escHtml(scope)}:${escHtml(oid)}:gate">${escHtml(tms.arrived ? "✓" : cmFmtSec(tms.gateLeft))}</div>
-            <div class="cm-timer-bar-track"><div class="cm-timer-bar-fill" data-cm-bar="${escHtml(scope)}:${escHtml(oid)}:gate" style="width:${tms.arrived ? 100 : gPct.toFixed(1)}%;"></div></div>
+        if (tms.arrived) {
+          return `<div class="cm-timer-card arrived" data-cm-tbox="${escHtml(keyBase)}:arr">
+            <div class="cm-timer-row">
+              <span class="cm-timer-lbl">${cmIcon("check")} ${escHtml(cmT("arrivedLbl"))}</span>
+              <span class="cm-timer-val" data-cm-timer="${escHtml(keyBase)}:arr">${escHtml(cmFmtSec(tms.elapsedSec))}</span>
+            </div>
+            <div class="cm-timer-sub"><span>${escHtml(cmT("onIslandElapsed"))}</span><span>${escHtml(cmT("prepDoneLbl"))}</span></div>
+          </div>`;
+        }
+        const cls = tms.gateLeft <= 30 ? "urgent" : tms.gateLeft <= 60 ? "warn" : "";
+        return `<div class="cm-timer-card ${cls}" data-cm-tbox="${escHtml(keyBase)}:gate">
+          <div class="cm-timer-row">
+            <span class="cm-timer-lbl">${cmIcon("clock")} ${escHtml(cmT("gateCloseLbl"))}</span>
+            <span class="cm-timer-val" data-cm-timer="${escHtml(keyBase)}:gate">${escHtml(cmFmtSec(tms.gateLeft))}</span>
           </div>
-          <div class="cm-timer-box ${oCls}" data-cm-tbox="${escHtml(scope)}:${escHtml(oid)}:order">
-            <div class="cm-timer-lbl">${escHtml(cmT("orderLeftLbl"))}</div>
-            <div class="cm-timer-val" data-cm-timer="${escHtml(scope)}:${escHtml(oid)}:order">${escHtml(cmFmtSec(tms.orderLeft))}</div>
-            <div class="cm-timer-bar-track"><div class="cm-timer-bar-fill" data-cm-bar="${escHtml(scope)}:${escHtml(oid)}:order" style="width:${oPct.toFixed(1)}%;"></div></div>
+          <div class="cm-split-track">
+            <div class="cm-split-seg prep"><div class="cm-split-fill" style="width:100%;"></div></div>
+            <div class="cm-split-seg gate"><div class="cm-split-fill" data-cm-bar="${escHtml(keyBase)}:gate" style="width:${tms.gatePct.toFixed(1)}%;"></div></div>
           </div>
+          <div class="cm-timer-sub"><span>${escHtml(cmT("prepDoneLbl"))}</span><span>${escHtml(cmT("budgetLbl"))}</span></div>
         </div>`;
       }
       return "";
@@ -5466,13 +5831,18 @@ button, input, select {
       if (window._cmLastLang && window._cmLastLang !== state.lang) {
         window._cmLastLang = state.lang;
         updateLiveOrderDock();
+        if (state.page === "purchases") renderOrdersPage();
       } else if (!window._cmLastLang) {
         window._cmLastLang = state.lang;
       }
 
+      const dock = $("live-order-dock");
+      if (dock) dock.classList.toggle("on-store", state.page === "store");
+
       const nowMs = Date.now();
       document.querySelectorAll("[data-cm-timer]").forEach((el) => {
-        const parts = String(el.dataset.cmTimer || "").split(":");
+        const key = String(el.dataset.cmTimer || "");
+        const parts = key.split(":");
         if (parts.length < 3) return;
         const kind = parts.pop();
         const oid = parts.slice(1).join(":");
@@ -5480,31 +5850,25 @@ button, input, select {
         if (!o) return;
         const tms = cmComputeTimers(o, nowMs);
         const box = el.closest("[data-cm-tbox]");
-        const bar = document.querySelector(`[data-cm-bar="${CSS.escape(el.dataset.cmTimer)}"]`);
+        const bar = document.querySelector(`[data-cm-bar="${CSS.escape(key)}"]`);
 
         if (kind === "est") {
-          el.textContent = tms.estOverdue
-            ? (tms.st === "preparing" ? cmT("openingGates") : cmT("almostReady"))
-            : cmFmtSec(tms.estLeft);
+          el.textContent = tms.estOverdue ? cmT("almostReady") : cmFmtSec(tms.estLeft);
           const pct = Math.max(0, Math.min(100, (tms.estLeft / Math.max(1, tms.estTotal)) * 100));
           if (bar) bar.style.width = `${pct.toFixed(1)}%`;
           if (box) box.classList.toggle("warn", tms.estOverdue);
+        } else if (kind === "prep") {
+          el.textContent = tms.estOverdue ? cmT("openingGates") : cmFmtSec(tms.estLeft);
+          if (bar) bar.style.width = `${tms.prepPct.toFixed(1)}%`;
         } else if (kind === "gate") {
-          el.textContent = tms.arrived ? "✓" : cmFmtSec(tms.gateLeft);
-          const pct = tms.arrived ? 100 : Math.max(0, Math.min(100, (tms.gateLeft / Math.max(1, tms.gateTotal)) * 100));
-          if (bar) bar.style.width = `${pct.toFixed(1)}%`;
+          el.textContent = cmFmtSec(tms.gateLeft);
+          if (bar) bar.style.width = `${tms.gatePct.toFixed(1)}%`;
           if (box) {
-            box.classList.toggle("urgent", !tms.arrived && tms.gateLeft <= 30);
-            box.classList.toggle("warn", !tms.arrived && tms.gateLeft > 30 && tms.gateLeft <= 60);
+            box.classList.toggle("urgent", tms.gateLeft <= 30);
+            box.classList.toggle("warn", tms.gateLeft > 30 && tms.gateLeft <= 60);
           }
-        } else if (kind === "order") {
-          el.textContent = cmFmtSec(tms.orderLeft);
-          const pct = Math.max(0, Math.min(100, (tms.orderLeft / Math.max(1, tms.orderTotal)) * 100));
-          if (bar) bar.style.width = `${pct.toFixed(1)}%`;
-          if (box) {
-            box.classList.toggle("urgent", tms.orderLeft <= 30);
-            box.classList.toggle("warn", tms.orderLeft > 30 && tms.orderLeft <= 90);
-          }
+        } else if (kind === "arr") {
+          el.textContent = cmFmtSec(tms.elapsedSec);
         }
       });
 
@@ -5517,6 +5881,9 @@ button, input, select {
     function updateLiveOrderDock() {
       const dock = $("live-order-dock");
       if (!dock) return;
+      if (window._cmDockCollapsed === undefined) {
+        window._cmDockCollapsed = window.innerWidth <= 720;
+      }
       const list = Array.isArray(state.orders) ? state.orders : [];
       const nowMs = Date.now();
       const prio = (o) => {
@@ -5554,16 +5921,24 @@ button, input, select {
       const meta = getOrderStageMeta(st, state.lang);
       const muted = cmIsMuted();
       const canNotify = ("Notification" in window) && Notification.permission === "default";
+      const tms = cmComputeTimers(o, nowMs);
 
       dock.classList.remove("hidden");
+      dock.classList.toggle("on-store", state.page === "store");
       dock.classList.toggle("is-ready", st === "ready");
       dock.classList.toggle("is-collapsed", Boolean(window._cmDockCollapsed));
 
       if (window._cmDockCollapsed) {
-        dock.innerHTML = `<div class="cm-dock-top" style="gap:10px;">
+        const pillTimer = st === "ready"
+          ? (tms.arrived ? cmFmtSec(tms.elapsedSec) : cmFmtSec(tms.gateLeft))
+          : (st === "preparing" || st === "queued") && !tms.estOverdue
+            ? cmFmtSec(tms.estLeft)
+            : `#${cmShortId(oid)}`;
+        dock.innerHTML = `<div class="cm-dock-top" style="gap:9px;">
           <span class="badge cm-live ${st}"><span class="cm-dot ${isLive ? "pulse" : ""}"></span>${escHtml(meta.shortLabel)}</span>
-          ${o.dodo_code ? `<strong style="font-family:var(--font-mono);letter-spacing:0.14em;color:var(--teal-hover);">${escHtml(o.dodo_code)}</strong>` : `<span style="font-family:var(--font-mono);font-size:0.78rem;">#${escHtml(cmShortId(oid))}</span>`}
-          <button type="button" class="cm-icon-btn" id="cm-dock-expand">▲</button>
+          ${st === "ready" && o.dodo_code ? `<span class="cm-pill-dodo">${escHtml(o.dodo_code)}</span>` : ""}
+          <span class="cm-pill-meta" ${st === "ready" && !tms.arrived ? `data-cm-timer="pill:${escHtml(oid)}:gate"` : ""}>${escHtml(pillTimer)}</span>
+          <button type="button" class="cm-icon-btn" id="cm-dock-expand" aria-label="Expand" style="border-radius:999px;min-width:26px;height:26px;padding:0;">${cmIcon("chevUp")}</button>
         </div>`;
         dock.onclick = (e) => {
           if (e.target.closest("button")) return;
@@ -5574,6 +5949,7 @@ button, input, select {
           window._cmDockCollapsed = false;
           updateLiveOrderDock();
         });
+        cmEnsureTickLoop();
         return;
       }
 
@@ -5585,22 +5961,25 @@ button, input, select {
             <span style="font-family:var(--font-mono);font-size:0.74rem;font-weight:800;color:var(--text-muted);">#${escHtml(cmShortId(oid))}</span>
           </div>
           <div class="cm-dock-tools">
-            <button type="button" class="cm-icon-btn" id="cm-dock-mute" title="${escHtml(muted ? cmT("soundOff") : cmT("soundOn"))}">${muted ? "🔇" : "🔊"}</button>
-            <button type="button" class="cm-icon-btn" id="cm-dock-collapse" title="Minimize">▼</button>
-            ${!isLive ? `<button type="button" class="cm-icon-btn" id="cm-dock-dismiss" title="Dismiss">✕</button>` : ""}
+            <button type="button" class="cm-icon-btn" id="cm-dock-mute" title="${escHtml(muted ? cmT("soundOff") : cmT("soundOn"))}" aria-label="Sound">${cmIcon(muted ? "volOff" : "volOn")}</button>
+            <button type="button" class="cm-icon-btn" id="cm-dock-collapse" aria-label="Minimize">${cmIcon("chevDown")}</button>
+            ${!isLive ? `<button type="button" class="cm-icon-btn" id="cm-dock-dismiss" aria-label="Dismiss">${cmIcon("x")}</button>` : ""}
           </div>
         </div>
         ${cmBuildStepperHtml(st)}
-        ${st === "ready" && o.dodo_code ? `<div class="cm-dodo-spotlight" style="padding:9px 11px;">
-          <div><div class="cm-dodo-lbl">${escHtml(t("statusDodoLabel"))}</div><div class="cm-dodo-val" style="font-size:1.38rem;">${escHtml(o.dodo_code)}</div></div>
-          <button type="button" class="btn btn-primary btn-sm" id="cm-dock-copy" data-dodo="${escHtml(o.dodo_code)}">${escHtml(cmT("copyDodo"))}</button>
+        ${st === "ready" && o.dodo_code ? `<div class="cm-dodo-pass compact">
+          <div><div class="cm-dodo-lbl">${escHtml(t("statusDodoLabel"))}</div><div class="cm-dodo-val">${escHtml(o.dodo_code)}</div></div>
+          <button type="button" class="btn btn-primary btn-sm" id="cm-dock-copy" data-dodo="${escHtml(o.dodo_code)}">${cmIcon("copy")} ${escHtml(cmT("copyDodo"))}</button>
         </div>` : ""}
         ${cmBuildTimersHtml(o, "dock")}
-        <div class="cm-dock-msg">${formatBotMsgHtml(o.status_message || meta.fallbackMsg || "")}${o.queue_position ? ` <strong>(${escHtml(t("statusQueue", { v: o.queue_position }))})</strong>` : ""}</div>
-        ${o.refund_issued ? `<div class="cm-refund-box"><span>💰 ${escHtml(cmT("refundBoxTitle"))}</span><strong>+${Number(o.refund_amount || 0)}</strong></div>` : ""}
-        <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;">
+        <div class="cm-order-msg ${st === "ready" ? "ready" : st === "failed" ? "failed" : "muted"}" style="font-size:0.79rem;padding:8px 10px;">
+          ${cmIcon(st === "ready" ? "plane" : st === "failed" ? "alert" : st === "completed" ? "check" : "info")}
+          <span>${escHtml(cmCustomOrderMessage(o))}</span>
+        </div>
+        ${o.refund_issued ? `<div class="cm-refund-row" style="padding:7px 10px;"><span class="cm-refund-row-left">${cmIcon("refund")} ${escHtml(cmT("refundBoxTitle"))}</span><strong>+${Number(o.refund_amount || 0)}</strong></div>` : ""}
+        <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;">
           <button type="button" class="btn btn-secondary btn-sm" id="cm-dock-orders">${escHtml(cmT("viewOrders"))}</button>
-          ${canNotify ? `<button type="button" class="cm-icon-btn" id="cm-dock-notify">🔔 ${escHtml(cmT("enableAlerts"))}</button>` : ""}
+          ${canNotify ? `<button type="button" class="cm-icon-btn" id="cm-dock-notify">${cmIcon("bell")} ${escHtml(cmT("enableAlerts"))}</button>` : ""}
         </div>
       `;
 
@@ -5632,8 +6011,7 @@ button, input, select {
       if (!orderObj || !state.user?.uid) return;
       const docOrderId = orderObj.order_id || orderObj.id;
       if (!docOrderId) return;
-      const st = normalizeBotOrderState(orderObj.status);
-      if (st !== "failed") return;
+      if (normalizeBotOrderState(orderObj.status) !== "failed") return;
       if (orderObj.refund_issued) return;
       if (String(orderObj.payment_mode || "credits") !== "credits") return;
       if (!isNoShowMessage(orderObj.status_message)) return;
@@ -5643,7 +6021,7 @@ button, input, select {
       state.cmRefundingIds.add(docOrderId);
       try {
         const dbApi = await waitForNookDB();
-        const res = await dbApi.issueNoShowRefund(state.user.uid, docOrderId, orderObj.status_message || "");
+        const res = await dbApi.issueNoShowRefund(state.user.uid, docOrderId, "No-show 50% refund");
         if (res && res.refunded) {
           if (res.user) saveSession(res.user);
           if (Array.isArray(state.orders)) {
@@ -5661,7 +6039,7 @@ button, input, select {
           if (state.page === "purchases") renderOrdersPage();
           updateLiveOrderDock();
           cmPlayChime("refund");
-          const rTitle = cmT("refundNotifTitle", { r: res.refundAmount });
+          const rTitle = cmT("refundNotifTitle");
           const rBody = cmT("refundNotifBody", { id: cmShortId(docOrderId), r: res.refundAmount });
           pushCmNotif({
             id: `refund_${docOrderId}`,
@@ -5686,11 +6064,14 @@ button, input, select {
       box.className = `status-box visible ${type}`;
       const st = status || (orderObj ? normalizeBotOrderState(orderObj.status) : null);
       const oid = orderObj ? (orderObj.order_id || orderObj.id) : null;
+      const displayMsg = orderObj ? cmCustomOrderMessage(orderObj) : String(message || "");
       const dodoHtml = dodoCode
-        ? `<div class="dodo-panel">
-             <div class="label">${escHtml(t("statusDodoLabel"))}</div>
-             <div class="dodo-code">${escHtml(dodoCode)}</div>
-             <button type="button" class="btn btn-primary btn-sm" id="copy-dodo-btn" data-dodo="${escHtml(dodoCode)}">${escHtml(cmT("copyDodo"))}</button>
+        ? `<div class="cm-dodo-pass compact">
+             <div>
+               <div class="cm-dodo-lbl">${escHtml(t("statusDodoLabel"))}</div>
+               <div class="cm-dodo-val">${escHtml(dodoCode)}</div>
+             </div>
+             <button type="button" class="btn btn-primary btn-sm" id="copy-dodo-btn" data-dodo="${escHtml(dodoCode)}">${cmIcon("copy")} ${escHtml(cmT("copyDodo"))}</button>
            </div>`
         : "";
       const draftHtml = showDraftBtn
@@ -5701,7 +6082,7 @@ button, input, select {
         : "";
       const timersHtml = orderObj ? cmBuildTimersHtml(orderObj, "side") : "";
       const refundHtml = orderObj?.refund_issued
-        ? `<div class="cm-refund-box"><span>💰 ${escHtml(cmT("refundBoxTitle"))}</span><strong>+${Number(orderObj.refund_amount || 0)}</strong></div>`
+        ? `<div class="cm-refund-row"><span class="cm-refund-row-left">${cmIcon("refund")} ${escHtml(cmT("refundBoxTitle"))}</span><strong>+${Number(orderObj.refund_amount || 0)}</strong></div>`
         : "";
       const viewBtnHtml = oid
         ? `<button type="button" class="btn btn-secondary btn-sm" id="cm-side-orders-btn">${escHtml(cmT("viewOrders"))}</button>`
@@ -5709,15 +6090,15 @@ button, input, select {
 
       box.innerHTML = `
         <div style="font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
-          <span>${escHtml(title)}${queuePos ? ` • ${escHtml(t("statusQueue", { v: queuePos }))}` : ""}</span>
-          ${oid ? `<span style="font-family:var(--font-mono);font-size:0.74rem;opacity:0.75;">#${escHtml(cmShortId(oid))}</span>` : ""}
+          <span>${escHtml(title)}${queuePos ? ` · ${escHtml(cmT("queuePill", { pos: queuePos }))}` : ""}</span>
+          ${oid ? `<span style="font-family:var(--font-mono);font-size:0.74rem;opacity:0.7;">#${escHtml(cmShortId(oid))}</span>` : ""}
         </div>
         ${stepperHtml}
-        ${message ? `<div style="font-size:0.84rem;line-height:1.45;">${formatBotMsgHtml(message)}</div>` : ""}
+        ${displayMsg ? `<div style="font-size:0.83rem;line-height:1.45;font-weight:600;">${escHtml(displayMsg)}</div>` : ""}
         ${timersHtml}
         ${dodoHtml}
         ${refundHtml}
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">${viewBtnHtml}${draftHtml}</div>
+        ${(viewBtnHtml || draftHtml) ? `<div style="display:flex;gap:8px;flex-wrap:wrap;">${viewBtnHtml}${draftHtml}</div>` : ""}
       `;
 
       $("copy-dodo-btn")?.addEventListener("click", async (e) => {
@@ -5744,7 +6125,7 @@ button, input, select {
       if (orderObj) cmEnsureTickLoop();
     }
 
-    // Checkout modal state & 3-second confirmation lock
+    // Checkout confirmation sheet with 3-second accept lock
     function cmCloseCheckoutModal() {
       if (window._cmCheckoutTimer) {
         clearInterval(window._cmCheckoutTimer);
@@ -5783,6 +6164,7 @@ button, input, select {
       const modal = $("checkout-modal");
       const body = $("cm-checkout-body");
       const titleEl = $("cm-checkout-title");
+      const subEl = $("cm-checkout-sub");
       const cancelBtn = $("cm-checkout-cancel");
       const closeBtn = $("cm-checkout-close");
       const acceptBtn = $("cm-checkout-accept");
@@ -5799,7 +6181,8 @@ button, input, select {
       const afterBal = isPass ? curBal : Math.max(0, curBal - itemCount);
       const refundCredits = Math.round(itemCount * 0.5);
 
-      titleEl.innerHTML = `🛒 ${escHtml(cmT("checkoutTitle"))}${retryOrderId ? ` <span class="badge pending_offline">${escHtml(cmT("checkoutRetryTag"))}</span>` : ""}`;
+      titleEl.textContent = cmT("checkoutTitle");
+      if (subEl) subEl.textContent = retryOrderId ? cmT("checkoutRetrySub") : cmT("checkoutSub");
       cancelBtn.textContent = cmT("cancelBtn");
 
       const rowsHtml = summary.map((s) => {
@@ -5821,11 +6204,11 @@ button, input, select {
         <div class="cm-co-meta">
           <div class="cm-co-card">
             <div class="cm-co-k">${escHtml(cmT("playerIsland"))}</div>
-            <div class="cm-co-v">${escHtml(player_name)} @ ${escHtml(island_name)}</div>
+            <div class="cm-co-v">${escHtml(player_name)} · ${escHtml(island_name)}</div>
           </div>
           <div class="cm-co-card">
             <div class="cm-co-k">${escHtml(cmT("paymentLabel"))}</div>
-            <div class="cm-co-v" style="color:${isPass ? "var(--blue-shadow, #2563eb)" : "var(--teal-hover, #1f8a65)"};">
+            <div class="cm-co-v" style="color:${isPass ? "var(--blue-shadow)" : "var(--teal-hover)"};">
               ${escHtml(isPass ? cmT("passMode") : cmT("creditsMode", { n: itemCount, after: afterBal }))}
             </div>
           </div>
@@ -5833,29 +6216,21 @@ button, input, select {
         <div class="cm-co-list-wrap">
           <div class="cm-co-list-head">
             <span>${escHtml(cmT("itemsHeader"))}</span>
-            <span style="color:var(--teal-hover, #1f8a65);">${escHtml(cmT("totalItems", { n: itemCount }))}</span>
+            <span style="color:var(--teal-hover);">${escHtml(cmT("totalItems", { n: itemCount }))}</span>
           </div>
           <div class="cm-co-list">${rowsHtml}</div>
         </div>
         <div class="cm-co-terms">
-          <strong>⏱ ${escHtml(cmT("termsTitle"))}</strong>
-          <ul>
-            <li>${escHtml(cmT("termGate"))}</li>
-            <li>${escHtml(cmT("termFull"))}</li>
-            <li>${escHtml(isPass ? cmT("termRefundPass") : cmT("termRefundCredits", { r: refundCredits }))}</li>
-          </ul>
+          <div class="cm-co-term-row">${cmIcon("clock")}<span>${cmT("termGate")}</span></div>
+          <div class="cm-co-term-row">${cmIcon("plane")}<span>${cmT("termFull")}</span></div>
+          <div class="cm-co-term-row">${cmIcon("refund")}<span>${isPass ? escHtml(cmT("termRefundPass")) : cmT("termRefundCredits", { r: refundCredits })}</span></div>
         </div>
         <div class="cm-co-err" id="cm-checkout-err"></div>
       `;
 
       const pending = {
-        player_name,
-        island_name,
-        items,
-        item_summary: summary,
-        check,
-        retryOrderId,
-        retryOrderObj,
+        player_name, island_name, items, item_summary: summary,
+        check, retryOrderId, retryOrderObj,
         unlockAtMs: Date.now() + CM_CHECKOUT_LOCK_MS,
         submitting: false,
       };
@@ -5953,51 +6328,16 @@ button, input, select {
       const st = normalizeBotOrderState(status);
       const L = lang === "zh" ? "zh" : lang === "ja" ? "ja" : "en";
       const table = {
-        queued: {
-          type: "warn",
-          zh: ["排隊中", "排隊中", "等待機器人處理您的訂單…"],
-          ja: ["順番待ち", "順番待ち", "ボットの処理開始を待っています…"],
-          en: ["Order Queued", "Queued", "Waiting for the bot to start your order…"],
-        },
-        preparing: {
-          type: "warn",
-          zh: ["準備物品中", "準備中", "正在重啟遊戲並放置您的物品…"],
-          ja: ["アイテム準備中", "準備中", "再起動してアイテムを配置しています…"],
-          en: ["Preparing Items", "Preparing", "Restarting and placing your items…"],
-        },
-        ready: {
-          type: "success",
-          zh: ["島嶼已開放！", "已開放", "請使用上方密碼前往機場。"],
-          ja: ["島オープン！", "オープン", "上のパスワードで飛行場から来てください。"],
-          en: ["Island Ready!", "Ready", "Fly in using the Dodo Code above."],
-        },
-        completed: {
-          type: "success",
-          zh: ["訂單已完成", "已完成", "訂單已完成，密碼已自動失效。"],
-          ja: ["注文完了", "完了", "注文が完了し、パスワードは無効化されました。"],
-          en: ["Order Completed", "Completed", "Order complete. The Dodo Code has been cleared."],
-        },
-        delivered: {
-          type: "success",
-          zh: ["已送達", "已送達", ""],
-          ja: ["配達済み", "配達済み", ""],
-          en: ["Delivered", "Delivered", ""],
-        },
-        failed: {
-          type: "error",
-          zh: ["訂單失敗 / 已逾時", "失敗", "訂單未能完成，密碼已自動清除。"],
-          ja: ["失敗・タイムアウト", "失敗", "注文を完了できませんでした。パスワードはクリアされました。"],
-          en: ["Order Failed / Timed Out", "Failed", "Order did not complete. The Dodo Code has been cleared."],
-        },
-        pending_offline: {
-          type: "warn",
-          zh: ["待重送", "待重送", ""],
-          ja: ["送信待ち", "送信待ち", ""],
-          en: ["Pending", "Pending", ""],
-        },
+        queued: { type: "warn", zh: ["排隊中", "排隊中"], ja: ["順番待ち", "順番待ち"], en: ["Queued", "Queued"] },
+        preparing: { type: "warn", zh: ["準備物品中", "準備中"], ja: ["準備中", "準備中"], en: ["Preparing Items", "Preparing"] },
+        ready: { type: "success", zh: ["島嶼已開放", "已開放"], ja: ["開門中", "開門中"], en: ["Island Open", "Open"] },
+        completed: { type: "success", zh: ["訂單已完成", "已完成"], ja: ["完了", "完了"], en: ["Completed", "Done"] },
+        delivered: { type: "success", zh: ["已送達", "已送達"], ja: ["配達済み", "配達済み"], en: ["Delivered", "Delivered"] },
+        failed: { type: "error", zh: ["訂單已結束", "已結束"], ja: ["終了", "終了"], en: ["Order Closed", "Closed"] },
+        pending_offline: { type: "warn", zh: ["待重送", "待重送"], ja: ["送信待ち", "送信待ち"], en: ["Pending", "Pending"] },
       };
       const entry = table[st] || table.queued;
-      return { type: entry.type, title: entry[L][0], shortLabel: entry[L][1], fallbackMsg: entry[L][2] };
+      return { type: entry.type, title: entry[L][0], shortLabel: entry[L][1], fallbackMsg: "" };
     }
 
     async function fetchBotOrderStatus(botOrderId, statusUrl) {
@@ -6008,11 +6348,7 @@ button, input, select {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), 10000);
       try {
-        const res = await fetch(`${base}${path}`, {
-          method: "GET",
-          cache: "no-store",
-          signal: ctrl.signal,
-        });
+        const res = await fetch(`${base}${path}`, { method: "GET", cache: "no-store", signal: ctrl.signal });
         const data = await res.json().catch(() => ({}));
         return { ok: res.ok, status: res.status, data };
       } finally {
@@ -6026,9 +6362,7 @@ button, input, select {
       if (state.activeOrderPolls.has(botOrderId)) return;
 
       cmEnsureTickLoop();
-      const sigOf = (s) =>
-        JSON.stringify([s.status, s.stage, s.queuePos ?? null, s.dodoCode || null, s.message || ""]);
-
+      const sigOf = (s) => JSON.stringify([s.status, s.stage, s.queuePos ?? null, s.dodoCode || null, s.message || ""]);
       let lastSig = initialSnapshot ? sigOf(initialSnapshot) : "";
       let lastStatus = initialSnapshot?.status || "";
       let lastDodo = initialSnapshot?.dodoCode || null;
@@ -6062,71 +6396,53 @@ button, input, select {
             const message = d.message || d.result?.message || "";
             const meta = getOrderStageMeta(status, state.lang);
 
-            const snap = { status, stage, queuePos, dodoCode, message };
-            const sig = sigOf(snap);
-
+            const sig = sigOf({ status, stage, queuePos, dodoCode, message });
             if (sig !== lastSig) {
               lastSig = sig;
               if (!resolvedDocId && Array.isArray(state.orders)) {
                 const hit = state.orders.find((o) => o.bot_order_id === botOrderId);
                 if (hit) resolvedDocId = hit.order_id || hit.id;
               }
-
-              let mergedOrder = null;
               let idx = -1;
               if (Array.isArray(state.orders)) {
                 idx = state.orders.findIndex((o) =>
-                  resolvedDocId
-                    ? (o.order_id || o.id) === resolvedDocId
-                    : o.bot_order_id === botOrderId
+                  resolvedDocId ? (o.order_id || o.id) === resolvedDocId : o.bot_order_id === botOrderId
                 );
               }
               const prevObj = idx >= 0 ? state.orders[idx] : {};
               const tsPatch = cmBuildOrderPatch(prevObj, status, queuePos, message, nowMs);
-              const updateFields = {
-                status,
-                stage,
-                queue_position: queuePos,
-                dodo_code: dodoCode,
-                status_message: message,
-                ...tsPatch,
-              };
+              const updateFields = { status, stage, queue_position: queuePos, dodo_code: dodoCode, status_message: message, ...tsPatch };
+              const mergedOrder = idx >= 0
+                ? (state.orders[idx] = { ...state.orders[idx], ...updateFields })
+                : { order_id: resolvedDocId || botOrderId, bot_order_id: botOrderId, ...updateFields };
 
-              if (idx >= 0) {
-                mergedOrder = { ...state.orders[idx], ...updateFields };
-                state.orders[idx] = mergedOrder;
-                if (state.page === "purchases") renderOrdersPage();
-              } else {
-                mergedOrder = { order_id: resolvedDocId || botOrderId, bot_order_id: botOrderId, ...updateFields };
-              }
-
+              if (idx >= 0 && state.page === "purchases") renderOrdersPage();
               if (resolvedDocId && state.user?.uid) {
                 waitForNookDB()
                   .then((dbApi) => dbApi.updateBotOrderStatus(state.user.uid, resolvedDocId, updateFields))
                   .catch(() => {});
               }
 
+              const customMsg = cmCustomOrderMessage(mergedOrder);
               if (state.activeModalBotOrderId === botOrderId) {
                 renderOrderStatus({
                   type: meta.type,
                   title: meta.title,
-                  message: message || meta.fallbackMsg,
+                  message: customMsg,
                   queuePos,
                   dodoCode,
                   status,
                   orderObj: mergedOrder,
                 });
               }
-
               updateLiveOrderDock();
 
-              // Rich transition notifications
               if (status === "preparing" && lastStatus !== "preparing") {
                 pushCmNotif({
                   id: `prep_${botOrderId}`,
                   type: "warn",
                   title: cmT("prepNotifTitle"),
-                  body: message || cmT("prepNotifBody"),
+                  body: customMsg,
                   actionLabel: cmT("viewOrders"),
                   onAction: () => switchPage("purchases"),
                 });
@@ -6136,41 +6452,37 @@ button, input, select {
                   id: `ready_${botOrderId}`,
                   type: "success",
                   title: cmT("readyNotifTitle"),
-                  body: message || cmT("readyNotifBody"),
+                  body: customMsg,
                   dodoCode,
                   persist: true,
                   actionLabel: cmT("viewOrders"),
                   onAction: () => switchPage("purchases"),
                 });
-                cmDesktopNotify(`${cmT("readyNotifTitle")} (${dodoCode})`, cmT("readyNotifBody"));
+                cmDesktopNotify(`${cmT("readyNotifTitle")} (${dodoCode})`, customMsg);
               } else if (status === "completed" && lastStatus !== "completed") {
                 pushCmNotif({
                   id: `done_${botOrderId}`,
                   type: "success",
                   title: cmT("doneNotifTitle"),
-                  body: message || cmT("doneNotifBody"),
+                  body: customMsg,
                 });
               } else if (status === "failed" && lastStatus !== "failed") {
                 pushCmNotif({
                   id: `fail_${botOrderId}`,
                   type: "danger",
                   title: cmT("failNotifTitle"),
-                  body: message || cmT("failNotifBody"),
+                  body: customMsg,
                   persist: true,
                   actionLabel: cmT("viewOrders"),
                   onAction: () => switchPage("purchases"),
                 });
-                cmDesktopNotify(cmT("failNotifTitle"), message || cmT("failNotifBody"));
+                cmDesktopNotify(cmT("failNotifTitle"), customMsg);
               }
 
-              if (status === "failed") {
-                cmMaybeIssueNoShowRefund(mergedOrder);
-              }
-
+              if (status === "failed") cmMaybeIssueNoShowRefund(mergedOrder);
               lastStatus = status;
               lastDodo = dodoCode;
             }
-
             if (isFinal) break;
           } catch {
             consecErrors++;
@@ -6181,9 +6493,7 @@ button, input, select {
       })();
 
       state.activeOrderPolls.set(botOrderId, job);
-      job.finally(() => {
-        state.activeOrderPolls.delete(botOrderId);
-      });
+      job.finally(() => { state.activeOrderPolls.delete(botOrderId); });
     }
 
     async function handleOrderSubmit(ev) {
@@ -6282,7 +6592,7 @@ button, input, select {
           renderOrderStatus({
             type: initMeta.type,
             title: initMeta.title,
-            message: data.message || initMeta.fallbackMsg,
+            message: cmCustomOrderMessage({ status: (typeof initStatus !== 'undefined' ? initStatus : (data?.state || data?.status || 'queued')), queue_position: (typeof initQueuePos !== 'undefined' ? initQueuePos : (data?.queue_position ?? data?.position ?? null)), island_name: (typeof island_name !== 'undefined' ? island_name : ''), item_count: (typeof items !== 'undefined' && Array.isArray(items) ? items.length : 0), status_message: (data && data.message) || '' }),
             queuePos,
             dodoCode,
             status: initStatus,
@@ -6294,7 +6604,7 @@ button, input, select {
           id: `q_${botOrderId || nowMs}`,
           type: "info",
           title: cmT("queuedNotifTitle"),
-          body: data.message || initMeta.fallbackMsg,
+          body: cmCustomOrderMessage({ status: (typeof initStatus !== 'undefined' ? initStatus : (data?.state || data?.status || 'queued')), queue_position: (typeof initQueuePos !== 'undefined' ? initQueuePos : (data?.queue_position ?? data?.position ?? null)), island_name: (typeof island_name !== 'undefined' ? island_name : ''), item_count: (typeof items !== 'undefined' && Array.isArray(items) ? items.length : 0), status_message: (data && data.message) || '' }),
           actionLabel: cmT("viewOrders"),
           onAction: () => switchPage("purchases"),
         });
@@ -6451,62 +6761,71 @@ button, input, select {
             })
             .join("");
 
-          const dodoSpotlight = st === "ready" && o.dodo_code
-            ? `<div class="cm-dodo-spotlight">
+          const dodoPass = st === "ready" && o.dodo_code
+            ? `<div class="cm-dodo-pass">
                  <div>
                    <div class="cm-dodo-lbl">${escHtml(t("statusDodoLabel"))}</div>
                    <div class="cm-dodo-val">${escHtml(o.dodo_code)}</div>
                  </div>
-                 <button type="button" class="btn btn-primary btn-sm" data-copy-dodo="${escHtml(o.dodo_code)}">${escHtml(cmT("copyDodo"))}</button>
+                 <button type="button" class="btn btn-primary btn-sm" data-copy-dodo="${escHtml(o.dodo_code)}">${cmIcon("copy")} ${escHtml(cmT("copyDodo"))}</button>
                </div>`
             : "";
 
-          const msgLine = (o.status_message || o.queue_position)
-            ? `<div class="cm-order-msg">${formatBotMsgHtml(o.status_message || stageMeta.fallbackMsg || "")}${o.queue_position ? ` <strong>• ${escHtml(t("statusQueue", { v: o.queue_position }))}</strong>` : ""}</div>`
+          const customMsg = cmCustomOrderMessage(o);
+          const msgBox = customMsg
+            ? `<div class="cm-order-msg ${st === "ready" ? "ready" : st === "failed" ? "failed" : "muted"}">
+                 ${cmIcon(st === "ready" ? "plane" : st === "failed" ? "alert" : st === "completed" || st === "delivered" ? "check" : "info")}
+                 <span>${escHtml(customMsg)}</span>
+               </div>`
             : "";
 
-          const refundBox = o.refund_issued
-            ? `<div class="cm-refund-box">
-                 <span>💰 ${escHtml(cmT("refundBoxTitle"))} — ${escHtml(cmT("refundBoxSub", { r: Number(o.refund_amount || 0) }))}</span>
+          const refundRow = o.refund_issued
+            ? `<div class="cm-refund-row">
+                 <span class="cm-refund-row-left">${cmIcon("refund")} <span>${escHtml(cmT("refundBoxTitle"))} — ${escHtml(cmT("refundBoxSub", { r: Number(o.refund_amount || 0) }))}</span></span>
                  <span class="badge cm-refund">${escHtml(cmT("refundBadge", { r: Number(o.refund_amount || 0) }))}</span>
                </div>`
             : "";
 
           const itemCnt = Number(o.item_count || (o.items || []).length);
-          const payStr = o.payment_mode === "pass" ? "Timed Pass" : "Credits";
+          const payStr = o.payment_mode === "pass" ? cmT("passMode") : `${itemCnt}`;
+          const balVal = o.payment_mode === "pass"
+            ? "Pass"
+            : (o.balance_after != null ? String(Number(o.balance_after) + Number(o.refund_issued ? (o.refund_amount || 0) : 0)) : "—");
+          const cardCls = st === "ready" ? "cm-card-ready" : st === "failed" ? "cm-card-failed" : "";
+
           return `
-            <article class="card order-card" style="${st === "ready" ? "border-color:rgba(40,168,125,0.65);" : ""}">
+            <article class="card order-card ${cardCls}">
               <div class="order-head">
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div class="cm-card-head-left">
                   <span class="order-id" title="${escHtml(oid)}">#${escHtml(cmShortId(oid))}</span>
                   <span class="badge cm-live ${st}"><span class="cm-dot ${isLive ? "pulse" : ""}"></span>${escHtml(labels[st] || stageMeta.shortLabel || st)}</span>
                   ${isNoShow ? `<span class="badge failed">${escHtml(cmT("noShowBadge"))}</span>` : ""}
                   ${o.refund_issued ? `<span class="badge cm-refund">${escHtml(cmT("refundBadge", { r: Number(o.refund_amount || 0) }))}</span>` : ""}
                 </div>
-                <span style="font-size:0.76rem;color:var(--text-muted);font-weight:700;">${escHtml(formatDateTime(o.created_at_ms))}</span>
+                <span class="cm-card-date">${escHtml(formatDateTime(o.created_at_ms))}</span>
               </div>
               ${st !== "pending_offline" ? cmBuildStepperHtml(st) : ""}
-              ${dodoSpotlight}
+              ${dodoPass}
               ${cmBuildTimersHtml(o, "card")}
-              ${msgLine}
-              ${refundBox}
-              <div class="order-grid">
+              ${msgBox}
+              ${refundRow}
+              <div class="cm-order-meta-grid">
                 <div>
-                  <div class="order-k">${escHtml(t("playerLabel"))} / ${escHtml(t("islandLabel"))}</div>
-                  <div class="order-v">${escHtml(o.player_name || "—")} @ ${escHtml(o.island_name || "—")}</div>
+                  <div class="cm-meta-k">${escHtml(cmT("playerIsland"))}</div>
+                  <div class="cm-meta-v">${escHtml(o.player_name || "—")} · ${escHtml(o.island_name || "—")}</div>
                 </div>
                 <div>
-                  <div class="order-k">${escHtml(t("itemsUnit"))}</div>
-                  <div class="order-v">${itemCnt} (${escHtml(payStr)})</div>
+                  <div class="cm-meta-k">${escHtml(t("itemsUnit"))}</div>
+                  <div class="cm-meta-v">${escHtml(payStr)}</div>
                 </div>
                 <div>
-                  <div class="order-k">${escHtml(cmT("balanceAfterLbl"))}</div>
-                  <div class="order-v" style="font-family:var(--font-mono);color:var(--teal-hover);">${o.payment_mode === "pass" ? "Pass" : (o.balance_after != null ? `${Number(o.balance_after) + Number(o.refund_issued ? (o.refund_amount || 0) : 0)}` : "—")}</div>
+                  <div class="cm-meta-k">${escHtml(cmT("balanceAfterLbl"))}</div>
+                  <div class="cm-meta-v" style="font-family:var(--font-mono);color:var(--teal-hover);">${escHtml(balVal)}</div>
                 </div>
               </div>
-              ${strip ? `<div class="order-strip">${strip}</div>` : ""}
-              <div class="order-actions">
-                ${o.dodo_code ? `<button type="button" class="btn btn-primary btn-sm" data-copy-dodo="${escHtml(o.dodo_code)}">${escHtml(cmT("copyDodo"))}</button>` : ""}
+              ${strip ? `<div class="cm-order-strip">${strip}</div>` : ""}
+              <div class="cm-order-actions">
+                ${o.dodo_code ? `<button type="button" class="btn btn-primary btn-sm" data-copy-dodo="${escHtml(o.dodo_code)}">${cmIcon("copy")} ${escHtml(cmT("copyDodo"))}</button>` : ""}
                 <button type="button" class="btn btn-secondary btn-sm" data-reorder="${escHtml(oid)}">${escHtml(t("reorderBtn"))}</button>
                 ${st === "pending_offline" ? `<button type="button" class="btn btn-primary btn-sm" data-retry-order="${escHtml(oid)}">${escHtml(t("retrySendBtn"))}</button>` : ""}
               </div>
