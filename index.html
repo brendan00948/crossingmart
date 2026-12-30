@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="referrer" content="no-referrer" />
-  <title>CrossingMart · 动森便利店</title>
+  <title>CrossingMart · 動森便利店</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
     href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Noto+Sans+TC:wght@400;500;700&display=swap"
     rel="stylesheet">
-  <style>
+   <style>
 :root {
   /* Core Palette (all original variables preserved) */
   --bg: #F6F3EB;
@@ -157,6 +157,7 @@ button, input, select {
   transform: none !important;
 }
 
+/* Anchored 3-D keycap physics: base of shadow stays locked on screen */
 .btn-primary {
   background: linear-gradient(180deg, #32BA8C 0%, var(--teal) 100%);
   border-color: var(--teal-border);
@@ -190,6 +191,7 @@ button, input, select {
   box-shadow: inset 0 1px 2px rgba(61, 53, 46, 0.08), 0 1px 0 var(--ledge);
 }
 
+/* Bonus tactile utilities matching CrossingMart 3-D palette */
 .btn-amber {
   background: linear-gradient(180deg, #F8BC57 0%, var(--amber) 100%);
   border-color: #DC9B30;
@@ -620,39 +622,6 @@ button, input, select {
 }
 
 /* ==========================================================================
-   Warning Banner (Unmatched / Removed Items)
-   ========================================================================== */
-
-.warning-banner {
-  display: none;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-  padding: 12px 14px;
-  border-radius: var(--radius-md);
-  background: var(--amber-soft);
-  border: 2px solid var(--amber-border);
-  color: var(--amber-text);
-  font-size: 0.81rem;
-  font-weight: 800;
-  box-shadow: var(--bevel-top), 0 4px 0 var(--amber-border);
-}
-.warning-banner.visible { display: flex; }
-.warning-banner-body {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-  min-width: 0;
-}
-.warning-banner-items {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  word-break: break-word;
-  opacity: 0.92;
-}
-
-/* ==========================================================================
    Catalog Column & 3-D Item Tiles
    ========================================================================== */
 
@@ -924,7 +893,6 @@ button, input, select {
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  position: relative;
   transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 .item-card:hover .item-thumb {
@@ -941,19 +909,6 @@ button, input, select {
 }
 .item-card:hover .item-thumb img {
   transform: scale(1.07);
-}
-
-.item-stack-tag {
-  position: absolute;
-  bottom: 4px;
-  right: 4px;
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  font-weight: 800;
-  padding: 1px 5px;
-  border-radius: 6px;
-  background: var(--text);
-  color: #FFFFFF;
 }
 
 .item-name {
@@ -1041,7 +996,7 @@ button, input, select {
   display: flex;
   flex-direction: column;
   gap: 18px;
-  padding: 2px 4px 12px 2px;
+  padding: 2px 4px 12px 2px; /* prevents 3-D ledge clipping */
 }
 
 .pocket-card {
@@ -1085,6 +1040,7 @@ button, input, select {
   gap: 5px;
 }
 
+/* Recessed tray so filled 3-D slots physically pop out */
 .pocket-grid {
   display: grid;
   grid-template-columns: repeat(8, minmax(0, 1fr));
@@ -1218,7 +1174,7 @@ button, input, select {
 .checkout-hint a:hover,
 .text-link:hover { color: var(--teal-hover); }
 
-/* 3-D Queue Wait Counter Box (wired to throttled queue_status/current) */
+/* Optional 3-D Queue Wait Counter Box (ready to drop into checkout or purchases) */
 .queue-wait-box {
   background: linear-gradient(135deg, #FFFFFF 0%, var(--amber-soft) 100%);
   border: 2px solid var(--amber-border);
@@ -1230,16 +1186,6 @@ button, input, select {
   gap: 12px;
   box-shadow: var(--bevel-top), 0 4px 0 var(--amber-border);
 }
-.queue-wait-box.idle {
-  background: linear-gradient(135deg, #FFFFFF 0%, var(--teal-soft) 100%);
-  border-color: rgba(40, 168, 125, 0.36);
-  box-shadow: var(--bevel-top), 0 4px 0 rgba(40, 168, 125, 0.24);
-}
-.queue-wait-box.cooldown {
-  background: linear-gradient(135deg, #FFFFFF 0%, var(--blue-soft) 100%);
-  border-color: var(--blue-border);
-  box-shadow: var(--bevel-top), 0 4px 0 var(--blue-border);
-}
 .queue-wait-info {
   min-width: 0;
 }
@@ -1250,8 +1196,6 @@ button, input, select {
   letter-spacing: 0.05em;
   color: var(--amber-text);
 }
-.queue-wait-box.idle .queue-wait-label { color: var(--teal-hover); }
-.queue-wait-box.cooldown .queue-wait-label { color: var(--blue-shadow); }
 .queue-wait-sub {
   font-size: 0.8rem;
   font-weight: 700;
@@ -1273,18 +1217,6 @@ button, input, select {
   font-variant-numeric: tabular-nums;
   flex-shrink: 0;
 }
-.queue-wait-box.idle .queue-wait-count {
-  background: linear-gradient(180deg, #32BA8C 0%, var(--teal) 100%);
-  border-color: var(--teal-border);
-  color: #FFFFFF;
-  box-shadow: var(--bevel-btn), 0 4px 0 var(--teal-shadow);
-}
-.queue-wait-box.cooldown .queue-wait-count {
-  background: linear-gradient(180deg, #6499E6 0%, var(--blue) 100%);
-  border-color: #3E6FC2;
-  color: #FFFFFF;
-  box-shadow: var(--bevel-btn), 0 4px 0 var(--blue-shadow);
-}
 
 /* Order Status Response */
 .status-box {
@@ -1305,12 +1237,6 @@ button, input, select {
   border-color: rgba(40, 168, 125, 0.4);
   box-shadow: var(--bevel-top), 0 4px 0 rgba(40, 168, 125, 0.28);
 }
-.status-box.info {
-  background: var(--blue-soft);
-  border-color: var(--blue-border);
-  color: var(--blue-shadow);
-  box-shadow: var(--bevel-top), 0 4px 0 var(--blue-border);
-}
 .status-box.error {
   background: var(--danger-soft);
   border-color: var(--danger-border);
@@ -1322,14 +1248,6 @@ button, input, select {
   border-color: var(--amber-border);
   color: var(--amber-text);
   box-shadow: var(--bevel-top), 0 4px 0 var(--amber-border);
-}
-
-.status-pill-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  flex-wrap: wrap;
 }
 
 .dodo-panel {
@@ -1639,9 +1557,6 @@ button, input, select {
   font-size: 0.72rem;
   font-weight: 800;
   border: 1.5px solid transparent;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
 }
 .badge.queued {
   background: var(--teal-soft);
@@ -1649,21 +1564,11 @@ button, input, select {
   border-color: rgba(40, 168, 125, 0.35);
   box-shadow: 0 2px 0 rgba(40, 168, 125, 0.22);
 }
-.badge.processing,
-.badge.preparing,
-.badge.opening_gate,
-.badge.cooldown {
+.badge.processing {
   background: var(--blue-soft);
   color: var(--blue-shadow);
   border-color: var(--blue-border);
   box-shadow: 0 2px 0 var(--blue-border);
-}
-.badge.dodo_ready,
-.badge.picking_up {
-  background: linear-gradient(180deg, #32BA8C 0%, var(--teal) 100%);
-  color: #FFFFFF;
-  border-color: var(--teal-border);
-  box-shadow: var(--bevel-btn), 0 2px 0 var(--teal-shadow);
 }
 .badge.delivered {
   background: var(--surface-muted);
@@ -1671,19 +1576,11 @@ button, input, select {
   border-color: var(--border-strong);
   box-shadow: 0 2px 0 var(--ledge-soft);
 }
-.badge.pending_offline,
-.badge.no_show {
+.badge.pending_offline {
   background: var(--amber-soft);
   color: var(--amber-text);
   border-color: var(--amber-border);
   box-shadow: 0 2px 0 var(--amber-border);
-}
-.badge.cancelled,
-.badge.failed {
-  background: var(--danger-soft);
-  color: var(--danger);
-  border-color: var(--danger-border);
-  box-shadow: 0 2px 0 var(--danger-border);
 }
 
 .order-grid {
@@ -1741,21 +1638,6 @@ button, input, select {
   border-radius: 999px;
   line-height: 1.3;
   box-shadow: 0 2px 0 rgba(38, 32, 27, 0.35);
-}
-
-.order-note {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: var(--text-muted);
-  padding: 8px 11px;
-  background: var(--surface-soft);
-  border-radius: 10px;
-  border: 1.5px solid var(--border);
-}
-.order-note.refunded {
-  background: var(--teal-soft);
-  border-color: rgba(40, 168, 125, 0.32);
-  color: var(--teal-hover);
 }
 
 .order-actions {
@@ -2034,7 +1916,7 @@ button, input, select {
 }
 
 /* ==========================================================================
-   Mobile Drawer & Toast
+   Mobile Drawer, Connection Output & Toast
    ========================================================================== */
 
 .mobile-bar {
@@ -2078,6 +1960,29 @@ button, input, select {
 .drawer-close:active {
   transform: translateY(1px);
   box-shadow: 0 1px 0 var(--ledge);
+}
+
+/* Conn status pill */
+.conn-out {
+  display: none;
+  font-size: 0.8rem;
+  font-weight: 800;
+  padding: 9px 12px;
+  border-radius: 10px;
+  border: 1.5px solid transparent;
+}
+.conn-out.visible { display: block; }
+.conn-out.ok {
+  background: var(--teal-soft);
+  color: var(--teal-hover);
+  border-color: rgba(40, 168, 125, 0.35);
+  box-shadow: 0 2px 0 rgba(40, 168, 125, 0.2);
+}
+.conn-out.fail {
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-color: var(--danger-border);
+  box-shadow: 0 2px 0 var(--danger-border);
 }
 
 /* Toast */
@@ -2212,12 +2117,12 @@ button, input, select {
           <path d="M17.5 4C13 4 9 7.1 7.6 11.2c-.3.8-.5 1.7-.5 2.6-1.4-.2-2.6.8-2.6 2.2 0 1.2 1 2.2 2.2 2.2.8 0 1.6-.5 1.9-1.2 1.2.6 2.6 1 4.1 1 4.8 0 8.8-3.8 8.8-8.8V4h-4zm-6.1 9.5a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/>
         </svg>
       </div>
-      <h1 id="lang-title" class="lang-title">CrossingMart · 动森便利店</h1>
+      <h1 id="lang-title" class="lang-title">CrossingMart · 動森便利店</h1>
       <p class="lang-sub">Select Language · 選擇語言 · 言語を選択</p>
       <div class="lang-grid">
         <button type="button" class="lang-tile" data-select-lang="zh">
           <strong>中文</strong>
-          <span>动森便利店</span>
+          <span>動森便利店</span>
         </button>
         <button type="button" class="lang-tile" data-select-lang="en">
           <strong>English</strong>
@@ -2396,14 +2301,6 @@ button, input, select {
 
       <!-- Sticky Right Column: Pocket + Dispatch -->
       <aside class="side-col" id="side-panel" aria-label="Pocket and Dispatch">
-        <div id="item-warning-banner" class="warning-banner" role="alert">
-          <div class="warning-banner-body">
-            <div id="item-warning-title"></div>
-            <div id="item-warning-items" class="warning-banner-items"></div>
-          </div>
-          <button type="button" class="btn btn-ghost" id="item-warning-close" aria-label="Dismiss" style="padding:2px 6px;">×</button>
-        </div>
-
         <div class="card pocket-card">
           <div class="pocket-head">
             <div class="pocket-title">
@@ -2424,14 +2321,6 @@ button, input, select {
           <div class="dispatch-head">
             <h2 class="dispatch-title" data-i18n="dispatchTitle">Dispatch</h2>
             <button type="button" class="text-link" id="open-redeem-link" data-i18n="redeemCodeLink" style="font-size:0.78rem;">Redeem Code</button>
-          </div>
-
-          <div id="queue-wait-box" class="queue-wait-box idle" aria-live="polite">
-            <div class="queue-wait-info">
-              <div class="queue-wait-label" id="queue-wait-label">Island Queue</div>
-              <div class="queue-wait-sub" id="queue-wait-sub">Ready for dispatch</div>
-            </div>
-            <div class="queue-wait-count" id="queue-wait-count">0</div>
           </div>
 
           <form id="order-form" class="form-stack" novalidate>
@@ -2466,14 +2355,6 @@ button, input, select {
         <button type="button" id="refresh-orders-btn" class="btn btn-secondary btn-sm" data-i18n="refreshBtn">Refresh</button>
       </div>
 
-      <div id="orders-queue-wait-box" class="queue-wait-box idle" aria-live="polite">
-        <div class="queue-wait-info">
-          <div class="queue-wait-label" id="orders-queue-wait-label">Island Queue</div>
-          <div class="queue-wait-sub" id="orders-queue-wait-sub">Ready for dispatch</div>
-        </div>
-        <div class="queue-wait-count" id="orders-queue-wait-count">0</div>
-      </div>
-
       <div class="kpi-row">
         <div class="card kpi-card">
           <div class="kpi-label" data-i18n="kpiTotalOrders">Total Orders</div>
@@ -2494,7 +2375,7 @@ button, input, select {
     </div>
   </section>
 
-  <!-- ACCOUNT & WALLET VIEW (Orderbot Endpoint controls removed — Admin-only page) -->
+  <!-- ACCOUNT & WALLET VIEW -->
   <section id="page-account" class="page-view">
     <div class="page-wrap">
       <div class="page-header">
@@ -2588,6 +2469,17 @@ button, input, select {
           </div>
           <div id="wallet-logs-wrap" class="ledger-list"></div>
         </div>
+
+        <div class="card panel span-2">
+          <h2 class="panel-title" data-i18n="botServerTitle">Orderbot Endpoint</h2>
+          <div class="search-bar-row">
+            <input type="url" id="api-url-input" class="input mono" style="flex:1;min-width:220px;text-transform:none;letter-spacing:0;" placeholder="http://localhost:8000" />
+            <button type="button" id="save-api-url-btn" class="btn btn-primary btn-sm" data-i18n="saveUrlBtn">Save</button>
+            <button type="button" id="test-api-url-btn" class="btn btn-secondary btn-sm" data-i18n="testConnBtn">Test</button>
+            <button type="button" id="reset-api-url-btn" class="btn btn-secondary btn-sm" data-i18n="resetUrlBtn">Reset</button>
+          </div>
+          <div id="conn-result" class="conn-out"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -2612,8 +2504,8 @@ button, input, select {
       getDoc,
       getDocs,
       setDoc,
+      addDoc,
       updateDoc,
-      onSnapshot,
       collection,
       runTransaction,
       serverTimestamp,
@@ -2640,7 +2532,6 @@ button, input, select {
       .catch(() => {});
 
     const PBKDF2_ITERS = 120000;
-    const TERMINAL_STATUSES = new Set(["delivered", "cancelled", "failed", "no_show"]);
 
     function requireCrypto() {
       if (!window.crypto || !window.crypto.subtle) {
@@ -2767,8 +2658,6 @@ button, input, select {
         itemBalance: Math.max(0, Math.floor(Number(data.itemBalance || 0))),
         timedPass: normalizeTimedPass(data.timedPass),
         total_orders: Number(data.total_orders || 0),
-        activeOrderId: data.activeOrderId || null,
-        role: data.role || "buyer",
         created_at_ms: tsToMillis(data.created_at),
       };
     }
@@ -2831,8 +2720,6 @@ button, input, select {
           itemBalance: 0,
           timedPass: null,
           total_orders: 0,
-          activeOrderId: null,
-          role: "buyer",
           created_at: serverTimestamp(),
           last_login_at: serverTimestamp(),
         };
@@ -3001,118 +2888,10 @@ button, input, select {
         return { user: updatedUser, reward: rewardSummary };
       },
 
-      async getOrderbotConfig() {
-        const snap = await getDoc(doc(db, "config", "orderbot"));
-        if (!snap.exists()) return null;
-        const d = snap.data() || {};
-        const rawUrl = String(d.api_url || d.apiUrl || d.endpoint || d.url || "").trim().replace(/\/$/, "");
-        if (!/^https?:\/\/.+/i.test(rawUrl)) return null;
-        return {
-          apiUrl: rawUrl,
-          enabled: d.enabled !== false,
-          updatedAtMs: tsToMillis(d.updated_at) || Number(d.updated_at_ms || 0),
-        };
-      },
-
-      async getQueueStatus() {
-        const snap = await getDoc(doc(db, "queue_status", "current"));
-        if (!snap.exists()) return null;
-        const d = snap.data() || {};
-        return {
-          state: String(d.state || d.status || "idle"),
-          queueLength: Math.max(0, Number(d.queue_length ?? d.queueLength ?? 0)),
-          activeOrderId: d.active_order_id || d.activeOrderId || null,
-          cooldownUntilMs: tsToMillis(d.cooldown_until) || Number(d.cooldown_until_ms ?? d.cooldownUntilMs ?? 0),
-          estimatedWaitSec: Math.max(0, Number(d.estimated_wait_sec ?? d.estimatedWaitSec ?? 0)),
-          updatedAtMs: tsToMillis(d.updated_at) || Number(d.updated_at_ms || 0),
-        };
-      },
-
-      watchOrder(uid, orderId, onUpdate, onError) {
-        return onSnapshot(
-          doc(db, "users", uid, "orders", orderId),
-          (snap) => {
-            if (!snap.exists()) {
-              onUpdate(null);
-              return;
-            }
-            const d = snap.data();
-            onUpdate({
-              id: snap.id,
-              ...d,
-              created_at_ms: tsToMillis(d.created_at) || d.created_at_ms || 0,
-              updated_at_ms: tsToMillis(d.updated_at) || d.updated_at_ms || 0,
-            });
-          },
-          (err) => {
-            if (typeof onError === "function") onError(err);
-          }
-        );
-      },
-
-      async lockDraftForRetry(uid, orderId, idempotencyKey) {
-        const userRef = doc(db, "users", uid);
-        const orderRef = doc(db, "users", uid, "orders", orderId);
-        const now = Date.now();
-        let effectiveKey = idempotencyKey;
-
-        await runTransaction(db, async (tx) => {
-          const userSnap = await tx.get(userRef);
-          if (!userSnap.exists()) throw new Error("USER_NOT_FOUND");
-          const userData = userSnap.data();
-
-          const orderSnap = await tx.get(orderRef);
-          if (!orderSnap.exists()) throw new Error("ORDER_NOT_FOUND");
-          const orderData = orderSnap.data();
-
-          if (orderData.status !== "pending_offline") {
-            throw new Error("ORDER_NOT_DRAFT");
-          }
-
-          if (userData.activeOrderId && userData.activeOrderId !== orderId) {
-            const activeSnap = await tx.get(doc(db, "users", uid, "orders", userData.activeOrderId));
-            if (
-              activeSnap.exists() &&
-              !TERMINAL_STATUSES.has(activeSnap.data().status) &&
-              activeSnap.data().status !== "pending_offline"
-            ) {
-              throw new Error("ACTIVE_ORDER_EXISTS");
-            }
-          }
-
-          if (Number(orderData.retry_lock_until_ms || 0) > now) {
-            throw new Error("RETRY_IN_PROGRESS");
-          }
-
-          effectiveKey = orderData.idempotency_key || idempotencyKey;
-          tx.update(orderRef, {
-            idempotency_key: effectiveKey,
-            retry_lock_until_ms: now + 30000,
-            updated_at: serverTimestamp(),
-          });
-        });
-
-        return { orderId, idempotencyKey: effectiveKey };
-      },
-
-      async releaseDraftRetryLock(uid, orderId) {
-        const orderRef = doc(db, "users", uid, "orders", orderId);
-        await runTransaction(db, async (tx) => {
-          const snap = await tx.get(orderRef);
-          if (!snap.exists()) return;
-          if (snap.data().status !== "pending_offline") return;
-          tx.update(orderRef, {
-            retry_lock_until_ms: 0,
-            updated_at: serverTimestamp(),
-          });
-        });
-      },
-
       async completeDispatchOrder(uid, orderData, explicitOrderId = null) {
-        const orderId = explicitOrderId || orderData.order_id || genOrderDocId();
+        const orderId = explicitOrderId || genOrderDocId();
         const userRef = doc(db, "users", uid);
         const orderRef = doc(db, "users", uid, "orders", orderId);
-        const topOrderRef = doc(db, "orders", orderId);
         const logRef = doc(db, "users", uid, "wallet_logs", genLogDocId());
         const itemCount = Number(orderData.item_count || (orderData.items || []).length || 0);
         const now = Date.now();
@@ -3121,31 +2900,9 @@ button, input, select {
         let savedOrder = null;
 
         await runTransaction(db, async (tx) => {
-          // All reads MUST happen before any writes in Firestore transactions.
           const userSnap = await tx.get(userRef);
           if (!userSnap.exists()) throw new Error("USER_NOT_FOUND");
           const userData = userSnap.data();
-
-          let existingOrder = null;
-          if (explicitOrderId) {
-            const existingSnap = await tx.get(orderRef);
-            if (!existingSnap.exists()) throw new Error("ORDER_NOT_FOUND");
-            existingOrder = existingSnap.data();
-            if (existingOrder.status !== "pending_offline") {
-              throw new Error("ORDER_NOT_DRAFT");
-            }
-          }
-
-          if (userData.activeOrderId && userData.activeOrderId !== orderId) {
-            const activeSnap = await tx.get(doc(db, "users", uid, "orders", userData.activeOrderId));
-            if (
-              activeSnap.exists() &&
-              !TERMINAL_STATUSES.has(activeSnap.data().status) &&
-              activeSnap.data().status !== "pending_offline"
-            ) {
-              throw new Error("ACTIVE_ORDER_EXISTS");
-            }
-          }
 
           const currentBalance = Math.max(0, Math.floor(Number(userData.itemBalance || 0)));
           const existingPass = normalizeTimedPass(userData.timedPass);
@@ -3175,44 +2932,35 @@ button, input, select {
             nextBalance = currentBalance - itemCount;
           }
 
-          const nextStatus = orderData.status || "queued";
-          const nextActiveOrderId = TERMINAL_STATUSES.has(nextStatus) ? null : orderId;
-
           savedOrder = {
             ...orderData,
             order_id: orderId,
             uid,
-            idempotency_key: orderData.idempotency_key || existingOrder?.idempotency_key || genUid(),
             payment_mode: paymentMode,
             item_count: itemCount,
             balance_after: paymentMode === "credits" ? nextBalance : currentBalance,
-            status: nextStatus,
-            retry_lock_until_ms: 0,
             updated_at: serverTimestamp(),
-            updated_at_ms: now,
-            ...(existingOrder
-              ? { created_at_ms: existingOrder.created_at_ms || tsToMillis(existingOrder.created_at) || now }
-              : { created_at: serverTimestamp(), created_at_ms: now }),
+            ...(explicitOrderId ? {} : { created_at: serverTimestamp(), created_at_ms: now }),
           };
 
           const userPatch = {
             itemBalance: nextBalance,
             timedPass: nextPass,
-            activeOrderId: nextActiveOrderId,
             player_name: orderData.player_name || userData.player_name || "",
             island_name: orderData.island_name || userData.island_name || "",
-            total_orders: increment(1),
             last_order_at: serverTimestamp(),
             updated_at: serverTimestamp(),
           };
+          if (!explicitOrderId) {
+            userPatch.total_orders = increment(1);
+          }
 
           tx.update(userRef, userPatch);
-          tx.set(orderRef, savedOrder, { merge: true });
-          tx.set(topOrderRef, {
-            ...savedOrder,
-            created_at: existingOrder?.created_at || serverTimestamp(),
-            created_at_ms: savedOrder.created_at_ms || now,
-          }, { merge: true });
+          if (explicitOrderId) {
+            tx.set(orderRef, savedOrder, { merge: true });
+          } else {
+            tx.set(orderRef, savedOrder);
+          }
 
           tx.set(logRef, {
             kind: paymentMode === "pass" ? "dispatch_pass" : "dispatch_credits",
@@ -3227,27 +2975,31 @@ button, input, select {
           updatedUser = publicUser(uid, {
             ...userData,
             ...userPatch,
-            total_orders: Number(userData.total_orders || 0) + 1,
+            total_orders: Number(userData.total_orders || 0) + (explicitOrderId ? 0 : 1),
           });
         });
+
+        // Mirror copy to top-level orders collection for operator console
+        try {
+          await setDoc(doc(db, "orders", orderId), {
+            ...savedOrder,
+            created_at: serverTimestamp(),
+            created_at_ms: savedOrder.created_at_ms || now,
+          }, { merge: true });
+        } catch {}
 
         return { user: updatedUser, order: { ...savedOrder, id: orderId } };
       },
 
       async saveDraftOrder(uid, orderData) {
         const orderId = genOrderDocId();
-        const now = Date.now();
         const payload = {
           ...orderData,
           order_id: orderId,
           uid,
-          idempotency_key: orderData.idempotency_key || genUid(),
           status: "pending_offline",
-          retry_lock_until_ms: 0,
           created_at: serverTimestamp(),
-          created_at_ms: now,
-          updated_at: serverTimestamp(),
-          updated_at_ms: now,
+          created_at_ms: Date.now(),
         };
         await setDoc(doc(db, "users", uid, "orders", orderId), payload);
         return { ...payload, id: orderId };
@@ -3259,7 +3011,6 @@ button, input, select {
           id: d.id,
           ...d.data(),
           created_at_ms: tsToMillis(d.data().created_at) || d.data().created_at_ms || 0,
-          updated_at_ms: tsToMillis(d.data().updated_at) || d.data().updated_at_ms || 0,
         }));
         rows.sort((a, b) => b.created_at_ms - a.created_at_ms);
         return rows;
@@ -3282,6 +3033,7 @@ button, input, select {
 
   <!-- Main Storefront Application -->
   <script>
+    const DEFAULT_API_BASE_URL = "http://localhost:8000";
     const ITEMS_DATA_URL =
       "https://raw.githubusercontent.com/Norviah/animal-crossing/refs/heads/master/json/combined/Items.min.json";
     const LEAF_FALLBACK_URL = "https://acnhcdn.com/latest/MenuIcon/Leaf.png";
@@ -3289,124 +3041,20 @@ button, input, select {
     const MAX_POCKET = 40;
     const MIN_DISPATCH = 10;
     const PAGE_SIZE = 60;
-    const DIY_RECIPE_ITEM_ID = 0x16A2;
-    const QUEUE_POLL_MS = 15000;
     const LANG_STORAGE_KEY = "cm_lang_v3";
     const SESSION_KEY = "cm_session_v3";
-
-    const TERMINAL_STATUSES = new Set(["delivered", "cancelled", "failed", "no_show"]);
-    const ACTIVE_STATUSES = new Set(["queued", "processing", "preparing", "opening_gate", "dodo_ready", "picking_up", "cooldown"]);
-
-    // Sheets that cannot be dropped / traded on a treasure island.
-    const EXCLUDED_SHEETS = new Set([
-      "Fish",
-      "Insects",
-      "Sea Creatures",
-      "Fossils",
-      "Reactions",
-      "Achievements",
-      "Villagers",
-      "Construction",
-      "Message Cards",
-      "Special NPCs",
-      "Seasons and Events",
-      "Paradise Planning",
-      "Dummy",
-      "System",
-    ]);
-
-    // Strict allowlist for Items.min.json "Other" entries (NMT, Bells, crafting materials, etc.).
-    const ALLOWED_OTHER_TAGS = new Set([
-      "craft material",
-      "material",
-      "currency",
-      "bell",
-      "ticket",
-      "shell",
-      "fruit",
-      "mushroom",
-      "star",
-      "zodiac",
-      "flower",
-      "seed",
-      "plant",
-      "bush",
-      "sapling",
-      "tree",
-      "turnip",
-      "candy",
-      "wrapping",
-      "medicine",
-      "bait",
-      "pearl",
-      "feather",
-      "ornament",
-      "snow",
-      "egg",
-      "maple",
-      "cherry",
-      "bamboo",
-      "trash",
-      "weed",
-      "ingredient",
-      "food",
-      "dish",
-      "drink",
-      "crop",
-      "produce",
-      "present",
-      "message",
-      "customization",
-      "etc",
-    ]);
-
-    const ALLOWED_OTHER_NAMES = new Set([
-      "nook miles ticket",
-      "bell voucher",
-      "tailors ticket",
-      "sahara ticket",
-      "customize kit",
-      "customization kit",
-      "gold nugget",
-      "iron nugget",
-      "rusted part",
-      "fish bait",
-      "medicine",
-      "pearl",
-    ]);
-
-    const EXCLUDED_TAG_TERMS = [
-      "fish",
-      "insect",
-      "bug",
-      "sea creature",
-      "fossil",
-      "reaction",
-      "achievement",
-      "construction",
-      "bridge",
-      "incline",
-      "slope",
-      "dummy",
-      "system",
-      "unused",
-      "house",
-      "door",
-      "roof",
-      "mailbox",
-      "siding",
-    ];
+    const API_URL_STORAGE_KEY = "cm_order_api_url";
 
     const I18N = {
       zh: {
-        appTitle: "动森便利店",
+        appTitle: "動森便利店",
         navStore: "商城",
         navPurchases: "訂單",
         navAccount: "錢包與帳號",
         loading: "載入圖鑑中...",
         loadError: "圖鑑載入失敗",
         retry: "重試",
-        searchPlaceholder: "搜尋 中文 / 英文 / 日文 / 0xHEX / ID:款式",
+        searchPlaceholder: "搜尋 中文 / 英文 / 日文 / 0xHEX",
         showingCount: "顯示 {shown} / {total} 件",
         loadMore: "載入更多（剩餘 {left} 件）",
         noResults: "找不到符合的物品",
@@ -3439,38 +3087,21 @@ button, input, select {
         pocketFull: "背包已滿（40/40）",
         nothingToFill: "請先加入至少 1 件物品",
         filledToast: "已填滿 {n} 格：{name}",
-        copiedHex: "已複製 {n} 筆代碼",
-        noHexToCopy: "背包內沒有代碼",
+        copiedHex: "已複製 {n} 筆 Hex",
+        noHexToCopy: "背包內沒有 Hex",
         clearedToast: "已清空背包",
         errMissingPlayer: "請填寫遊戲暱稱與島嶼名稱",
-        errActiveOrderExists: "您目前已有進行中的訂單，請等待完成或取消後再派送。",
-        errEndpointNotConfigured: "管理員尚未設定派送伺服器端點（config/orderbot）。",
-        errRetryInProgress: "此草稿正在重送中，請稍候。",
-        errOrderNotDraft: "此訂單已被處理或不再是草稿狀態。",
-        endpointUnreachable: "目前無法連線至派送伺服器",
         statusSuccessTitle: "已加入派送佇列",
-        statusDeliveredTitle: "訂單已完成交付",
-        statusCancelledTitle: "訂單已結束",
         statusQueue: "順位 #{v}",
         statusDodoLabel: "機場密碼 (Dodo Code)",
         statusCopyDodo: "複製密碼",
         copiedDodo: "已複製：{code}",
         statusOfflineTitle: "派送伺服器離線（未扣除額度）",
-        statusOfflineBody: "無法連線至派送伺服器，可先存為草稿後再重送。",
-        statusTimeoutTitle: "連線逾時（請勿重複下單）",
-        statusTimeoutBody: "派送伺服器可能已接收請求。請先至「訂單」確認，或保留相同識別碼重試／儲存草稿。",
-        statusBotAcceptedSyncWarn: "訂單 {id} 已由機器人受理排隊，但帳號畫面同步失敗。請勿重複送出，稍後點選重新整理。",
+        statusOfflineBody: "無法連線至 {url}，可先存為草稿後再重送。",
         saveDraftBtn: "儲存草稿",
         draftSavedToast: "已儲存草稿",
         statusErrorTitle: "派送失敗",
         statusInvalidCode: "請求被拒絕",
-        warningRestoredTitle: "還原背包時略過 {n} 件無法辨識或不可派送的物品：",
-        warningReorderedTitle: "重新載入訂單時有 {n} 件物品無法匹配或需注意：",
-        warningRejectedTitle: "後端拒絕了以下無法辨識或不可派送的物品：",
-        queueTitle: "島嶼佇列",
-        queueIdle: "目前空閒，可立即派送",
-        queueWaiting: "等待中訂單數 · 預估約 {m} 分鐘",
-        queueCooldown: "清場冷卻中 · 約 {s} 秒後開放下一單",
         redeemTitle: "兌換卡密 (Redeem Code)",
         redeemBtn: "兌換",
         redeeming: "兌換中...",
@@ -3485,55 +3116,16 @@ button, input, select {
         passActiveLabel: "{label} 限時卡生效中 · 剩餘 {t}",
         purchasesTitle: "訂單紀錄",
         refreshBtn: "重新整理",
-        kpiTotalOrders: "已派送訂單",
+        kpiTotalOrders: "總訂單",
         kpiTotalItems: "累計派送件數",
         kpiPending: "待重送草稿",
-        orderFilters: {
-          all: "全部",
-          active: "進行中",
-          delivered: "已完成",
-          cancelled: "已取消",
-          failed: "失敗",
-          no_show: "未登島",
-          pending_offline: "草稿",
-        },
-        statusLabels: {
-          queued: "排隊中",
-          processing: "處理中",
-          preparing: "準備物品中",
-          opening_gate: "開門中",
-          dodo_ready: "密碼就緒",
-          picking_up: "登島領取中",
-          cooldown: "清場冷卻",
-          delivered: "已完成",
-          cancelled: "已取消",
-          failed: "派送失敗",
-          no_show: "未登島逾時",
-          pending_offline: "草稿",
-        },
-        liveStatusMessages: {
-          queued: "已進入單機 FIFO 佇列，等待輪到您的回合。",
-          processing: "機器人已接單，正在驗證與編譯物品。",
-          preparing: "正在整理與放置您的物品...",
-          opening_gate: "正在開啟機場並取得 Dodo 密碼...",
-          dodo_ready: "機場已開啟！請盡快使用下方密碼登島領取。",
-          picking_up: "偵測到訪客登島，請領取所有物品後由機場離場。",
-          cooldown: "訪客已離開，正在清理場地與冷卻中...",
-          delivered: "交易已完成！感謝使用动森便利店。",
-          cancelled: "訂單已取消。",
-          failed: "派送發生錯誤。",
-          no_show: "超過登島等待時間，訂單已結束。",
-        },
-        orderCompleteToast: "訂單 {id} 已完成交付！",
-        orderFailedRefundToast: "訂單 {id} 已結束（{st}），若已扣款將自動退回額度。",
-        orderRefundedNote: "額度已退回（+{n} 件）",
-        orderErrorNote: "原因：{msg}",
+        orderFilters: { all: "全部", queued: "排隊中", delivered: "已完成", pending_offline: "草稿" },
+        statusLabels: { queued: "排隊中", delivered: "已完成", pending_offline: "草稿" },
         noOrdersYet: "尚無訂單紀錄",
         goStoreBtn: "前往商城",
         reorderBtn: "重填至背包",
         retrySendBtn: "重新派送",
         reorderedToast: "已載入 {n} 件至背包",
-        reorderedWarnToast: "已載入 {n} 件至背包（{w} 件無法匹配）",
         accountTitle: "帳號與錢包",
         profileCardTitle: "玩家資料",
         saveProfileBtn: "儲存資料",
@@ -3551,8 +3143,14 @@ button, input, select {
           redeem_pass: "兌換限時卡",
           dispatch_credits: "派送扣款",
           dispatch_pass: "限時卡派送",
-          refund_credits: "訂單退額",
         },
+        botServerTitle: "派送伺服器網址",
+        saveUrlBtn: "儲存",
+        testConnBtn: "測試連線",
+        resetUrlBtn: "重設",
+        urlSavedToast: "已更新：{url}",
+        connOk: "連線成功：{url}",
+        connFail: "無法連線：{url}",
         tabLogin: "登入",
         tabSignup: "註冊",
         loginIdLabel: "帳號或信箱",
@@ -3610,7 +3208,7 @@ button, input, select {
         loading: "Loading catalog...",
         loadError: "Failed to load catalog",
         retry: "Retry",
-        searchPlaceholder: "Search EN / 中文 / 日本語 / 0xHEX / ID:var",
+        searchPlaceholder: "Search EN / 中文 / 日本語 / 0xHEX",
         showingCount: "Showing {shown} of {total}",
         loadMore: "Load More ({left} left)",
         noResults: "No matching items",
@@ -3643,38 +3241,21 @@ button, input, select {
         pocketFull: "Pocket is full (40/40)",
         nothingToFill: "Add at least 1 item first",
         filledToast: "Filled {n} slots: {name}",
-        copiedHex: "Copied {n} item codes",
-        noHexToCopy: "No item codes in pocket",
+        copiedHex: "Copied {n} hex codes",
+        noHexToCopy: "No hex codes in pocket",
         clearedToast: "Pocket cleared",
         errMissingPlayer: "Enter both In-Game Name and Island Name",
-        errActiveOrderExists: "You already have an active order in progress. Wait for it to finish before ordering again.",
-        errEndpointNotConfigured: "Orderbot endpoint is not configured by the admin (config/orderbot).",
-        errRetryInProgress: "This draft is already being retried. Please wait a moment.",
-        errOrderNotDraft: "This order has already been submitted or is no longer a draft.",
-        endpointUnreachable: "Cannot reach Orderbot server",
         statusSuccessTitle: "Flight Queued",
-        statusDeliveredTitle: "Order Delivered",
-        statusCancelledTitle: "Order Closed",
         statusQueue: "Queue #{v}",
         statusDodoLabel: "Dodo Code",
         statusCopyDodo: "Copy Code",
         copiedDodo: "Copied: {code}",
         statusOfflineTitle: "Orderbot Offline (No credits deducted)",
-        statusOfflineBody: "Cannot reach the Orderbot server right now. Save as draft and retry later.",
-        statusTimeoutTitle: "Request Timed Out (Do not double-submit)",
-        statusTimeoutBody: "The Orderbot may have accepted this request. Check Orders first, or retry safely using the same idempotency key / save draft.",
-        statusBotAcceptedSyncWarn: "Order {id} was accepted by the bot, but syncing your view failed. Do NOT resubmit — hit Refresh shortly.",
+        statusOfflineBody: "Cannot reach {url}. Save as draft and retry later.",
         saveDraftBtn: "Save Draft",
         draftSavedToast: "Saved as draft",
         statusErrorTitle: "Dispatch Failed",
         statusInvalidCode: "Request rejected",
-        warningRestoredTitle: "Skipped {n} unmatched or undeliverable item(s) while restoring pocket:",
-        warningReorderedTitle: "{n} item(s) could not be cleanly matched during reorder:",
-        warningRejectedTitle: "Backend rejected these unmatched or undeliverable item(s):",
-        queueTitle: "Island Queue",
-        queueIdle: "Ready for immediate dispatch",
-        queueWaiting: "Orders waiting · ~{m} min est.",
-        queueCooldown: "Gate cooldown · next flight in ~{s}s",
         redeemTitle: "Redeem Code (兌換卡密)",
         redeemBtn: "Redeem",
         redeeming: "Redeeming...",
@@ -3689,55 +3270,16 @@ button, input, select {
         passActiveLabel: "{label} Pass active · {t} left",
         purchasesTitle: "Orders",
         refreshBtn: "Refresh",
-        kpiTotalOrders: "Orders Dispatched",
+        kpiTotalOrders: "Total Orders",
         kpiTotalItems: "Items Dispatched",
         kpiPending: "Saved Drafts",
-        orderFilters: {
-          all: "All",
-          active: "Active",
-          delivered: "Delivered",
-          cancelled: "Cancelled",
-          failed: "Failed",
-          no_show: "No-Show",
-          pending_offline: "Drafts",
-        },
-        statusLabels: {
-          queued: "Queued",
-          processing: "Processing",
-          preparing: "Preparing",
-          opening_gate: "Opening Gate",
-          dodo_ready: "Dodo Ready",
-          picking_up: "Picking Up",
-          cooldown: "Cooldown",
-          delivered: "Delivered",
-          cancelled: "Cancelled",
-          failed: "Failed",
-          no_show: "No-Show",
-          pending_offline: "Draft",
-        },
-        liveStatusMessages: {
-          queued: "Waiting in the single-Switch FIFO queue.",
-          processing: "Bot accepted your order and is compiling items.",
-          preparing: "Spawning your items on the island...",
-          opening_gate: "Opening the airport gate and fetching a Dodo code...",
-          dodo_ready: "Gate is open! Fly in now with the Dodo code below.",
-          picking_up: "Visitor detected — grab your items and leave via the airport.",
-          cooldown: "Clearing leftovers and resetting the gate before the next order...",
-          delivered: "Flight complete! Enjoy your items.",
-          cancelled: "Order was cancelled.",
-          failed: "Order failed on the bot.",
-          no_show: "Fly-in timer expired before arrival.",
-        },
-        orderCompleteToast: "Order {id} delivered!",
-        orderFailedRefundToast: "Order {id} closed ({st}). Credits refund automatically if deducted.",
-        orderRefundedNote: "Credits refunded (+{n} items)",
-        orderErrorNote: "Reason: {msg}",
+        orderFilters: { all: "All", queued: "Queued", delivered: "Delivered", pending_offline: "Drafts" },
+        statusLabels: { queued: "Queued", delivered: "Delivered", pending_offline: "Draft" },
         noOrdersYet: "No orders yet",
         goStoreBtn: "Browse Store",
         reorderBtn: "Load to Pocket",
         retrySendBtn: "Retry Dispatch",
         reorderedToast: "Loaded {n} items to pocket",
-        reorderedWarnToast: "Loaded {n} items ({w} unmatched/skipped)",
         accountTitle: "Account & Wallet",
         profileCardTitle: "Profile",
         saveProfileBtn: "Save Profile",
@@ -3755,8 +3297,14 @@ button, input, select {
           redeem_pass: "Pass redeemed",
           dispatch_credits: "Order dispatch",
           dispatch_pass: "Pass flight",
-          refund_credits: "Order refund",
         },
+        botServerTitle: "Orderbot Endpoint",
+        saveUrlBtn: "Save",
+        testConnBtn: "Test",
+        resetUrlBtn: "Reset",
+        urlSavedToast: "Saved: {url}",
+        connOk: "Online: {url}",
+        connFail: "Unreachable: {url}",
         tabLogin: "Log In",
         tabSignup: "Sign Up",
         loginIdLabel: "Username or Email",
@@ -3814,7 +3362,7 @@ button, input, select {
         loading: "カタログ読込中...",
         loadError: "読込失敗",
         retry: "再試行",
-        searchPlaceholder: "日本語 / EN / 中文 / 0xHEX / ID:番号",
+        searchPlaceholder: "日本語 / EN / 中文 / 0xHEX",
         showingCount: "{total} 件中 {shown} 件",
         loadMore: "もっと見る（残り {left} 件）",
         noResults: "一致するアイテムがありません",
@@ -3847,38 +3395,21 @@ button, input, select {
         pocketFull: "ポケットが満杯です（40/40）",
         nothingToFill: "先に1つ追加してください",
         filledToast: "{n} 枠埋めました：{name}",
-        copiedHex: "{n} 件のコードをコピー",
-        noHexToCopy: "コードがありません",
+        copiedHex: "{n} 件の Hex をコピー",
+        noHexToCopy: "Hex がありません",
         clearedToast: "ポケットを空にしました",
         errMissingPlayer: "プレイヤー名と島の名前を入力してください",
-        errActiveOrderExists: "進行中の注文があります。完了後に再注文してください。",
-        errEndpointNotConfigured: "管理者が配達サーバーURL（config/orderbot）を設定していません。",
-        errRetryInProgress: "再送信処理中です。しばらくお待ちください。",
-        errOrderNotDraft: "この注文は既に処理済みです。",
-        endpointUnreachable: "配達サーバーに接続できません",
         statusSuccessTitle: "キューに追加しました",
-        statusDeliveredTitle: "配達完了",
-        statusCancelledTitle: "注文終了",
         statusQueue: "待機 #{v}",
         statusDodoLabel: "飛行場パスワード",
         statusCopyDodo: "コピー",
         copiedDodo: "コピー：{code}",
         statusOfflineTitle: "サーバー未接続（残高は消費されていません）",
-        statusOfflineBody: "現在サーバーに接続できません。下書き保存してください。",
-        statusTimeoutTitle: "応答タイムアウト（重複送信しないでください）",
-        statusTimeoutBody: "受付済みの可能性があります。注文履歴を確認するか、下書き保存してください。",
-        statusBotAcceptedSyncWarn: "注文 {id} は受付されましたが画面同期に失敗しました。再送信せず更新を押してください。",
+        statusOfflineBody: "{url} に接続できません。下書き保存してください。",
         saveDraftBtn: "下書き保存",
         draftSavedToast: "下書き保存しました",
         statusErrorTitle: "送信エラー",
         statusInvalidCode: "リクエスト拒否",
-        warningRestoredTitle: "ポケット復元時に {n} 件をスキップしました：",
-        warningReorderedTitle: "再読込時に {n} 件が一致しませんでした：",
-        warningRejectedTitle: "以下のアイテムはサーバーで拒否されました：",
-        queueTitle: "島の待機列",
-        queueIdle: "空きあり・すぐ配達可能",
-        queueWaiting: "待機中の注文 · 目安 約{m}分",
-        queueCooldown: "クールダウン中 · 約{s}秒後に次を案内",
         redeemTitle: "コード引換 (兌換卡密)",
         redeemBtn: "引換",
         redeeming: "処理中...",
@@ -3893,55 +3424,16 @@ button, input, select {
         passActiveLabel: "{label} パス有効 · 残り {t}",
         purchasesTitle: "注文履歴",
         refreshBtn: "更新",
-        kpiTotalOrders: "送信済み注文",
+        kpiTotalOrders: "総注文数",
         kpiTotalItems: "累計発送数",
         kpiPending: "下書き",
-        orderFilters: {
-          all: "すべて",
-          active: "進行中",
-          delivered: "完了",
-          cancelled: "キャンセル",
-          failed: "失敗",
-          no_show: "未到着",
-          pending_offline: "下書き",
-        },
-        statusLabels: {
-          queued: "待機中",
-          processing: "処理中",
-          preparing: "準備中",
-          opening_gate: "開門中",
-          dodo_ready: "パスワード発行",
-          picking_up: "受取中",
-          cooldown: "クールダウン",
-          delivered: "完了",
-          cancelled: "キャンセル",
-          failed: "失敗",
-          no_show: "未到着終了",
-          pending_offline: "下書き",
-        },
-        liveStatusMessages: {
-          queued: "FIFO キューで順番待ち中です。",
-          processing: "アイテムを検証・変換しています。",
-          preparing: "島にアイテムを配置しています...",
-          opening_gate: "ゲートを開いてパスワードを取得中...",
-          dodo_ready: "開門しました！下のパスワードでお越しください。",
-          picking_up: "到着を確認しました。回収後に空港から帰島してください。",
-          cooldown: "次の方のために島を整理しています...",
-          delivered: "配達が完了しました！",
-          cancelled: "注文はキャンセルされました。",
-          failed: "配達中にエラーが発生しました。",
-          no_show: "制限時間内に到着しませんでした。",
-        },
-        orderCompleteToast: "注文 {id} が完了しました！",
-        orderFailedRefundToast: "注文 {id} は終了しました（{st}）。減算済み残高は自動返還されます。",
-        orderRefundedNote: "残高返還済み（+{n} 個）",
-        orderErrorNote: "理由：{msg}",
+        orderFilters: { all: "すべて", queued: "待機中", delivered: "完了", pending_offline: "下書き" },
+        statusLabels: { queued: "待機中", delivered: "完了", pending_offline: "下書き" },
         noOrdersYet: "注文履歴はありません",
         goStoreBtn: "ストアへ",
         reorderBtn: "ポケットへ復元",
         retrySendBtn: "再送信",
         reorderedToast: "{n} 個を復元しました",
-        reorderedWarnToast: "{n} 個復元（{w} 件スキップ）",
         accountTitle: "アカウントとウォレット",
         profileCardTitle: "プロフィール",
         saveProfileBtn: "保存",
@@ -3959,8 +3451,14 @@ button, input, select {
           redeem_pass: "パス引換",
           dispatch_credits: "注文消費",
           dispatch_pass: "パス利用",
-          refund_credits: "注文返還",
         },
+        botServerTitle: "配達サーバーURL",
+        saveUrlBtn: "保存",
+        testConnBtn: "テスト",
+        resetUrlBtn: "初期化",
+        urlSavedToast: "保存：{url}",
+        connOk: "接続OK：{url}",
+        connFail: "接続不可：{url}",
         tabLogin: "ログイン",
         tabSignup: "新規登録",
         loginIdLabel: "ユーザー名またはメール",
@@ -4056,8 +3554,7 @@ button, input, select {
       user: null,
       authTab: "login",
       allItems: [],
-      itemKeyLookup: new Map(),      // Primary key: `${internalId}:${variantIdx}`
-      legacyHexCandidates: new Map(), // Backward-compat map for bare `0xXXXX`
+      hexLookup: new Map(),
       filteredItems: [],
       shownCount: PAGE_SIZE,
       activeCategory: "All",
@@ -4070,13 +3567,6 @@ button, input, select {
       lastBouncedSlot: -1,
       isLoadingDb: true,
       dbLoadError: null,
-      dbReadyPromise: null,
-      orderbotConfig: { apiUrl: null, enabled: true, loaded: false },
-      queueStatus: null,
-      queuePollTimer: null,
-      activeOrderUnsub: null,
-      watchedOrderId: null,
-      pendingSubmit: null, // { fingerprint, idempotencyKey }
       orders: [],
       walletLogs: [],
       orderFilter: "all",
@@ -4136,31 +3626,12 @@ button, input, select {
       return `${h}:${pad(m)}:${pad(s)}`;
     }
 
-    function genIdempotencyKey() {
-      if (window.crypto?.randomUUID) return window.crypto.randomUUID();
-      return "idem_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 14);
-    }
-
     function getOrderApiBase() {
-      if (!state.orderbotConfig?.enabled) return "";
-      return state.orderbotConfig?.apiUrl || "";
-    }
-
-    async function loadOrderbotConfig(force = false) {
-      if (state.orderbotConfig.loaded && !force) return state.orderbotConfig;
       try {
-        const dbApi = await waitForNookDB();
-        const cfg = await dbApi.getOrderbotConfig();
-        state.orderbotConfig = cfg
-          ? { apiUrl: cfg.apiUrl, enabled: cfg.enabled, loaded: true }
-          : { apiUrl: null, enabled: false, loaded: true };
-      } catch (err) {
-        console.warn("Failed to load config/orderbot:", err);
-        if (!state.orderbotConfig.loaded) {
-          state.orderbotConfig = { apiUrl: null, enabled: false, loaded: false };
-        }
-      }
-      return state.orderbotConfig;
+        const saved = localStorage.getItem(API_URL_STORAGE_KEY);
+        if (saved && saved.trim()) return saved.trim().replace(/\/$/, "");
+      } catch {}
+      return DEFAULT_API_BASE_URL;
     }
 
     function waitForNookDB() {
@@ -4175,24 +3646,7 @@ button, input, select {
       el.textContent = msg;
       el.classList.add("show");
       clearTimeout(state.toastTimer);
-      state.toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
-    }
-
-    function showItemWarningBanner(title, itemsList) {
-      const banner = $("item-warning-banner");
-      if (!itemsList || itemsList.length === 0) {
-        banner.classList.remove("visible");
-        return;
-      }
-      $("item-warning-title").textContent = title;
-      const preview = itemsList.slice(0, 12).join(", ");
-      const extra = itemsList.length > 12 ? ` (+${itemsList.length - 12} more)` : "";
-      $("item-warning-items").textContent = preview + extra;
-      banner.classList.add("visible");
-    }
-
-    function hideItemWarningBanner() {
-      $("item-warning-banner").classList.remove("visible");
+      state.toastTimer = setTimeout(() => el.classList.remove("show"), 2200);
     }
 
     async function copyToClipboard(text) {
@@ -4234,221 +3688,12 @@ button, input, select {
       if (msg === "CODE_NOT_FOUND") return t("errCodeNotFound");
       if (msg === "CODE_ALREADY_USED") return t("errCodeUsed");
       if (msg === "CODE_INVALID_REWARD") return t("errCodeInvalid");
-      if (msg === "ACTIVE_ORDER_EXISTS") return t("errActiveOrderExists");
-      if (msg === "RETRY_IN_PROGRESS") return t("errRetryInProgress");
-      if (msg === "ORDER_NOT_DRAFT") return t("errOrderNotDraft");
       if (msg === "MIN_10_REQUIRED") return t("ruleMin10", { x: getPocketCount() });
       if (msg === "EXACT_REMAINDER_REQUIRED") {
         return t("ruleExactRemainder", { b: state.user?.itemBalance || 0 });
       }
       if (msg === "INSUFFICIENT_BALANCE") return t("ruleNoBalance");
       return t("errFirestore", { msg: msg || code || "Unknown" });
-    }
-
-    // =========================================================================
-    // QUEUE STATUS (THROTTLED, NO EXTRA ONSNAPSHOT)
-    // =========================================================================
-    function renderQueueWaitBoxes() {
-      const qs = state.queueStatus;
-      const now = Date.now();
-      const cooldownLeftSec =
-        qs?.cooldownUntilMs && qs.cooldownUntilMs > now
-          ? Math.ceil((qs.cooldownUntilMs - now) / 1000)
-          : 0;
-      const qLen = Math.max(0, Number(qs?.queueLength || 0));
-      const isCooldown = qs?.state === "cooldown" || (cooldownLeftSec > 0 && qLen === 0);
-
-      let cls = "queue-wait-box idle";
-      let countText = "0";
-      let subText = t("queueIdle");
-
-      if (isCooldown) {
-        cls = "queue-wait-box cooldown";
-        countText = `${cooldownLeftSec || 30}s`;
-        subText = t("queueCooldown", { s: cooldownLeftSec || 30 });
-      } else if (qLen > 0 || (qs?.state && qs.state !== "idle")) {
-        cls = "queue-wait-box";
-        const displayCount = qLen > 0 ? qLen : 1;
-        countText = String(displayCount);
-        const estMin = Math.max(1, Math.ceil((qs?.estimatedWaitSec || displayCount * 150) / 60));
-        subText = t("queueWaiting", { m: estMin });
-      }
-
-      const targets = [
-        { box: "queue-wait-box", label: "queue-wait-label", sub: "queue-wait-sub", count: "queue-wait-count" },
-        { box: "orders-queue-wait-box", label: "orders-queue-wait-label", sub: "orders-queue-wait-sub", count: "orders-queue-wait-count" },
-      ];
-      for (const tg of targets) {
-        const boxEl = $(tg.box);
-        if (!boxEl) continue;
-        boxEl.className = cls;
-        $(tg.label).textContent = t("queueTitle");
-        $(tg.sub).textContent = subText;
-        $(tg.count).textContent = countText;
-      }
-    }
-
-    async function refreshQueueStatus(force = false) {
-      if (!force && document.visibilityState !== "visible") return;
-      const base = getOrderApiBase();
-      if (base) {
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 5000);
-        try {
-          const res = await fetch(`${base}/api/queue/status`, { signal: ctrl.signal });
-          if (res.ok) {
-            const d = await res.json();
-            state.queueStatus = {
-              state: String(d.state || d.status || "idle"),
-              queueLength: Math.max(0, Number(d.queue_length ?? d.queueLength ?? 0)),
-              activeOrderId: d.active_order_id || d.activeOrderId || null,
-              cooldownUntilMs: Number(d.cooldown_until_ms ?? d.cooldownUntilMs ?? 0) ||
-                (d.cooldown_remaining_sec ? Date.now() + Number(d.cooldown_remaining_sec) * 1000 : 0),
-              estimatedWaitSec: Math.max(0, Number(d.estimated_wait_sec ?? d.estimatedWaitSec ?? 0)),
-            };
-            renderQueueWaitBoxes();
-            return;
-          }
-        } catch {
-          // Fall through to throttled Firestore doc read.
-        } finally {
-          clearTimeout(timer);
-        }
-      }
-
-      try {
-        const dbApi = await waitForNookDB();
-        const qs = await dbApi.getQueueStatus();
-        if (qs) {
-          state.queueStatus = qs;
-          renderQueueWaitBoxes();
-        }
-      } catch {}
-    }
-
-    function ensureQueuePollLoop() {
-      if (state.queuePollTimer) clearInterval(state.queuePollTimer);
-      renderQueueWaitBoxes();
-      state.queuePollTimer = setInterval(() => {
-        if (!state.user) return;
-        refreshQueueStatus(false);
-      }, QUEUE_POLL_MS);
-    }
-
-    // =========================================================================
-    // SINGLE ACTIVE-ORDER ONSNAPSHOT LISTENER
-    // =========================================================================
-    function detachActiveOrderListener() {
-      if (typeof state.activeOrderUnsub === "function") {
-        try { state.activeOrderUnsub(); } catch {}
-      }
-      state.activeOrderUnsub = null;
-      state.watchedOrderId = null;
-    }
-
-    function upsertOrderInState(orderObj) {
-      if (!orderObj) return;
-      const oid = orderObj.order_id || orderObj.id;
-      const idx = state.orders.findIndex((o) => (o.order_id || o.id) === oid);
-      if (idx >= 0) {
-        state.orders[idx] = { ...state.orders[idx], ...orderObj };
-      } else {
-        state.orders.unshift(orderObj);
-      }
-      state.orders.sort((a, b) => (b.created_at_ms || 0) - (a.created_at_ms || 0));
-      updateOrderBadge();
-      if (state.page === "purchases") renderOrdersPage();
-    }
-
-    function renderLiveOrderBanner(orderObj) {
-      if (!orderObj) return;
-      const st = String(orderObj.status || "queued");
-      const labels = t("statusLabels") || {};
-      const msgs = t("liveStatusMessages") || {};
-      const oid = orderObj.order_id || orderObj.id;
-      const qPos = orderObj.queue_position ?? orderObj.position ?? null;
-      const dodo = orderObj.dodo_code || orderObj.dodo || null;
-
-      let type = "info";
-      let title = labels[st] || st;
-      if (st === "delivered") {
-        type = "success";
-        title = t("statusDeliveredTitle");
-      } else if (st === "dodo_ready" || st === "picking_up") {
-        type = "success";
-      } else if (st === "cancelled" || st === "failed") {
-        type = "error";
-        title = t("statusCancelledTitle");
-      } else if (st === "no_show") {
-        type = "warn";
-        title = t("statusCancelledTitle");
-      }
-
-      const detailMsg = orderObj.status_message || orderObj.error_message || msgs[st] || "";
-      const refundMsg = orderObj.refunded_credits
-        ? ` · ${t("orderRefundedNote", { n: orderObj.refunded_credits })}`
-        : "";
-
-      renderOrderStatus({
-        type,
-        title: `${title} (${oid})`,
-        statusKey: st,
-        message: detailMsg + refundMsg,
-        queuePos: ACTIVE_STATUSES.has(st) ? qPos : null,
-        dodoCode: st === "dodo_ready" || st === "picking_up" ? dodo : null,
-      });
-    }
-
-    async function attachActiveOrderListener(orderId) {
-      if (!state.user?.uid || !orderId) {
-        detachActiveOrderListener();
-        return;
-      }
-      if (state.watchedOrderId === orderId && state.activeOrderUnsub) return;
-
-      detachActiveOrderListener();
-      const dbApi = await waitForNookDB();
-      const uid = state.user.uid;
-      state.watchedOrderId = orderId;
-
-      state.activeOrderUnsub = dbApi.watchOrder(
-        uid,
-        orderId,
-        async (order) => {
-          if (!order) {
-            detachActiveOrderListener();
-            return;
-          }
-          upsertOrderInState(order);
-          renderLiveOrderBanner(order);
-
-          if (TERMINAL_STATUSES.has(order.status)) {
-            detachActiveOrderListener();
-            const labels = t("statusLabels") || {};
-            if (order.status === "delivered") {
-              showToast(t("orderCompleteToast", { id: order.order_id || order.id }));
-            } else {
-              showToast(
-                t("orderFailedRefundToast", {
-                  id: order.order_id || order.id,
-                  st: labels[order.status] || order.status,
-                })
-              );
-            }
-            try {
-              const fresh = await dbApi.getUser(uid);
-              if (fresh) saveSession({ ...fresh, activeOrderId: null });
-            } catch {
-              if (state.user) saveSession({ ...state.user, activeOrderId: null });
-            }
-            if (state.page === "account") loadWalletLogs();
-            refreshQueueStatus(true);
-          }
-        },
-        (err) => {
-          console.warn("Active order listener error:", err);
-        }
-      );
     }
 
     // =========================================================================
@@ -4544,13 +3789,6 @@ button, input, select {
       };
     }
 
-    function updateOrderBadge() {
-      const dispatchedCount = state.orders.filter((o) => o.status !== "pending_offline").length;
-      $("nav-orders-badge").textContent = String(
-        state.orders.length > 0 ? dispatchedCount : state.user?.total_orders || 0
-      );
-    }
-
     function updateWalletAndCheckoutUI() {
       const topBadge = $("top-wallet-badge");
       const topText = $("top-wallet-text");
@@ -4569,6 +3807,7 @@ button, input, select {
       const pocketCount = getPocketCount();
       const ev = evaluateDispatch(pocketCount, state.user);
 
+      // Sticky top bar wallet badge
       topBadge.className = "wallet-badge visible";
       if (ev.pass.status === "active") {
         topBadge.classList.add("pass-active");
@@ -4581,6 +3820,7 @@ button, input, select {
         topText.textContent = t("walletBadgeItems", { n: ev.balance.toLocaleString() });
       }
 
+      // Account Wallet Hero
       balanceNum.textContent = ev.balance.toLocaleString();
       if (ev.pass.status === "active") {
         passChip.className = "pass-chip active";
@@ -4596,6 +3836,7 @@ button, input, select {
         passChip.textContent = t("passNone");
       }
 
+      // Checkout Summary right above Dispatch button
       summary.className = "summary-strip" + (ev.stripClass ? ` ${ev.stripClass}` : "");
       if (ev.pass.status === "active") {
         summary.textContent = t("summaryLinePassActive", {
@@ -4614,9 +3855,8 @@ button, input, select {
         });
       }
 
-      const activeBlock = Boolean(state.user.activeOrderId);
-      hintEl.textContent = activeBlock ? t("errActiveOrderExists") : ev.hint;
-      submitBtn.disabled = !ev.allowed || activeBlock;
+      hintEl.textContent = ev.hint;
+      submitBtn.disabled = !ev.allowed;
     }
 
     function ensureCountdownLoop() {
@@ -4627,14 +3867,11 @@ button, input, select {
         if (ps.status === "active" || (state.user.timedPass?.expiresAtMs && state.user.timedPass.expiresAtMs <= Date.now())) {
           updateWalletAndCheckoutUI();
         }
-        if (state.queueStatus?.cooldownUntilMs && state.queueStatus.cooldownUntilMs >= Date.now()) {
-          renderQueueWaitBoxes();
-        }
       }, 1000);
     }
 
     // =========================================================================
-    // ITEMS.MIN.JSON PARSING (STABLE ID:VARIANT KEYS + NHSE.CORE COMPILATION)
+    // ITEMS.MIN.JSON PARSING (EXACT INTERNAL ID, HEX, IMAGE, I18N)
     // =========================================================================
     function normalizeUrl(raw) {
       if (typeof raw !== "string") return "";
@@ -4645,81 +3882,26 @@ button, input, select {
       return "";
     }
 
-    function pickValidPositiveInt(...candidates) {
-      for (const raw of candidates) {
-        if (raw === null || raw === undefined || raw === "") continue;
-        const num = Number(raw);
-        if (Number.isFinite(num) && num > 0) return Math.floor(num);
-      }
-      return 0;
-    }
-
-    function padHex4(n) {
-      return (Math.max(0, Math.floor(Number(n) || 0)) & 0xffff)
-        .toString(16)
-        .toUpperCase()
-        .padStart(4, "0");
-    }
-
     function formatHexId(id) {
-      return "0x" + padHex4(id);
+      return "0x" + Number(id).toString(16).toUpperCase().padStart(4, "0");
     }
 
-    function swapHex16(hex4) {
-      return hex4.slice(2, 4) + hex4.slice(0, 2);
-    }
-
-    // Little-endian 8-byte NHSE.Core.Item layout:
-    // [ItemId LE 2B][SystemParam 1B=00][AdditionalParam 1B=00][Count/FreeParam LE 2B][UseCount LE 2B=0000]
-    function buildNhseRawHexLE(itemId, countParam = 0, useCount = 0) {
-      return `${swapHex16(padHex4(itemId))}0000${swapHex16(padHex4(countParam))}${swapHex16(padHex4(useCount))}`;
-    }
-
-    function isExcludedDummyOrCritter(name, tag) {
-      const nLow = String(name || "").toLowerCase();
-      const tLow = String(tag || "").toLowerCase();
-      if (/\(dummy\)|^dummy\b|^system\b|\bunused\b|\bplaceholder\b/.test(nLow)) return true;
-      for (const term of EXCLUDED_TAG_TERMS) {
-        if (tLow.includes(term)) return true;
-      }
-      return false;
-    }
-
-    function mapCategory(sourceSheet, tag, itemName = "") {
-      const s = String(sourceSheet || "").trim();
-      if (!s || EXCLUDED_SHEETS.has(s)) return null;
-      if (isExcludedDummyOrCritter(itemName, tag)) return null;
-
+    function mapCategory(sourceSheet, tag) {
+      const s = String(sourceSheet || "");
+      const tg = String(tag || "").toLowerCase();
       if (s === "Housewares") return "Housewares";
       if (s === "Miscellaneous") return "Miscellaneous";
       if (s === "Wall-mounted" || s === "Ceiling Decor") return "Wall-mounted";
       if (s === "Wallpaper" || s === "Floors" || s === "Rugs") return "Interior";
       if (s === "Tops" || s === "Bottoms" || s === "Dress-Up") return "Tops";
-      if (["Accessories", "Headwear", "Socks", "Shoes", "Bags", "Clothing Other"].includes(s)) {
-        return "Accessories";
-      }
-      if (["Tools/Goods", "Tools", "Umbrellas", "Fencing", "Wetsuits"].includes(s)) {
-        return "Tools";
-      }
+      if (["Accessories", "Headwear", "Socks", "Shoes", "Bags"].includes(s)) return "Accessories";
+      if (["Tools/Goods", "Tools", "Umbrellas", "Fencing", "Wetsuits"].includes(s)) return "Tools";
       if (s === "Recipes") return "Recipes";
       if (["Artwork", "Music", "Photos", "Posters", "Gyroids"].includes(s)) return "ArtMusic";
-      if (s === "Materials") return "Materials";
-
-      if (s === "Other") {
-        const tg = String(tag || "").trim().toLowerCase();
-        const nm = String(itemName || "").trim().toLowerCase();
-        if (ALLOWED_OTHER_NAMES.has(nm) || nm.includes("bells") || nm.includes("nook miles ticket")) {
-          return "Materials";
-        }
-        if (tg && ALLOWED_OTHER_TAGS.has(tg)) return "Materials";
-        for (const allow of ALLOWED_OTHER_TAGS) {
-          if (tg && allow !== "etc" && tg.includes(allow)) return "Materials";
-        }
-        return null;
+      if (tg.includes("material") || ["Other", "Materials", "Fossils", "Fish", "Insects", "Sea Creatures"].includes(s)) {
+        return "Materials";
       }
-
-      // Unrecognized sheets are excluded instead of dumped into Materials.
-      return null;
+      return "Materials";
     }
 
     function pickImage(item, variant) {
@@ -4756,123 +3938,67 @@ button, input, select {
         const item = rawData[i];
         if (!item || !item.name) continue;
 
+        const baseIdRaw = item.variants?.[0]?.internalId ?? item.internalId;
+        const baseIdNum = Number(baseIdRaw);
+        if (
+          baseIdRaw === null ||
+          baseIdRaw === undefined ||
+          baseIdRaw === "" ||
+          !Number.isFinite(baseIdNum) ||
+          baseIdNum <= 0
+        ) {
+          continue;
+        }
+
         const tr = item.translations || {};
         const en = String(item.name || tr.uSen || tr.USen || tr.eUen || "").trim();
-        const sourceSheet = String(item.sourceSheet || "").trim();
-        const category = mapCategory(sourceSheet, item.tag, en);
-        if (!category) continue;
-
-        // Fall back properly on "", null, undefined, or 0.
-        const baseIdNum = pickValidPositiveInt(item.variants?.[0]?.internalId, item.internalId);
-        if (baseIdNum <= 0) continue;
-
         const zh = String(tr.cNzh || tr.CNzh || tr.tWzh || tr.TWzh || "").trim();
         const zhTW = String(tr.tWzh || tr.TWzh || "").trim();
         const ja = String(tr.jPja || tr.JPja || "").trim();
-        const isRecipe = sourceSheet === "Recipes";
-        const craftedIdNum = pickValidPositiveInt(item.craftedItemInternalId);
+        const sourceSheet = String(item.sourceSheet || "");
+        const category = mapCategory(sourceSheet, item.tag);
 
         const rawVariants =
           Array.isArray(item.variants) && item.variants.length > 0 ? item.variants : [item];
 
-        const rawIds = rawVariants.map((v) => pickValidPositiveInt(v?.internalId, item.internalId, baseIdNum));
-        const hasSharedInternalId =
-          !isRecipe && rawVariants.length > 1 && new Set(rawIds.filter((x) => x > 0)).size < rawVariants.length;
-
-        const variationIndexMap = new Map();
-        const patternIndexMap = new Map();
-
         const variants = [];
         for (let vi = 0; vi < rawVariants.length; vi++) {
           const v = rawVariants[vi] || {};
-          const vIdNum = pickValidPositiveInt(v.internalId, item.internalId, baseIdNum);
-          if (vIdNum <= 0) continue;
-
-          const varStr = typeof v.variation === "string" && v.variation !== "NA" ? v.variation.trim() : "";
-          const patStr = typeof v.pattern === "string" && v.pattern !== "NA" ? v.pattern.trim() : "";
-          const varIdRaw = v.variantId !== null && v.variantId !== undefined ? String(v.variantId).trim() : "";
-
-          if (varStr && !variationIndexMap.has(varStr)) variationIndexMap.set(varStr, variationIndexMap.size);
-          if (patStr && !patternIndexMap.has(patStr)) patternIndexMap.set(patStr, patternIndexMap.size);
-
-          let bodyIdx = 0;
-          let patternIdx = 0;
-          let hasVariantParam = false;
-
-          if (/^\d+_\d+$/.test(varIdRaw)) {
-            const [bStr, pStr] = varIdRaw.split("_");
-            bodyIdx = Number(bStr) || 0;
-            patternIdx = Number(pStr) || 0;
-            hasVariantParam = true;
-          } else if (/^\d+$/.test(varIdRaw) && hasSharedInternalId) {
-            bodyIdx = Number(varIdRaw) || 0;
-            hasVariantParam = true;
-          } else if (hasSharedInternalId) {
-            bodyIdx = varStr ? variationIndexMap.get(varStr) || 0 : vi;
-            patternIdx = patStr ? patternIndexMap.get(patStr) || 0 : 0;
-            hasVariantParam = true;
+          const vIdRaw = v.internalId ?? baseIdRaw;
+          const vIdNum = Number(vIdRaw);
+          if (
+            vIdRaw === null ||
+            vIdRaw === undefined ||
+            vIdRaw === "" ||
+            !Number.isFinite(vIdNum) ||
+            vIdNum <= 0
+          ) {
+            continue;
           }
-
-          const stackCount = isRecipe
-            ? 1
-            : pickValidPositiveInt(v.stackSize, item.stackSize) || 1;
-          const nhseItemId = isRecipe ? DIY_RECIPE_ITEM_ID : vIdNum;
-          const recipeId = isRecipe ? vIdNum : 0;
-
-          // NHSE.Core Item.Count: recipe ID for DIYs, (stackCount - 1) for stackables,
-          // or (patternIdx << 5) | (bodyIdx & 0x1F) for customizable variants.
-          let nhseCount = 0;
-          if (isRecipe) {
-            nhseCount = recipeId;
-          } else if (stackCount > 1) {
-            nhseCount = stackCount - 1;
-          } else if (hasVariantParam) {
-            nhseCount = ((patternIdx & 0x07) << 5) | (bodyIdx & 0x1f);
-          }
-
-          const variantIdx = variants.length;
-          const itemKey = `${vIdNum}:${variantIdx}`;
           const hex = formatHexId(vIdNum);
-          const nhseRawHexLE = buildNhseRawHexLE(nhseItemId, nhseCount, 0);
           const image = pickImage(item, v);
           const colors = Array.isArray(v.colors)
             ? v.colors
             : Array.isArray(item.colors)
             ? item.colors
             : [];
-          const label = [varStr, patStr].filter(Boolean).join(" · ");
+          const label = [v.variation, v.pattern]
+            .filter((x) => typeof x === "string" && x.trim() && x !== "NA")
+            .join(" · ");
 
-          if (!isRecipe && image) {
+          if (category !== "Recipes" && image) {
             if (!byCraftedId.has(String(vIdNum))) byCraftedId.set(String(vIdNum), image);
             const nameKey = en.toLowerCase();
             if (!byName.has(nameKey)) byName.set(nameKey, image);
           }
 
-          variants.push({
-            idx: variantIdx,
-            itemKey,
-            internalId: vIdNum,
-            hex,
-            variantId: varIdRaw || `${bodyIdx}_${patternIdx}`,
-            bodyIdx,
-            patternIdx,
-            stackCount,
-            isRecipe,
-            recipeId,
-            nhseItemId,
-            nhseCount,
-            nhseUseCount: 0,
-            nhseRawHexLE,
-            image,
-            colors,
-            label,
-          });
+          variants.push({ idx: variants.length, internalId: vIdNum, hex, image, colors, label });
         }
 
         if (variants.length === 0) continue;
 
-        const keyTokens = variants.flatMap((v) => [v.itemKey, v.hex, v.hex.slice(2), String(v.internalId)]);
-        const searchStr = [en, zh, zhTW, ja, sourceSheet, ...keyTokens].join(" ").toLowerCase();
+        const hexTokens = variants.flatMap((v) => [v.hex, v.hex.slice(2)]);
+        const searchStr = [en, zh, zhTW, ja, sourceSheet, ...hexTokens].join(" ").toLowerCase();
 
         parsed.push({
           id: parsed.length,
@@ -4882,20 +4008,17 @@ button, input, select {
           ja,
           sourceSheet,
           category,
-          isRecipe,
-          craftedItemInternalId: craftedIdNum || null,
+          craftedItemInternalId: item.craftedItemInternalId ?? null,
           variants,
           searchStr,
         });
       }
 
-      const itemKeyLookup = new Map();
-      const legacyHexCandidates = new Map();
-
+      const hexLookup = new Map();
       for (const it of parsed) {
         const siblingImg = it.variants.find((v) => v.image)?.image || "";
         let recipeImg = "";
-        if (it.isRecipe) {
+        if (it.category === "Recipes") {
           if (it.craftedItemInternalId) {
             recipeImg = byCraftedId.get(String(it.craftedItemInternalId)) || "";
           }
@@ -4905,82 +4028,13 @@ button, input, select {
           if (!v.image) {
             v.image = recipeImg || siblingImg || LEAF_FALLBACK_URL;
           }
-          itemKeyLookup.set(v.itemKey, { itemId: it.id, variantIdx: v.idx });
-          if (!legacyHexCandidates.has(v.hex)) {
-            legacyHexCandidates.set(v.hex, []);
-          }
-          legacyHexCandidates.get(v.hex).push({ itemId: it.id, variantIdx: v.idx });
-        }
-      }
-
-      return { items: parsed, itemKeyLookup, legacyHexCandidates };
-    }
-
-    function resolveItemRef(ref) {
-      if (!ref) return { hit: null, ambiguous: false, rawLabel: "unknown" };
-
-      if (typeof ref === "object") {
-        const k = ref.item_key || ref.itemKey;
-        if (k && state.itemKeyLookup.has(String(k))) {
-          return { hit: state.itemKeyLookup.get(String(k)), ambiguous: false, rawLabel: String(k) };
-        }
-        const intId = pickValidPositiveInt(ref.internal_id, ref.internalId);
-        const vIdx = Number(ref.variant_idx ?? ref.variantIdx ?? -1);
-        if (intId > 0 && Number.isInteger(vIdx) && vIdx >= 0) {
-          const composed = `${intId}:${vIdx}`;
-          if (state.itemKeyLookup.has(composed)) {
-            return { hit: state.itemKeyLookup.get(composed), ambiguous: false, rawLabel: composed };
+          if (!hexLookup.has(v.hex)) {
+            hexLookup.set(v.hex, { itemId: it.id, variantIdx: v.idx });
           }
         }
-        if (ref.hex) return resolveItemRef(String(ref.hex));
-        if (intId > 0) return resolveItemRef(formatHexId(intId));
-        return { hit: null, ambiguous: false, rawLabel: JSON.stringify(ref).slice(0, 32) };
       }
 
-      const raw = String(ref).trim();
-      if (!raw) return { hit: null, ambiguous: false, rawLabel: "(empty)" };
-
-      // Preferred unique key: `${internalId}:${variantIdx}`
-      if (state.itemKeyLookup.has(raw)) {
-        return { hit: state.itemKeyLookup.get(raw), ambiguous: false, rawLabel: raw };
-      }
-
-      // Legacy fallback: bare `0xXXXX`
-      const hexNorm = raw.toUpperCase();
-      if (/^0X[0-9A-F]{4}$/.test(hexNorm)) {
-        const cands = state.legacyHexCandidates.get(hexNorm) || [];
-        if (cands.length === 1) {
-          return { hit: cands[0], ambiguous: false, rawLabel: hexNorm };
-        }
-        if (cands.length > 1) {
-          return { hit: cands[0], ambiguous: true, rawLabel: `${hexNorm} (ambiguous variant)` };
-        }
-      }
-
-      return { hit: null, ambiguous: false, rawLabel: raw };
-    }
-
-    function buildPocketEntry(item, variant) {
-      return {
-        itemId: item.id,
-        variantIdx: variant.idx,
-        itemKey: variant.itemKey,
-        internalId: variant.internalId,
-        hex: variant.hex,
-        variantId: variant.variantId,
-        bodyIdx: variant.bodyIdx,
-        patternIdx: variant.patternIdx,
-        stackCount: variant.stackCount,
-        isRecipe: variant.isRecipe,
-        recipeId: variant.recipeId,
-        nhseItemId: variant.nhseItemId,
-        nhseCount: variant.nhseCount,
-        nhseUseCount: variant.nhseUseCount,
-        nhseRawHexLE: variant.nhseRawHexLE,
-        sourceSheet: item.sourceSheet,
-        image: variant.image,
-        label: variant.label,
-      };
+      return { items: parsed, hexLookup };
     }
 
     function getDisplayName(item) {
@@ -4996,98 +4050,79 @@ button, input, select {
       return val.startsWith("conic-") ? `background:${val}` : `background-color:${val}`;
     }
 
-    function fetchItemsDatabase() {
+    async function fetchItemsDatabase() {
       state.isLoadingDb = true;
       state.dbLoadError = null;
       renderCatalog();
 
-      state.dbReadyPromise = (async () => {
-        try {
-          const res = await fetch(ITEMS_DATA_URL);
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
-          const data = await res.json();
-          if (!Array.isArray(data)) throw new Error("Invalid JSON");
+      try {
+        const res = await fetch(ITEMS_DATA_URL);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        if (!Array.isArray(data)) throw new Error("Invalid JSON");
 
-          const { items, itemKeyLookup, legacyHexCandidates } = parseItemDatabase(data);
-          state.allItems = items;
-          state.itemKeyLookup = itemKeyLookup;
-          state.legacyHexCandidates = legacyHexCandidates;
-          state.isLoadingDb = false;
-          applyFilters();
-          restorePocket();
-          renderPocket();
-          if (state.page === "purchases") renderOrdersPage();
-          return true;
-        } catch (err) {
-          state.isLoadingDb = false;
-          state.dbLoadError = err.message || "Network error";
-          renderCatalog();
-          return false;
-        }
-      })();
-
-      return state.dbReadyPromise;
+        const { items, hexLookup } = parseItemDatabase(data);
+        state.allItems = items;
+        state.hexLookup = hexLookup;
+        state.isLoadingDb = false;
+        restorePocket();
+        applyFilters();
+        renderPocket();
+        if (state.page === "purchases") renderOrdersPage();
+      } catch (err) {
+        state.isLoadingDb = false;
+        state.dbLoadError = err.message || "Network error";
+        renderCatalog();
+      }
     }
 
     // =========================================================================
-    // POCKET STORAGE (KEYED BY itemKey `${internalId}:${variantIdx}`)
+    // POCKET STORAGE
     // =========================================================================
     function pocketStorageKey() {
       return state.user?.uid ? `cm_pocket_${state.user.uid}` : "cm_pocket_guest";
     }
 
     function savePocket() {
-      if (state.isLoadingDb || state.dbLoadError) return;
       try {
         const slim = state.pocket.map((e) =>
-          e ? { itemKey: e.itemKey, internalId: e.internalId, variantIdx: e.variantIdx, hex: e.hex } : null
+          e ? { hex: e.hex, itemId: e.itemId, variantIdx: e.variantIdx } : null
         );
         localStorage.setItem(pocketStorageKey(), JSON.stringify(slim));
       } catch {}
     }
 
     function restorePocket() {
-      if (state.isLoadingDb || state.dbLoadError || state.allItems.length === 0) return;
-
       state.pocket.fill(null);
       state.lastAdded = null;
-      const unmatched = [];
-
       try {
         const raw = localStorage.getItem(pocketStorageKey());
         if (!raw) return;
         const parsed = JSON.parse(raw);
         if (!Array.isArray(parsed) || parsed.length !== MAX_POCKET) return;
-
         let last = null;
         for (let i = 0; i < MAX_POCKET; i++) {
           const s = parsed[i];
           if (!s) continue;
-          const res = resolveItemRef(s);
-          if (!res.hit) {
-            unmatched.push(res.rawLabel);
-            continue;
-          }
-          if (res.ambiguous) {
-            unmatched.push(res.rawLabel);
-          }
-          const item = state.allItems[res.hit.itemId];
-          const variant = item?.variants[res.hit.variantIdx];
+          const hit = s.hex && state.hexLookup.get(String(s.hex).toUpperCase());
+          const item = hit ? state.allItems[hit.itemId] : state.allItems[s.itemId];
+          const variant = hit
+            ? item?.variants[hit.variantIdx]
+            : item?.variants[s.variantIdx] || item?.variants[0];
           if (item && variant) {
-            const entry = buildPocketEntry(item, variant);
+            const entry = {
+              itemId: item.id,
+              variantIdx: variant.idx,
+              hex: variant.hex,
+              image: variant.image,
+              label: variant.label,
+            };
             state.pocket[i] = entry;
             last = entry;
-          } else {
-            unmatched.push(res.rawLabel);
           }
         }
         state.lastAdded = last;
       } catch {}
-
-      if (unmatched.length > 0) {
-        const unique = Array.from(new Set(unmatched));
-        showItemWarningBanner(t("warningRestoredTitle", { n: unique.length }), unique);
-      }
     }
 
     function addToPocket(itemId, qty = state.addQty) {
@@ -5095,8 +4130,13 @@ button, input, select {
       if (!item) return;
       const vIdx = state.selectedVariants.get(item.id) || 0;
       const variant = item.variants[vIdx] || item.variants[0];
-      const tpl = buildPocketEntry(item, variant);
-
+      const tpl = {
+        itemId: item.id,
+        variantIdx: variant.idx,
+        hex: variant.hex,
+        image: variant.image,
+        label: variant.label,
+      };
       let added = 0;
       let lastSlot = -1;
       for (let i = 0; i < qty; i++) {
@@ -5112,7 +4152,6 @@ button, input, select {
       }
       state.lastAdded = { ...tpl };
       state.lastBouncedSlot = lastSlot;
-      state.pendingSubmit = null; // Pocket changed; next submit gets a fresh idempotency key.
       savePocket();
       renderPocket();
       showToast(t("addedToast", { n: added, name: getDisplayName(item) }));
@@ -5123,7 +4162,6 @@ button, input, select {
       if (!entry) return;
       const item = state.allItems[entry.itemId];
       state.pocket[slotIdx] = null;
-      state.pendingSubmit = null;
       savePocket();
       renderPocket();
       if (item) showToast(t("removedToast", { name: getDisplayName(item) }));
@@ -5142,68 +4180,50 @@ button, input, select {
         }
       }
       if (added === 0) return showToast(t("pocketFull"));
-      state.pendingSubmit = null;
       savePocket();
       renderPocket();
       const item = state.allItems[state.lastAdded.itemId];
       showToast(t("filledToast", { n: added, name: item ? getDisplayName(item) : "" }));
     }
 
-    function clearPocket(silent = false) {
+    function clearPocket() {
       state.pocket.fill(null);
       state.lastAdded = null;
-      state.pendingSubmit = null;
       savePocket();
       renderPocket();
-      if (!silent) showToast(t("clearedToast"));
+      showToast(t("clearedToast"));
     }
 
     async function copyHexList() {
-      const tokens = state.pocket
-        .filter(Boolean)
-        .map((e) => `${e.itemKey} (${e.nhseRawHexLE})`);
-      if (tokens.length === 0) return showToast(t("noHexToCopy"));
-      if (await copyToClipboard(tokens.join("\n"))) showToast(t("copiedHex", { n: tokens.length }));
+      const hexes = state.pocket.filter(Boolean).map((e) => e.hex);
+      if (hexes.length === 0) return showToast(t("noHexToCopy"));
+      if (await copyToClipboard(hexes.join("\n"))) showToast(t("copiedHex", { n: hexes.length }));
     }
 
-    function loadItemsIntoPocket(itemRefs) {
+    function loadHexArrayIntoPocket(hexArray) {
       state.pocket.fill(null);
       let loaded = 0;
       let last = null;
-      const unmatched = [];
-
-      for (const rawRef of (itemRefs || []).slice(0, MAX_POCKET)) {
-        const res = resolveItemRef(rawRef);
-        if (!res.hit) {
-          unmatched.push(res.rawLabel);
-          continue;
-        }
-        if (res.ambiguous) {
-          unmatched.push(res.rawLabel);
-        }
-        const item = state.allItems[res.hit.itemId];
-        const variant = item?.variants[res.hit.variantIdx];
-        if (!item || !variant) {
-          unmatched.push(res.rawLabel);
-          continue;
-        }
-        const entry = buildPocketEntry(item, variant);
+      for (const rawHex of (hexArray || []).slice(0, MAX_POCKET)) {
+        const hit = state.hexLookup.get(String(rawHex || "").toUpperCase());
+        if (!hit) continue;
+        const item = state.allItems[hit.itemId];
+        const variant = item?.variants[hit.variantIdx];
+        if (!item || !variant) continue;
+        const entry = {
+          itemId: item.id,
+          variantIdx: variant.idx,
+          hex: variant.hex,
+          image: variant.image,
+          label: variant.label,
+        };
         state.pocket[loaded++] = entry;
         last = entry;
       }
-
       state.lastAdded = last;
-      state.pendingSubmit = null;
       savePocket();
       renderPocket();
-
-      if (unmatched.length > 0) {
-        const unique = Array.from(new Set(unmatched));
-        showItemWarningBanner(t("warningReorderedTitle", { n: unique.length }), unique);
-      } else {
-        hideItemWarningBanner();
-      }
-      return { loaded, unmatchedCount: unmatched.length };
+      return loaded;
     }
 
     function renderPocket() {
@@ -5215,9 +4235,8 @@ button, input, select {
         .map((entry, idx) => {
           if (!entry) return `<div class="pocket-slot"></div>`;
           const item = state.allItems[entry.itemId];
-          const name = item ? getDisplayName(item) : entry.itemKey;
-          const varSuffix = entry.label ? ` · ${entry.label}` : "";
-          const tip = t("slotRemoveHint", { name: `${name}${varSuffix} [${entry.itemKey}]` });
+          const name = item ? getDisplayName(item) : entry.hex;
+          const tip = t("slotRemoveHint", { name: `${name} (${entry.hex})` });
           const bounce = idx === state.lastBouncedSlot ? "bounce" : "";
           return `<button type="button" class="pocket-slot filled ${bounce}" data-slot="${idx}" title="${escHtml(tip)}" aria-label="${escHtml(tip)}">${renderImg(entry.image, name)}</button>`;
         })
@@ -5264,9 +4283,6 @@ button, input, select {
       const expanded = state.expandedVariants.has(item.id);
       const maxDots = expanded ? item.variants.length : 7;
 
-      const tagText = variant.isRecipe ? "DIY" : variant.stackCount > 1 ? `×${variant.stackCount}` : "";
-      const stackTagHtml = tagText ? `<span class="item-stack-tag">${escHtml(tagText)}</span>` : "";
-
       const dotsHtml =
         item.variants.length > 1
           ? `<div class="variant-dots">` +
@@ -5286,9 +4302,9 @@ button, input, select {
       return `
         <article class="item-card" data-add-item="${item.id}" tabindex="0" role="button" aria-label="${escHtml(name)}">
           <button type="button" class="item-info-btn" data-detail-item="${item.id}" aria-label="Details">i</button>
-          <div class="item-thumb">${renderImg(variant.image, name, 'width="64" height="64"')}${stackTagHtml}</div>
+          <div class="item-thumb">${renderImg(variant.image, name, 'width="64" height="64"')}</div>
           <div class="item-name">${escHtml(name)}</div>
-          <div class="item-hex">${escHtml(variant.itemKey)}</div>
+          <div class="item-hex">${escHtml(variant.hex)}</div>
           ${dotsHtml}
         </article>
       `;
@@ -5379,7 +4395,7 @@ button, input, select {
                  <button type="button" class="detail-var ${v.idx === variant.idx ? "active" : ""}" data-detail-var="${v.idx}">
                    <span class="detail-swatch" style="${getSwatchStyle(v)}"></span>
                    <span>${escHtml(v.label || v.colors.join("/") || `#${v.idx + 1}`)}</span>
-                   <span style="font-family:var(--font-mono);color:var(--text-muted);font-size:0.62rem;">${escHtml(v.itemKey)}</span>
+                   <span style="font-family:var(--font-mono);color:var(--text-muted);font-size:0.62rem;">${escHtml(v.hex)}</span>
                  </button>`
                  )
                  .join("")}
@@ -5398,11 +4414,7 @@ button, input, select {
             <div style="font-size:0.78rem;color:var(--text-muted);">EN: ${escHtml(item.en)}</div>
             ${item.zh ? `<div style="font-size:0.78rem;color:var(--text-muted);">中文: ${escHtml(item.zh)}</div>` : ""}
             ${item.ja ? `<div style="font-size:0.78rem;color:var(--text-muted);">日本語: ${escHtml(item.ja)}</div>` : ""}
-            <div style="margin-top:3px;display:flex;gap:6px;flex-wrap:wrap;">
-              <span class="item-hex">${escHtml(variant.itemKey)}</span>
-              <span class="item-hex">${escHtml(variant.hex)}</span>
-              ${variant.isRecipe ? `<span class="item-hex">DIY #${variant.recipeId}</span>` : variant.stackCount > 1 ? `<span class="item-hex">×${variant.stackCount}</span>` : ""}
-            </div>
+            <div style="margin-top:3px;"><span class="item-hex">${escHtml(variant.hex)}</span></div>
           </div>
         </div>
         ${varGrid}
@@ -5454,15 +4466,9 @@ button, input, select {
       state.user = user;
       updateUserUI();
       ensureCountdownLoop();
-      ensureQueuePollLoop();
     }
 
     function clearSession() {
-      detachActiveOrderListener();
-      if (state.queuePollTimer) {
-        clearInterval(state.queuePollTimer);
-        state.queuePollTimer = null;
-      }
       try {
         localStorage.removeItem(SESSION_KEY);
         sessionStorage.removeItem(SESSION_KEY);
@@ -5470,9 +4476,6 @@ button, input, select {
       state.user = null;
       state.orders = [];
       state.walletLogs = [];
-      state.pendingSubmit = null;
-      state.lastOfflineDraft = null;
-      hideItemWarningBanner();
       updateUserUI();
     }
 
@@ -5499,7 +4502,7 @@ button, input, select {
       $("acct-email").value = state.user.email || "";
       $("acct-player").value = state.user.player_name || "";
       $("acct-island").value = state.user.island_name || "";
-      updateOrderBadge();
+      $("nav-orders-badge").textContent = String(state.orders.length || state.user.total_orders || 0);
       updateWalletAndCheckoutUI();
     }
 
@@ -5533,15 +4536,6 @@ button, input, select {
       syncModalLock();
     }
 
-    async function waitAndRestorePocket() {
-      if (state.dbReadyPromise) {
-        const ok = await state.dbReadyPromise;
-        if (!ok) return;
-      }
-      restorePocket();
-      renderPocket();
-    }
-
     async function verifySavedSession() {
       const saved = readSavedSession();
       if (!saved?.uid) {
@@ -5550,14 +4544,12 @@ button, input, select {
       }
       state.user = saved;
       updateUserUI();
+      restorePocket();
+      renderPocket();
       hideAuthGate();
-
-      // Wait for catalog database before restoring pocket so lookup maps are populated.
-      waitAndRestorePocket();
 
       try {
         const dbApi = await waitForNookDB();
-        await loadOrderbotConfig(true);
         const fresh = await dbApi.getUser(saved.uid);
         if (!fresh) {
           clearSession();
@@ -5566,10 +4558,6 @@ button, input, select {
         }
         saveSession(fresh);
         await loadOrders();
-        if (fresh.activeOrderId) {
-          attachActiveOrderListener(fresh.activeOrderId);
-        }
-        refreshQueueStatus(true);
       } catch (err) {
         console.warn("Session refresh skipped:", err);
       }
@@ -5587,15 +4575,13 @@ button, input, select {
       setAuthAlert("");
       try {
         const dbApi = await waitForNookDB();
-        await loadOrderbotConfig(true);
         const user = await dbApi.login({ identifier, password });
         saveSession(user, remember);
+        restorePocket();
+        renderPocket();
         $("login-password").value = "";
         hideAuthGate();
-        await waitAndRestorePocket();
         await loadOrders();
-        if (user.activeOrderId) attachActiveOrderListener(user.activeOrderId);
-        refreshQueueStatus(true);
       } catch (err) {
         setAuthAlert(friendlyDbError(err));
       } finally {
@@ -5623,7 +4609,6 @@ button, input, select {
       setAuthAlert("");
       try {
         const dbApi = await waitForNookDB();
-        await loadOrderbotConfig(true);
         const user = await dbApi.signup({
           username,
           email,
@@ -5633,12 +4618,12 @@ button, input, select {
           language: state.lang,
         });
         saveSession(user, remember);
+        restorePocket();
+        renderPocket();
         $("signup-password").value = "";
         $("signup-confirm").value = "";
         hideAuthGate();
-        await waitAndRestorePocket();
         await loadOrders();
-        refreshQueueStatus(true);
       } catch (err) {
         setAuthAlert(friendlyDbError(err));
       } finally {
@@ -5741,68 +4726,31 @@ button, input, select {
     }
 
     // =========================================================================
-    // DISPATCH ORDER (RESERVE-FIRST ASYNC POST /api/orders + IDEMPOTENCY)
+    // DISPATCH ORDER
     // =========================================================================
-    function buildCompiledOrderItems(entries) {
-      return entries.map((e) => ({
-        item_key: e.itemKey,
-        internal_id: e.internalId,
-        hex: e.hex,
-        variant_idx: e.variantIdx,
-        variant_id: e.variantId,
-        body_index: e.bodyIdx,
-        pattern_index: e.patternIdx,
-        stack_count: e.stackCount,
-        is_recipe: Boolean(e.isRecipe),
-        recipe_id: e.recipeId || 0,
-        nhse_item_id: e.nhseItemId,
-        nhse_count: e.nhseCount,
-        nhse_use_count: e.nhseUseCount || 0,
-        nhse_raw_hex_le: e.nhseRawHexLE,
-        source_sheet: e.sourceSheet || "",
-        en: state.allItems[e.itemId]?.en || e.itemKey,
-      }));
-    }
-
-    function buildOrderSummary(entries = state.pocket.filter(Boolean)) {
+    function buildOrderSummary() {
       const m = new Map();
-      for (const e of entries) {
+      for (const e of state.pocket) {
         if (!e) continue;
-        const key = e.itemKey || e.hex;
-        if (!m.has(key)) {
+        if (!m.has(e.hex)) {
           const item = state.allItems[e.itemId];
-          m.set(key, {
-            item_key: key,
+          m.set(e.hex, {
             hex: e.hex,
-            internal_id: e.internalId,
-            variant_idx: e.variantIdx,
-            variant_id: e.variantId,
-            label: e.label || "",
-            stack_count: e.stackCount || 1,
-            is_recipe: Boolean(e.isRecipe),
-            recipe_id: e.recipeId || 0,
-            nhse_item_id: e.nhseItemId,
-            nhse_count: e.nhseCount,
-            nhse_raw_hex_le: e.nhseRawHexLE,
             count: 0,
-            en: item?.en || key,
+            en: item?.en || e.hex,
             zh: item?.zh || "",
             ja: item?.ja || "",
             image: e.image || LEAF_FALLBACK_URL,
           });
         }
-        m.get(key).count++;
+        m.get(e.hex).count++;
       }
       return Array.from(m.values());
     }
 
-    function renderOrderStatus({ type, title, statusKey, message, queuePos, dodoCode, showDraftBtn }) {
+    function renderOrderStatus({ type, title, message, queuePos, dodoCode, showDraftBtn }) {
       const box = $("order-status");
       box.className = `status-box visible ${type}`;
-      const labels = t("statusLabels") || {};
-      const badgeHtml = statusKey
-        ? `<span class="badge ${escHtml(statusKey)}">${escHtml(labels[statusKey] || statusKey)}</span>`
-        : "";
       const dodoHtml = dodoCode
         ? `<div class="dodo-panel">
              <div class="label">${escHtml(t("statusDodoLabel"))}</div>
@@ -5815,10 +4763,7 @@ button, input, select {
         : "";
 
       box.innerHTML = `
-        <div class="status-pill-row">
-          <div style="font-weight:800;">${escHtml(title)}${queuePos ? ` · ${escHtml(t("statusQueue", { v: queuePos }))}` : ""}</div>
-          ${badgeHtml}
-        </div>
+        <div style="font-weight:800;">${escHtml(title)}${queuePos ? ` · ${escHtml(t("statusQueue", { v: queuePos }))}` : ""}</div>
         ${message ? `<div>${escHtml(message)}</div>` : ""}
         ${dodoHtml}
         ${draftHtml}
@@ -5847,49 +4792,33 @@ button, input, select {
       });
     }
 
-    async function dispatchToBotAsync(payload) {
+    async function dispatchToBotPort(payload) {
       const base = getOrderApiBase();
-      if (!base) {
-        const err = new Error("ENDPOINT_NOT_CONFIGURED");
-        err.code = "ENDPOINT_NOT_CONFIGURED";
-        throw err;
-      }
       const ctrl = new AbortController();
-      // Reserve-first POST /api/orders responds immediately with 202 Accepted.
-      const timer = setTimeout(() => ctrl.abort(), 20000);
+      const timer = setTimeout(() => ctrl.abort(), 15000);
       try {
-        const res = await fetch(`${base}/api/orders`, {
+        const res = await fetch(`${base}/api/order`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload),
           signal: ctrl.signal,
         });
         const data = await res.json().catch(() => ({}));
-        return { ok: res.ok, status: res.status, data };
+        return { ok: res.ok, data };
       } finally {
         clearTimeout(timer);
       }
-    }
-
-    function extractRejectedItems(data) {
-      const raw = data?.unmatched_items || data?.invalid_items || data?.offending_items || [];
-      if (!Array.isArray(raw)) return [];
-      return raw.map((x) => (typeof x === "string" ? x : x.item_key || x.hex || x.name || JSON.stringify(x)));
     }
 
     async function handleOrderSubmit(ev) {
       ev.preventDefault();
       if (!state.user?.uid) return showAuthGate();
 
-      const entries = state.pocket.filter(Boolean);
-      const check = evaluateDispatch(entries.length, state.user);
+      const items = state.pocket.filter(Boolean).map((e) => e.hex);
+      const check = evaluateDispatch(items.length, state.user);
       const player_name = $("player-name").value.trim();
       const island_name = $("island-name").value.trim();
 
-      if (state.user.activeOrderId) {
-        attachActiveOrderListener(state.user.activeOrderId);
-        return renderOrderStatus({ type: "warn", title: t("statusErrorTitle"), message: t("errActiveOrderExists") });
-      }
       if (!check.allowed) {
         return renderOrderStatus({ type: "error", title: t("statusErrorTitle"), message: check.hint });
       }
@@ -5897,176 +4826,70 @@ button, input, select {
         return renderOrderStatus({ type: "error", title: t("statusErrorTitle"), message: t("errMissingPlayer") });
       }
 
-      const item_keys = entries.map((e) => e.itemKey);
-      const item_entries = buildCompiledOrderItems(entries);
-      const item_summary = buildOrderSummary(entries);
-      const fingerprint = JSON.stringify([state.user.uid, player_name, island_name, item_keys]);
-      const idempotency_key =
-        state.pendingSubmit?.fingerprint === fingerprint
-          ? state.pendingSubmit.idempotencyKey
-          : genIdempotencyKey();
-      state.pendingSubmit = { fingerprint, idempotencyKey: idempotency_key };
-
+      const item_summary = buildOrderSummary();
       const btn = $("submit-btn");
       btn.disabled = true;
       btn.textContent = t("submitting");
       state.lastOfflineDraft = null;
 
-      await loadOrderbotConfig(!getOrderApiBase());
-      if (!getOrderApiBase()) {
-        state.lastOfflineDraft = {
-          idempotency_key,
-          username: state.user.username,
-          player_name,
-          island_name,
-          items: item_keys,
-          item_entries,
-          item_count: entries.length,
-          item_summary,
-        };
-        renderOrderStatus({
-          type: "error",
-          title: t("statusErrorTitle"),
-          message: t("errEndpointNotConfigured"),
-          showDraftBtn: true,
-        });
-        btn.textContent = t("submitOrder");
-        updateWalletAndCheckoutUI();
-        return;
-      }
-
-      // Phase 1: Bot enqueue call (isolated from Firestore errors).
-      let botRes;
       try {
-        botRes = await dispatchToBotAsync({
-          idempotency_key,
+        const { ok, data } = await dispatchToBotPort({
           uid: state.user.uid,
           username: state.user.username,
           player_name,
           island_name,
           payment_mode: check.mode,
-          items: item_keys,
-          item_entries,
-          item_summary,
-          item_count: entries.length,
+          items,
+          item_count: items.length,
         });
-      } catch (err) {
-        state.lastOfflineDraft = {
-          idempotency_key,
-          username: state.user.username,
-          player_name,
-          island_name,
-          items: item_keys,
-          item_entries,
-          item_count: entries.length,
-          item_summary,
-        };
-        if (err?.name === "AbortError") {
-          renderOrderStatus({
-            type: "warn",
-            title: t("statusTimeoutTitle"),
-            message: t("statusTimeoutBody"),
-            showDraftBtn: true,
-          });
-        } else {
-          renderOrderStatus({
-            type: "warn",
-            title: t("statusOfflineTitle"),
-            message: t("statusOfflineBody"),
-            showDraftBtn: true,
-          });
-        }
-        btn.textContent = t("submitOrder");
-        updateWalletAndCheckoutUI();
-        return;
-      }
 
-      const { ok, status, data } = botRes;
-      if (!ok) {
-        if (status === 409) {
-          const existingActiveId = data.active_order_id || data.order_id || null;
-          if (existingActiveId) {
-            saveSession({ ...state.user, activeOrderId: existingActiveId });
-            attachActiveOrderListener(existingActiveId);
-          }
-          renderOrderStatus({
-            type: "warn",
-            title: t("statusErrorTitle"),
-            message: data?.detail || data?.message || t("errActiveOrderExists"),
-          });
-        } else {
-          state.pendingSubmit = null;
-          const rejected = extractRejectedItems(data);
-          if (rejected.length > 0) {
-            showItemWarningBanner(t("warningRejectedTitle"), rejected);
-          }
+        if (!ok) {
           renderOrderStatus({
             type: "error",
             title: t("statusErrorTitle"),
             message: data?.detail || data?.message || t("statusInvalidCode"),
           });
+          return;
         }
-        btn.textContent = t("submitOrder");
-        updateWalletAndCheckoutUI();
-        return;
-      }
 
-      // Accepted by Orderbot (202 Accepted). Clear pocket & idempotency guard immediately.
-      const orderId = data.order_id || data.orderId || genOrderDocId();
-      const queuePos = data.queue_position ?? data.position ?? null;
-      const orderStatus = data.status || "queued";
-      const dodoCode = data.dodo_code || data.dodo || null;
-      state.pendingSubmit = null;
-      hideItemWarningBanner();
-      clearPocket(true);
-
-      // Phase 2: Firestore state sync (errors here never masquerade as "Orderbot Offline").
-      try {
+        const queuePos = data.queue_position ?? data.position ?? null;
+        const dodoCode = data.dodo_code || data.dodo || null;
         const dbApi = await waitForNookDB();
-        if (data.firestore_committed === true) {
-          const fresh = await dbApi.getUser(state.user.uid);
-          if (fresh) saveSession({ ...fresh, activeOrderId: fresh.activeOrderId || orderId });
-          else saveSession({ ...state.user, activeOrderId: orderId });
-        } else {
-          const { user: updatedUser } = await dbApi.completeDispatchOrder(state.user.uid, {
-            order_id: orderId,
-            idempotency_key,
-            username: state.user.username,
-            player_name,
-            island_name,
-            items: item_keys,
-            item_entries,
-            item_count: entries.length,
-            item_summary,
-            status: orderStatus,
-            queue_position: queuePos,
-            dodo_code: dodoCode,
-          });
-          saveSession(updatedUser);
-        }
+        const { user: updatedUser } = await dbApi.completeDispatchOrder(state.user.uid, {
+          username: state.user.username,
+          player_name,
+          island_name,
+          items,
+          item_count: items.length,
+          item_summary,
+          status: data.status || "queued",
+          queue_position: queuePos,
+          dodo_code: dodoCode,
+        });
 
+        saveSession(updatedUser);
         await loadOrders();
-        attachActiveOrderListener(orderId);
         renderOrderStatus({
-          type: "info",
+          type: "success",
           title: t("statusSuccessTitle"),
-          statusKey: orderStatus,
-          message: data.message || (t("liveStatusMessages") || {})[orderStatus] || "",
+          message: data.message || "",
           queuePos,
           dodoCode,
         });
-        refreshQueueStatus(true);
-      } catch (fsErr) {
-        console.error("Order accepted on bot, Firestore sync failed:", fsErr);
-        saveSession({ ...state.user, activeOrderId: orderId });
-        attachActiveOrderListener(orderId);
+      } catch {
+        state.lastOfflineDraft = {
+          username: state.user.username,
+          player_name,
+          island_name,
+          items,
+          item_count: items.length,
+          item_summary,
+        };
         renderOrderStatus({
           type: "warn",
-          title: `${t("statusSuccessTitle")} (${orderId})`,
-          statusKey: orderStatus,
-          message: t("statusBotAcceptedSyncWarn", { id: orderId }),
-          queuePos,
-          dodoCode,
+          title: t("statusOfflineTitle"),
+          message: t("statusOfflineBody", { url: getOrderApiBase() }),
+          showDraftBtn: true,
         });
       } finally {
         btn.textContent = t("submitOrder");
@@ -6075,14 +4898,14 @@ button, input, select {
     }
 
     // =========================================================================
-    // ORDERS PAGE (ALL STATUSES + DRAFTS EXCLUDED FROM DISPATCHED KPIS)
+    // ORDERS PAGE
     // =========================================================================
     async function loadOrders() {
       if (!state.user?.uid) return;
       try {
         const dbApi = await waitForNookDB();
         state.orders = await dbApi.getOrders(state.user.uid);
-        updateOrderBadge();
+        $("nav-orders-badge").textContent = String(state.orders.length);
         if (state.page === "purchases") renderOrdersPage();
       } catch (err) {
         if (state.page === "purchases") {
@@ -6093,8 +4916,7 @@ button, input, select {
 
     function renderOrderFilterPills() {
       const filters = t("orderFilters") || {};
-      const keys = ["all", "active", "delivered", "cancelled", "failed", "no_show", "pending_offline"];
-      $("order-filter-pills").innerHTML = keys
+      $("order-filter-pills").innerHTML = ["all", "queued", "delivered", "pending_offline"]
         .map(
           (k) =>
             `<button type="button" class="cat-pill ${state.orderFilter === k ? "active" : ""}" data-order-filter="${k}">${escHtml(filters[k] || k)}</button>`
@@ -6104,23 +4926,18 @@ button, input, select {
 
     function renderOrdersPage() {
       renderOrderFilterPills();
-      renderQueueWaitBoxes();
-
-      // Exclude pending_offline drafts from dispatched KPIs.
-      const dispatched = state.orders.filter((o) => o.status !== "pending_offline");
-      $("kpi-orders").textContent = dispatched.length.toLocaleString();
-      $("kpi-items").textContent = dispatched
+      $("kpi-orders").textContent = state.orders.length.toLocaleString();
+      $("kpi-items").textContent = state.orders
         .reduce((s, o) => s + Number(o.item_count || (o.items || []).length || 0), 0)
         .toLocaleString();
       $("kpi-pending").textContent = state.orders
         .filter((o) => o.status === "pending_offline")
         .length.toLocaleString();
 
-      const list = state.orders.filter((o) => {
-        if (state.orderFilter === "all") return true;
-        if (state.orderFilter === "active") return ACTIVE_STATUSES.has(o.status);
-        return o.status === state.orderFilter;
-      });
+      const list =
+        state.orderFilter === "all"
+          ? state.orders
+          : state.orders.filter((o) => o.status === state.orderFilter);
 
       const wrap = $("orders-list-wrap");
       if (list.length === 0) {
@@ -6134,60 +4951,30 @@ button, input, select {
       }
 
       const labels = t("statusLabels") || {};
-      const knownBadgeClasses = new Set([
-        "queued",
-        "processing",
-        "preparing",
-        "opening_gate",
-        "dodo_ready",
-        "picking_up",
-        "cooldown",
-        "delivered",
-        "cancelled",
-        "failed",
-        "no_show",
-        "pending_offline",
-      ]);
-
       wrap.innerHTML = list
         .map((o) => {
           const oid = o.order_id || o.id;
-          // Preserve exact status — never coerce unknown/active/failed states to "queued".
-          const rawSt = String(o.status || "queued");
-          const badgeClass = knownBadgeClasses.has(rawSt) ? rawSt : "processing";
-          const statusText = labels[rawSt] || rawSt;
+          const st = ["queued", "delivered", "pending_offline"].includes(o.status)
+            ? o.status
+            : "queued";
           const summary = Array.isArray(o.item_summary) ? o.item_summary : [];
-
           const strip = summary
             .slice(0, 12)
             .map((s) => {
-              const res = resolveItemRef(s.item_key ? s : s.hex);
-              const live = res.hit ? state.allItems[res.hit.itemId]?.variants[res.hit.variantIdx] : null;
+              const hit = s.hex && state.hexLookup.get(String(s.hex).toUpperCase());
+              const live = hit ? state.allItems[hit.itemId]?.variants[hit.variantIdx] : null;
               const img = live?.image || s.image || LEAF_FALLBACK_URL;
-              const nm =
-                (state.lang === "zh" ? s.zh : state.lang === "ja" ? s.ja : s.en) ||
-                s.item_key ||
-                s.hex;
-              const varText = s.label ? ` (${s.label})` : "";
-              return `<div class="order-thumb" title="${escHtml(`${nm}${varText} ×${s.count}`)}">${renderImg(img, nm)}${s.count > 1 ? `<span class="order-thumb-qty">×${s.count}</span>` : ""}</div>`;
+              const nm = (state.lang === "zh" ? s.zh : state.lang === "ja" ? s.ja : s.en) || s.hex;
+              return `<div class="order-thumb" title="${escHtml(`${nm} ×${s.count}`)}">${renderImg(img, nm)}${s.count > 1 ? `<span class="order-thumb-qty">×${s.count}</span>` : ""}</div>`;
             })
             .join("");
-
-          const noteParts = [];
-          if (o.error_message || o.cancel_reason) {
-            noteParts.push(`<div class="order-note">${escHtml(t("orderErrorNote", { msg: o.error_message || o.cancel_reason }))}</div>`);
-          }
-          if (o.refunded_credits) {
-            noteParts.push(`<div class="order-note refunded">${escHtml(t("orderRefundedNote", { n: o.refunded_credits }))}</div>`);
-          }
 
           return `
             <article class="card order-card">
               <div class="order-head">
-                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:8px;">
                   <span class="order-id">${escHtml(oid)}</span>
-                  <span class="badge ${badgeClass}">${escHtml(statusText)}</span>
-                  ${ACTIVE_STATUSES.has(rawSt) && o.queue_position ? `<span class="count-pill">${escHtml(t("statusQueue", { v: o.queue_position }))}</span>` : ""}
+                  <span class="badge ${st}">${escHtml(labels[st] || st)}</span>
                 </div>
                 <span style="font-size:0.76rem;color:var(--text-muted);font-weight:600;">${escHtml(formatDateTime(o.created_at_ms))}</span>
               </div>
@@ -6206,143 +4993,58 @@ button, input, select {
                 </div>
               </div>
               ${strip ? `<div class="order-strip">${strip}</div>` : ""}
-              ${noteParts.join("")}
               <div class="order-actions">
                 ${o.dodo_code ? `<button type="button" class="btn btn-secondary btn-sm" data-copy-dodo="${escHtml(o.dodo_code)}">${escHtml(t("statusCopyDodo"))}</button>` : ""}
                 <button type="button" class="btn btn-secondary btn-sm" data-reorder="${escHtml(oid)}">${escHtml(t("reorderBtn"))}</button>
-                ${rawSt === "pending_offline" ? `<button type="button" class="btn btn-primary btn-sm" data-retry-order="${escHtml(oid)}">${escHtml(t("retrySendBtn"))}</button>` : ""}
+                ${st === "pending_offline" ? `<button type="button" class="btn btn-primary btn-sm" data-retry-order="${escHtml(oid)}">${escHtml(t("retrySendBtn"))}</button>` : ""}
               </div>
             </article>`;
         })
         .join("");
     }
 
-    function expandOrderRefsForReorder(order) {
-      if (Array.isArray(order.item_entries) && order.item_entries.length > 0) {
-        return order.item_entries;
-      }
-      if (Array.isArray(order.items) && order.items.length > 0) {
-        return order.items;
-      }
-      const expanded = [];
-      for (const s of order.item_summary || []) {
-        const ref = s.item_key ? s : s.hex;
-        const n = Math.max(1, Number(s.count || 1));
-        for (let i = 0; i < n; i++) expanded.push(ref);
-      }
-      return expanded;
-    }
-
     async function retryOfflineOrder(orderId, btnEl) {
       const order = state.orders.find((o) => (o.order_id || o.id) === orderId);
       if (!order || !state.user?.uid) return;
-      if (order.status !== "pending_offline") return showToast(t("errOrderNotDraft"));
-
       const items = order.items || [];
       const check = evaluateDispatch(items.length, state.user);
       if (!check.allowed) return showToast(check.hint);
 
       btnEl.disabled = true;
-      const dbApi = await waitForNookDB();
-      let lockInfo;
-
-      // Guard double-retry strictly inside a Firestore transaction checking status === "pending_offline".
       try {
-        lockInfo = await dbApi.lockDraftForRetry(
-          state.user.uid,
-          order.id || orderId,
-          order.idempotency_key || genIdempotencyKey()
-        );
-      } catch (err) {
-        btnEl.disabled = false;
-        return showToast(friendlyDbError(err));
-      }
-
-      await loadOrderbotConfig(!getOrderApiBase());
-      if (!getOrderApiBase()) {
-        await dbApi.releaseDraftRetryLock(state.user.uid, order.id || orderId).catch(() => {});
-        btnEl.disabled = false;
-        return showToast(t("errEndpointNotConfigured"));
-      }
-
-      let botRes;
-      try {
-        botRes = await dispatchToBotAsync({
-          order_id: order.id || orderId,
-          idempotency_key: lockInfo.idempotencyKey,
+        const { ok, data } = await dispatchToBotPort({
           uid: state.user.uid,
           username: state.user.username,
           player_name: order.player_name,
           island_name: order.island_name,
           payment_mode: check.mode,
           items,
-          item_entries: order.item_entries || null,
-          item_summary: order.item_summary || null,
           item_count: items.length,
         });
-      } catch (err) {
-        await dbApi.releaseDraftRetryLock(state.user.uid, order.id || orderId).catch(() => {});
-        btnEl.disabled = false;
-        return showToast(err?.name === "AbortError" ? t("statusTimeoutTitle") : t("endpointUnreachable"));
-      }
-
-      const { ok, status, data } = botRes;
-      if (!ok) {
-        await dbApi.releaseDraftRetryLock(state.user.uid, order.id || orderId).catch(() => {});
-        if (status === 409 && (data.active_order_id || data.order_id)) {
-          const aid = data.active_order_id || data.order_id;
-          saveSession({ ...state.user, activeOrderId: aid });
-          attachActiveOrderListener(aid);
-        }
-        const rejected = extractRejectedItems(data);
-        if (rejected.length > 0) {
-          showItemWarningBanner(t("warningRejectedTitle"), rejected);
-          switchPage("store");
-        }
-        btnEl.disabled = false;
-        return showToast(data?.detail || data?.message || t("statusInvalidCode"));
-      }
-
-      const resolvedOrderId = data.order_id || order.id || orderId;
-      const nextStatus = data.status || "queued";
-      const queuePos = data.queue_position ?? data.position ?? null;
-      const dodoCode = data.dodo_code || data.dodo || null;
-
-      try {
-        if (data.firestore_committed === true) {
-          const fresh = await dbApi.getUser(state.user.uid);
-          if (fresh) saveSession({ ...fresh, activeOrderId: fresh.activeOrderId || resolvedOrderId });
-          else saveSession({ ...state.user, activeOrderId: resolvedOrderId });
-        } else {
-          const { user } = await dbApi.completeDispatchOrder(
-            state.user.uid,
-            {
-              ...order,
-              idempotency_key: lockInfo.idempotencyKey,
-              status: nextStatus,
-              queue_position: queuePos,
-              dodo_code: dodoCode,
-            },
-            order.id || orderId
-          );
-          saveSession(user);
-        }
-        attachActiveOrderListener(resolvedOrderId);
+        if (!ok) return showToast(data?.detail || data?.message || t("statusInvalidCode"));
+        const dbApi = await waitForNookDB();
+        const { user } = await dbApi.completeDispatchOrder(
+          state.user.uid,
+          {
+            ...order,
+            status: data.status || "queued",
+            queue_position: data.queue_position ?? data.position ?? null,
+            dodo_code: data.dodo_code || data.dodo || null,
+          },
+          order.id || orderId
+        );
+        saveSession(user);
         showToast(t("statusSuccessTitle"));
         await loadOrders();
-        refreshQueueStatus(true);
-      } catch (fsErr) {
-        console.error("Draft accepted by bot, Firestore sync failed:", fsErr);
-        saveSession({ ...state.user, activeOrderId: resolvedOrderId });
-        attachActiveOrderListener(resolvedOrderId);
-        showToast(t("statusBotAcceptedSyncWarn", { id: resolvedOrderId }));
+      } catch {
+        showToast(t("connFail", { url: getOrderApiBase() }));
       } finally {
         btnEl.disabled = false;
       }
     }
 
     // =========================================================================
-    // NAVIGATION, I18N & PROFILE
+    // NAVIGATION, I18N & SETTINGS
     // =========================================================================
     function switchPage(page, focusRedeem = false) {
       const valid = ["store", "purchases", "account"].includes(page) ? page : "store";
@@ -6359,8 +5061,8 @@ button, input, select {
 
       if (valid === "purchases") {
         loadOrders();
-        refreshQueueStatus(true);
       } else if (valid === "account") {
+        $("api-url-input").value = getOrderApiBase();
         updateUserUI();
         loadWalletLogs();
         if (focusRedeem) setTimeout(() => $("redeem-input")?.focus(), 120);
@@ -6385,7 +5087,6 @@ button, input, select {
       renderQuickChips();
       renderCategories();
       renderOrderFilterPills();
-      renderQueueWaitBoxes();
       renderCatalog();
       renderPocket();
       if (state.detailItemId !== null) renderDetailModal(state.detailItemId);
@@ -6447,6 +5148,30 @@ button, input, select {
       }
     }
 
+    async function testBotConnection() {
+      const url = getOrderApiBase();
+      const out = $("conn-result");
+      out.className = "conn-out visible";
+      out.textContent = "...";
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 5000);
+      try {
+        let res = await fetch(`${url}/api/health`, { signal: ctrl.signal });
+        if (res.status === 404) res = await fetch(`${url}/docs`, { signal: ctrl.signal });
+        if (res.ok || res.status < 500) {
+          out.className = "conn-out visible ok";
+          out.textContent = t("connOk", { url });
+        } else {
+          throw new Error(`HTTP ${res.status}`);
+        }
+      } catch {
+        out.className = "conn-out visible fail";
+        out.textContent = t("connFail", { url });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     function setDrawerOpen(open) {
       $("side-panel").classList.toggle("open", open);
       $("drawer-backdrop").classList.toggle("open", open);
@@ -6471,7 +5196,6 @@ button, input, select {
     $("brand-home").addEventListener("click", () => switchPage("store"));
     $("top-wallet-badge").addEventListener("click", () => switchPage("account", true));
     $("open-redeem-link").addEventListener("click", () => switchPage("account", true));
-    $("item-warning-close").addEventListener("click", hideItemWarningBanner);
 
     $("login-form").addEventListener("submit", handleLoginSubmit);
     $("signup-form").addEventListener("submit", handleSignupSubmit);
@@ -6577,13 +5301,10 @@ button, input, select {
 
     $("btn-fill").addEventListener("click", fillRemainingSlots);
     $("btn-copy-hex").addEventListener("click", copyHexList);
-    $("btn-clear").addEventListener("click", () => clearPocket(false));
+    $("btn-clear").addEventListener("click", clearPocket);
     $("order-form").addEventListener("submit", handleOrderSubmit);
 
-    $("refresh-orders-btn").addEventListener("click", () => {
-      loadOrders();
-      refreshQueueStatus(true);
-    });
+    $("refresh-orders-btn").addEventListener("click", loadOrders);
     $("order-filter-pills").addEventListener("click", (e) => {
       const btn = e.target.closest("[data-order-filter]");
       if (!btn) return;
@@ -6602,13 +5323,9 @@ button, input, select {
       if (re) {
         const ord = state.orders.find((o) => (o.order_id || o.id) === re.dataset.reorder);
         if (ord) {
-          const { loaded, unmatchedCount } = loadItemsIntoPocket(expandOrderRefsForReorder(ord));
+          const n = loadHexArrayIntoPocket(ord.items || []);
           switchPage("store");
-          showToast(
-            unmatchedCount > 0
-              ? t("reorderedWarnToast", { n: loaded, w: unmatchedCount })
-              : t("reorderedToast", { n: loaded })
-          );
+          showToast(t("reorderedToast", { n }));
         }
         return;
       }
@@ -6620,6 +5337,19 @@ button, input, select {
     $("password-form").addEventListener("submit", handlePasswordChange);
     $("refresh-wallet-btn").addEventListener("click", loadWalletLogs);
 
+    $("save-api-url-btn").addEventListener("click", () => {
+      const val = $("api-url-input").value.trim().replace(/\/$/, "");
+      if (!/^https?:\/\/.+/i.test(val)) return;
+      try { localStorage.setItem(API_URL_STORAGE_KEY, val); } catch {}
+      showToast(t("urlSavedToast", { url: val }));
+    });
+    $("reset-api-url-btn").addEventListener("click", () => {
+      try { localStorage.removeItem(API_URL_STORAGE_KEY); } catch {}
+      $("api-url-input").value = DEFAULT_API_BASE_URL;
+      showToast(t("urlSavedToast", { url: DEFAULT_API_BASE_URL }));
+    });
+    $("test-api-url-btn").addEventListener("click", testBotConnection);
+
     $("mobile-pocket-btn").addEventListener("click", () => setDrawerOpen(true));
     $("drawer-close").addEventListener("click", () => setDrawerOpen(false));
     $("drawer-backdrop").addEventListener("click", () => setDrawerOpen(false));
@@ -6630,15 +5360,8 @@ button, input, select {
       }
     });
 
-    document.addEventListener("visibilitychange", () => {
-      if (document.visibilityState === "visible" && state.user) {
-        refreshQueueStatus(true);
-      }
-    });
-
     (function init() {
-      // Kick off catalog fetch before session restore triggers pocket matching.
-      fetchItemsDatabase();
+      $("api-url-input").value = getOrderApiBase();
       let savedLang = null;
       try { savedLang = localStorage.getItem(LANG_STORAGE_KEY); } catch {}
 
@@ -6647,6 +5370,7 @@ button, input, select {
       } else {
         applyLanguage("en", false);
       }
+      fetchItemsDatabase();
     })();
   </script>
 </body>
