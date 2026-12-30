@@ -3915,6 +3915,7 @@ html { scrollbar-gutter: stable; }
           redeem_pass: "兌換限時卡",
           dispatch_credits: "派送扣款",
           dispatch_pass: "限時卡派送",
+          refund_noshow: "未抵達退款 (50%)",
         },
         botServerTitle: "派送伺服器網址",
         saveUrlBtn: "儲存",
@@ -4069,6 +4070,7 @@ html { scrollbar-gutter: stable; }
           redeem_pass: "Pass redeemed",
           dispatch_credits: "Order dispatch",
           dispatch_pass: "Pass flight",
+          refund_noshow: "No-show refund (50%)",
         },
         botServerTitle: "Orderbot Endpoint",
         saveUrlBtn: "Save",
@@ -4223,6 +4225,7 @@ html { scrollbar-gutter: stable; }
           redeem_pass: "パス引換",
           dispatch_credits: "注文消費",
           dispatch_pass: "パス利用",
+          refund_noshow: "未到着返金 (50%)",
         },
         botServerTitle: "配達サーバーURL",
         saveUrlBtn: "保存",
@@ -4898,7 +4901,7 @@ html { scrollbar-gutter: stable; }
     }
 
     function addToPocket(itemId, qty = state.addQty) {
-      const item = state.allItems[itemId];
+      const item = cmGetItemById(itemId);
       if (!item) return;
       const vIdx = state.selectedVariants.get(item.id) || 0;
       const variant = item.variants[vIdx] || item.variants[0];
@@ -5060,7 +5063,7 @@ html { scrollbar-gutter: stable; }
 
     function cmVariantLabel(variant, idx = 0) {
       const parts = [];
-      for (const raw of [variant?.variation, variant?.pattern, variant?.bodyTitle, variant?.patternTitle]) {
+      for (const raw of [variant?.label, variant?.variation, variant?.pattern, variant?.bodyTitle, variant?.patternTitle]) {
         const s = String(raw || "").trim();
         if (!s || s === "NA" || s === "None" || s.toLowerCase() === "no variation") continue;
         if (!parts.some((p) => p.toLowerCase() === s.toLowerCase())) parts.push(s);
@@ -5072,7 +5075,7 @@ html { scrollbar-gutter: stable; }
     }
 
     function cmCatShortLabel(cat) {
-      return cmSafeT("cat" + cat, String(cat || ""));
+      return (t("cats") && t("cats")[cat]) || String(cat || "");
     }
 
     function cmColorsWord(count) {
@@ -5087,13 +5090,21 @@ html { scrollbar-gutter: stable; }
       return `${n} in pocket`;
     }
 
+    function cmNormalizeItemId(id) {
+      if (id === null || id === undefined || id === "") return null;
+      const n = Number(id);
+      return Number.isFinite(n) ? n : id;
+    }
+
     function cmOpenVariantModal(itemId) {
-      state.detailItemId = itemId;
+      const nid = cmNormalizeItemId(itemId);
+      state.detailItemId = nid;
       if (typeof openDetailModal === "function") {
-        openDetailModal(itemId);
+        openDetailModal(nid);
         return;
       }
-      renderDetailModal(itemId);
+      renderDetailModal(nid);
+      $("detail-modal")?.classList.remove("hidden");
       $("detail-modal")?.classList.add("open");
     }
 
@@ -5102,35 +5113,39 @@ html { scrollbar-gutter: stable; }
         closeDetailModal();
         return;
       }
+      $("detail-modal")?.classList.add("hidden");
       $("detail-modal")?.classList.remove("open");
     }
 
     function getItemPocketCount(itemId) {
-      if (!state.pocket || !itemId) return 0;
+      const tid = cmNormalizeItemId(itemId);
+      if (!state.pocket || tid === null) return 0;
       let n = 0;
       for (let i = 0; i < state.pocket.length; i++) {
-        if (state.pocket[i]?.itemId === itemId) n++;
+        if (state.pocket[i] && Number(state.pocket[i].itemId) === Number(tid)) n++;
       }
       return n;
     }
 
     function getVariantPocketCount(itemId, variantIdx) {
-      if (!state.pocket || !itemId) return 0;
+      const tid = cmNormalizeItemId(itemId);
+      if (!state.pocket || tid === null) return 0;
       let n = 0;
       for (let i = 0; i < state.pocket.length; i++) {
         const e = state.pocket[i];
-        if (e?.itemId === itemId && Number(e.variantIdx) === Number(variantIdx)) n++;
+        if (e && Number(e.itemId) === Number(tid) && Number(e.variantIdx) === Number(variantIdx)) n++;
       }
       return n;
     }
 
     function removeOneFromPocket(itemId, preferredVariantIdx = null) {
-      if (!state.pocket || !itemId) return false;
+      const tid = cmNormalizeItemId(itemId);
+      if (!state.pocket || tid === null) return false;
       let targetIdx = -1;
       if (preferredVariantIdx !== null && preferredVariantIdx !== undefined) {
         for (let i = state.pocket.length - 1; i >= 0; i--) {
           const e = state.pocket[i];
-          if (e?.itemId === itemId && Number(e.variantIdx) === Number(preferredVariantIdx)) {
+          if (e && Number(e.itemId) === Number(tid) && Number(e.variantIdx) === Number(preferredVariantIdx)) {
             targetIdx = i;
             break;
           }
@@ -5138,15 +5153,20 @@ html { scrollbar-gutter: stable; }
       }
       if (targetIdx === -1) {
         for (let i = state.pocket.length - 1; i >= 0; i--) {
-          if (state.pocket[i]?.itemId === itemId) {
+          if (state.pocket[i] && Number(state.pocket[i].itemId) === Number(tid)) {
             targetIdx = i;
             break;
           }
         }
       }
       if (targetIdx === -1) return false;
+      const removed = state.pocket[targetIdx];
       state.pocket[targetIdx] = null;
+      if (getPocketCount() === 0) state.lastAdded = null;
+      savePocket();
       renderPocket();
+      const item = cmGetItemById(removed.itemId);
+      if (item) showToast(t("removedToast", { name: getDisplayName(item) }));
       return true;
     }
 
@@ -5352,21 +5372,25 @@ function buildCardHtml(item) {
     }
 
     function openDetailModal(itemId) {
-      state.detailItemId = itemId;
-      renderDetailModal(itemId);
+      const nid = cmNormalizeItemId(itemId);
+      state.detailItemId = nid;
+      renderDetailModal(nid);
       $("detail-modal").classList.remove("hidden");
+      $("detail-modal").classList.add("open");
       syncModalLock();
     }
 
     function closeDetailModal() {
       state.detailItemId = null;
       $("detail-modal").classList.add("hidden");
+      $("detail-modal").classList.remove("open");
       syncModalLock();
     }
 
-        function renderDetailModal(itemId) {
-      const item = cmGetItemById(itemId);
+    function renderDetailModal(rawItemId) {
+      const item = cmGetItemById(rawItemId);
       if (!item) return;
+      const itemId = item.id;
       state.detailItemId = itemId;
       const vIdx = state.selectedVariants.get(itemId) || 0;
       const variant = item.variants[vIdx] || item.variants[0];
@@ -5397,7 +5421,7 @@ function buildCardHtml(item) {
            }).join("")}</div>`
         : "";
 
-      $("detail-body").innerHTML = `
+      $("detail-card-inner").innerHTML = `
         <div class="cm-vmod-grip"></div>
         <div class="cm-vmod-head">
           <div class="cm-vmod-title-wrap">
@@ -5436,7 +5460,7 @@ function buildCardHtml(item) {
       `;
 
       $("cm-vmod-close")?.addEventListener("click", cmCloseVariantModal);
-      $("detail-body").querySelectorAll("[data-cm-vt]").forEach((btn) => {
+      $("detail-card-inner").querySelectorAll("[data-cm-vt]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const idx = Number(btn.dataset.cmVt);
           state.selectedVariants.set(itemId, idx);
@@ -5647,7 +5671,8 @@ function buildCardHtml(item) {
       clearSession();
       $("player-name").value = "";
       $("island-name").value = "";
-      $("order-status").className = "status-box";
+      const os = $("order-status");
+      if (os) os.className = "status-box";
       switchPage("store");
       showAuthGate();
     }
@@ -6135,6 +6160,47 @@ function buildCardHtml(item) {
       }
     }
 
+    const CM_NOTIF_MAX_AGE_MS = 60 * 1000;
+    window._cmClockOffsetMs = 0;
+
+    function cmNowMs() {
+      return Date.now() + (Number(window._cmClockOffsetMs) || 0);
+    }
+
+    function cmApplyServerTimings(meta) {
+      if (!meta || typeof meta !== "object") return;
+      const srvNow = Number(meta.server_now_ms ?? meta.server_time_ms ?? meta.now_ms);
+      if (Number.isFinite(srvNow) && srvNow > 1e12) {
+        window._cmClockOffsetMs = srvNow - Date.now();
+      }
+      const waitSec = Number(meta.wait_for_arriver_sec ?? meta.gate_sec ?? meta.WaitForArriverTime);
+      if (Number.isFinite(waitSec) && waitSec >= 30 && waitSec <= 900) {
+        window._cmGateSecOverride = Math.round(waitSec);
+      }
+      const prepSec = Number(meta.prep_est_sec ?? meta.prep_sec);
+      if (Number.isFinite(prepSec) && prepSec >= 20 && prepSec <= 600) {
+        window._cmPrepSecOverride = Math.round(prepSec);
+      }
+    }
+
+    async function cmSyncBotTimings() {
+      try {
+        const base = getOrderApiBase();
+        if (!base) return;
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 5000);
+        try {
+          const res = await fetch(`${base}/api/health`, { cache: "no-store", signal: ctrl.signal });
+          if (res.ok) {
+            const data = await res.json().catch(() => null);
+            if (data) cmApplyServerTimings(data);
+          }
+        } finally {
+          clearTimeout(timer);
+        }
+      } catch {}
+    }
+
         function cmPruneOrderNotifs(orderId, keepStage = null) {
       const stack = $("cm-notif-stack");
       if (!stack || !orderId) return;
@@ -6251,8 +6317,8 @@ function buildCardHtml(item) {
       const curNow = Number.isFinite(Number(nowMs)) ? Number(nowMs) : cmNowMs();
       const rawUpd = Number(serverMeta?.updated_at_ms);
       const eventAtMs = Number.isFinite(rawUpd) && rawUpd > 1e12 && rawUpd <= curNow + 15000 ? rawUpd : curNow;
-      const gateTotal = Math.max(60, Number(serverMeta?.wait_for_arriver_sec || prev.gate_total_sec || CM_GATE_SEC));
-      const prepTotal = Math.max(30, Number(serverMeta?.prep_est_sec || prev.prep_total_sec || CM_PREP_SEC));
+      const gateTotal = Math.max(60, Number(serverMeta?.wait_for_arriver_sec || prev.gate_total_sec || window._cmGateSecOverride || CM_GATE_SEC));
+      const prepTotal = Math.max(30, Number(serverMeta?.prep_est_sec || prev.prep_total_sec || window._cmPrepSecOverride || CM_PREP_SEC));
 
       patch.gate_total_sec = gateTotal;
       patch.prep_total_sec = prepTotal;
@@ -6295,8 +6361,8 @@ function buildCardHtml(item) {
 
         function cmComputeTimers(o, nowMs = cmNowMs()) {
       const st = normalizeBotOrderState(o?.status);
-      const prepTotal = Math.max(30, Number(o?.prep_total_sec || CM_PREP_SEC));
-      const gateTotal = Math.max(60, Number(o?.gate_total_sec || CM_GATE_SEC));
+      const prepTotal = Math.max(30, Number(o?.prep_total_sec || window._cmPrepSecOverride || CM_PREP_SEC));
+      const gateTotal = Math.max(60, Number(o?.gate_total_sec || window._cmGateSecOverride || CM_GATE_SEC));
       const res = {
         st,
         estLeft: null, estTotal: prepTotal, estOverdue: false,
@@ -6444,8 +6510,12 @@ function buildCardHtml(item) {
       for (const o of list) {
         const oid = o.order_id || o.id || o.bot_order_id;
         const tms = cmComputeTimers(o, nowMs);
-        if (["queued", "preparing", "ready"].includes(tms.st)) anyLive = true;
-        if (tms.st === "ready" && o.dodo_code && !activeReadyOrder) activeReadyOrder = o;
+        const maxLiveAgeMs = Math.max(15 * 60 * 1000, ((window._cmPrepSecOverride || CM_PREP_SEC) + (window._cmGateSecOverride || CM_GATE_SEC)) * 3 * 1000);
+        const age = o.created_at_ms ? (nowMs - Number(o.created_at_ms)) : 0;
+        const expiredReady = tms.st === "ready" && o.gate_close_at_ms && !tms.arrived && (nowMs - Number(o.gate_close_at_ms)) > 20 * 1000;
+        const isFreshLive = ["queued", "preparing", "ready"].includes(tms.st) && age <= maxLiveAgeMs && !expiredReady;
+        if (isFreshLive) anyLive = true;
+        if (isFreshLive && tms.st === "ready" && o.dodo_code && !activeReadyOrder) activeReadyOrder = o;
         if (!oid) continue;
         const escOid = CSS.escape(String(oid));
         document.querySelectorAll(`[data-cm-timer$=":${escOid}:est"]`).forEach((el) => {
@@ -6491,7 +6561,7 @@ function buildCardHtml(item) {
       if (window._cmDockCollapsed === undefined) window._cmDockCollapsed = window.innerWidth <= 720;
       const list = Array.isArray(state.orders) ? state.orders : [];
       const nowMs = cmNowMs();
-      const maxLiveAgeMs = Math.max(15 * 60 * 1000, (CM_PREP_SEC + CM_GATE_SEC) * 3 * 1000);
+      const maxLiveAgeMs = Math.max(15 * 60 * 1000, ((window._cmPrepSecOverride || CM_PREP_SEC) + (window._cmGateSecOverride || CM_GATE_SEC)) * 3 * 1000);
       const prio = (o) => {
         const st = normalizeBotOrderState(o.status);
         if (st === "ready") return 3;
@@ -6547,7 +6617,7 @@ function buildCardHtml(item) {
         dock.innerHTML = `<div class="cm-dock-top" style="gap:9px;">
           <span class="badge cm-live ${st}"><span class="cm-dot ${isLive ? "pulse" : ""}"></span>${escHtml(meta.shortLabel)}</span>
           ${st === "ready" && o.dodo_code ? `<span class="cm-pill-dodo">${escHtml(o.dodo_code)}</span>` : ""}
-          <span class="cm-pill-meta" ${st === "ready" && !tms.arrived ? `data-cm-timer="pill:${escHtml(oid)}:gate"` : ""}>${escHtml(pillTimer)}</span>
+          <span class="cm-pill-meta" ${st === "ready" ? `data-cm-timer="pill:${escHtml(oid)}:${tms.arrived ? "elapsed" : "gate"}"` : (st === "preparing" || st === "queued") ? `data-cm-timer="pill:${escHtml(oid)}:est"` : ""}>${escHtml(pillTimer)}</span>
           <button type="button" class="cm-icon-btn" id="cm-dock-expand" aria-label="Expand" style="border-radius:999px;min-width:26px;height:26px;padding:0;">${cmIcon("chevUp")}</button>
         </div>`;
         dock.onclick = (e) => {
@@ -7033,7 +7103,8 @@ function buildCardHtml(item) {
               lastDodo = dodoCode;
             }
             if (isFinal) break;
-          } catch {
+          } catch (err) {
+            console.error("Order poll error:", err);
             consecErrors++;
             if (consecErrors >= 5) break;
           }
@@ -7075,8 +7146,9 @@ function buildCardHtml(item) {
         btn.disabled = true;
         btn.textContent = t("submitting");
       }
+      let botRes;
       try {
-        const { ok, data } = await dispatchToBotPort({
+        botRes = await dispatchToBotPort({
           uid: state.user.uid,
           username: state.user.username,
           player_name,
@@ -7085,7 +7157,33 @@ function buildCardHtml(item) {
           items,
           item_count: items.length,
         });
+      } catch (netErr) {
+        console.error("Orderbot dispatch network error:", netErr);
+        const offMsg = t("statusOfflineBody", { url: getOrderApiBase() });
+        if (onInlineErr) onInlineErr(offMsg);
+        if (!retryOrderId) {
+          state.lastOfflineDraft = {
+            username: state.user.username,
+            player_name,
+            island_name,
+            items,
+            item_count: items.length,
+            item_summary,
+          };
+          renderOrderStatus({
+            type: "warn",
+            title: t("statusOfflineTitle"),
+            message: offMsg,
+            showDraftBtn: true,
+          });
+        } else {
+          pushCmNotif({ type: "warn", title: t("statusOfflineTitle"), body: offMsg });
+        }
+        return false;
+      }
 
+      try {
+        const { ok, data } = botRes;
         if (!ok) {
           const errMsg = data?.detail || data?.message || t("statusInvalidCode");
           if (onInlineErr) onInlineErr(errMsg);
@@ -7097,15 +7195,15 @@ function buildCardHtml(item) {
           return false;
         }
 
-        const nowMs = Date.now();
-        const botOrderId = data.id || null;
+        const nowMs = cmNowMs();
+        const botOrderId = data.id || data.order_id || null;
         const initStatus = normalizeBotOrderState(data.status || data.state || "queued");
         const initStage = data.stage || initStatus;
         const statusUrl = data.status_url || (botOrderId ? `/api/order/${encodeURIComponent(botOrderId)}` : null);
         const queuePos = data.queue_position ?? data.position ?? null;
-        const dodoCode = data.dodo_code || data.dodo || null;
+        const dodoCode = data.dodo_code || data.dodo || data.result?.dodoCode || null;
         const initMeta = getOrderStageMeta(initStatus, state.lang);
-        const tsPatch = cmBuildOrderPatch({}, initStatus, queuePos, data.message || "", nowMs);
+        const tsPatch = cmBuildOrderPatch({}, initStatus, queuePos, data.message || "", nowMs, data);
 
         const dbApi = await waitForNookDB();
         const payloadDoc = {
@@ -7140,11 +7238,18 @@ function buildCardHtml(item) {
         const savedDoc = botOrderId
           ? state.orders.find((o) => o.bot_order_id === botOrderId)
           : (retryOrderId ? state.orders.find((o) => (o.order_id || o.id) === retryOrderId) : null);
+        const summaryMsg = cmCustomOrderMessage({
+          status: initStatus,
+          queue_position: queuePos,
+          island_name,
+          item_count: items.length,
+          status_message: data.message || "",
+        });
         if (!retryOrderId) {
           renderOrderStatus({
             type: initMeta.type,
             title: initMeta.title,
-            message: cmCustomOrderMessage({ status: (typeof initStatus !== 'undefined' ? initStatus : (data?.state || data?.status || 'queued')), queue_position: (typeof initQueuePos !== 'undefined' ? initQueuePos : (data?.queue_position ?? data?.position ?? null)), island_name: (typeof island_name !== 'undefined' ? island_name : ''), item_count: (typeof items !== 'undefined' && Array.isArray(items) ? items.length : 0), status_message: (data && data.message) || '' }),
+            message: summaryMsg,
             queuePos,
             dodoCode,
             status: initStatus,
@@ -7160,7 +7265,7 @@ function buildCardHtml(item) {
           ttlMs: 12000,
           type: "info",
           title: cmT("queuedNotifTitle"),
-          body: cmCustomOrderMessage({ status: (typeof initStatus !== 'undefined' ? initStatus : (data?.state || data?.status || 'queued')), queue_position: (typeof initQueuePos !== 'undefined' ? initQueuePos : (data?.queue_position ?? data?.position ?? null)), island_name: (typeof island_name !== 'undefined' ? island_name : ''), item_count: (typeof items !== 'undefined' && Array.isArray(items) ? items.length : 0), status_message: (data && data.message) || '' }),
+          body: summaryMsg,
           actionLabel: cmT("viewOrders"),
           onAction: () => switchPage("purchases"),
         });
@@ -7180,27 +7285,11 @@ function buildCardHtml(item) {
           });
         }
         return true;
-      } catch {
-        const offMsg = t("statusOfflineBody", { url: getOrderApiBase() });
-        if (onInlineErr) onInlineErr(offMsg);
-        if (!retryOrderId) {
-          state.lastOfflineDraft = {
-            username: state.user.username,
-            player_name,
-            island_name,
-            items,
-            item_count: items.length,
-            item_summary,
-          };
-          renderOrderStatus({
-            type: "warn",
-            title: t("statusOfflineTitle"),
-            message: offMsg,
-            showDraftBtn: true,
-          });
-        } else {
-          pushCmNotif({ type: "warn", title: t("statusOfflineTitle"), body: offMsg });
-        }
+      } catch (err) {
+        console.error("Post-dispatch order error:", err);
+        const msg = friendlyDbError(err);
+        if (onInlineErr) onInlineErr(msg);
+        pushCmNotif({ type: "danger", title: t("statusErrorTitle"), body: msg });
         return false;
       } finally {
         if (btn && !retryOrderId) {
@@ -7222,11 +7311,11 @@ function buildCardHtml(item) {
         if (state.page === "purchases") renderOrdersPage();
         updateLiveOrderDock();
         cmEnsureTickLoop();
-        const nowMs = Date.now();
+        const nowMs = cmNowMs();
         for (const o of state.orders) {
           const st = normalizeBotOrderState(o.status);
           const ageMs = o.created_at_ms ? (nowMs - Number(o.created_at_ms)) : 0;
-          if (o.bot_order_id && ["queued", "preparing", "ready"].includes(st) && ageMs < Math.max(15 * 60 * 1000, (CM_PREP_SEC + CM_GATE_SEC) * 3 * 1000)) {
+          if (o.bot_order_id && ["queued", "preparing", "ready"].includes(st) && ageMs < Math.max(15 * 60 * 1000, ((window._cmPrepSecOverride || CM_PREP_SEC) + (window._cmGateSecOverride || CM_GATE_SEC)) * 3 * 1000)) {
             startOrderPolling({
               botOrderId: o.bot_order_id,
               statusUrl: o.status_url || `/api/order/${encodeURIComponent(o.bot_order_id)}`,
@@ -7706,13 +7795,18 @@ function buildCardHtml(item) {
 
     $("save-api-url-btn").addEventListener("click", () => {
       const val = $("api-url-input").value.trim().replace(/\/$/, "");
-      if (!/^https?:\/\/.+/i.test(val)) return;
+      if (!/^https?:\/\/.+/i.test(val)) {
+        showToast(t("connFail", { url: val || "(empty)" }));
+        return;
+      }
       try { localStorage.setItem(API_URL_STORAGE_KEY, val); } catch {}
+      cmSyncBotTimings();
       showToast(t("urlSavedToast", { url: val }));
     });
     $("reset-api-url-btn").addEventListener("click", () => {
       try { localStorage.removeItem(API_URL_STORAGE_KEY); } catch {}
       $("api-url-input").value = DEFAULT_API_BASE_URL;
+      cmSyncBotTimings();
       showToast(t("urlSavedToast", { url: DEFAULT_API_BASE_URL }));
     });
     $("test-api-url-btn").addEventListener("click", testBotConnection);
@@ -7752,20 +7846,20 @@ function buildCardHtml(item) {
           const dec = e.target.closest("[data-cm-step-dec]");
           if (dec) {
             e.preventDefault(); e.stopPropagation();
-            const id = dec.dataset.cmStepDec;
+            const id = cmNormalizeItemId(dec.dataset.cmStepDec);
             removeOneFromPocket(id, state.selectedVariants.get(id) ?? null);
             return;
           }
           const inc = e.target.closest("[data-cm-step-inc]");
           if (inc) {
             e.preventDefault(); e.stopPropagation();
-            addToPocket(inc.dataset.cmStepInc, 1);
+            addToPocket(cmNormalizeItemId(inc.dataset.cmStepInc), 1);
             return;
           }
           const openBtn = e.target.closest("[data-cm-open-variants]");
           if (openBtn) {
             e.preventDefault(); e.stopPropagation();
-            cmOpenVariantModal(openBtn.dataset.cmOpenVariants);
+            cmOpenVariantModal(cmNormalizeItemId(openBtn.dataset.cmOpenVariants));
           }
         }, true);
         area.addEventListener("keydown", (e) => {
@@ -7773,7 +7867,7 @@ function buildCardHtml(item) {
           const openBtn = e.target.closest(".item-thumb[data-cm-open-variants]");
           if (!openBtn) return;
           e.preventDefault();
-          cmOpenVariantModal(openBtn.dataset.cmOpenVariants);
+          cmOpenVariantModal(cmNormalizeItemId(openBtn.dataset.cmOpenVariants));
         }, true);
       };
 
