@@ -2469,6 +2469,815 @@ button, input, select {
       .cm-order-meta-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .cm-order-actions .btn { flex: 1 1 auto; min-height: 42px; }
     }
+
+    /* === CM_ENHANCED_V2 === */
+    #page-purchases .page-wrap {
+      max-width: 1260px;
+    }
+
+    /* Orders Toolbar */
+    .cm-orders-toolbar {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .cm-orders-top-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .cm-orders-search-box {
+      position: relative;
+      flex: 1 1 260px;
+      display: flex;
+      align-items: center;
+      min-width: 0;
+    }
+    .cm-orders-search-box svg {
+      position: absolute;
+      left: 13px;
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .cm-orders-search-input {
+      width: 100%;
+      padding: 9px 36px 9px 39px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
+      box-shadow: var(--well-inset);
+      font-size: 0.87rem;
+      font-weight: 700;
+      outline: none;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .cm-orders-search-input:focus {
+      border-color: var(--teal);
+      background: var(--surface);
+      box-shadow: 0 0 0 3px rgba(40, 168, 125, 0.16);
+    }
+    .cm-orders-sort {
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--border);
+      background: var(--surface-soft);
+      box-shadow: var(--well-inset);
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .cm-orders-count {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-left: auto;
+      white-space: nowrap;
+    }
+    .cm-filter-cnt {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      margin-left: 5px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+      background: var(--surface-muted);
+      color: var(--text-muted);
+    }
+    .cat-pill.active .cm-filter-cnt {
+      background: rgba(255, 255, 255, 0.24);
+      color: #FFFFFF;
+    }
+
+    /* 2-Column Professional Order Cards Grid */
+    .orders-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+      align-items: stretch;
+      padding-bottom: 10px;
+    }
+    .orders-list > .state-box {
+      grid-column: 1 / -1;
+    }
+    .order-card {
+      height: 100%;
+      padding: 17px 18px;
+      gap: 11px;
+    }
+    .order-id.cm-copyable {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+    }
+    .order-id.cm-copyable:hover {
+      border-color: var(--teal);
+      background: var(--teal-soft);
+      color: var(--teal-hover);
+    }
+    .cm-order-more-pill {
+      height: 44px;
+      min-width: 44px;
+      padding: 0 10px;
+      border-radius: 10px;
+      border: 1.5px dashed var(--border-strong);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.14s ease, color 0.14s ease, background-color 0.14s ease;
+    }
+    .cm-order-more-pill:hover {
+      border-color: var(--teal);
+      color: var(--teal-hover);
+      background: var(--teal-soft);
+    }
+    .cm-order-actions {
+      margin-top: auto;
+      padding-top: 10px;
+      border-top: 1.5px solid var(--surface-muted);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cm-order-actions-right {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+      margin-left: auto;
+    }
+    .cm-order-meta-grid {
+      gap: 8px;
+      padding: 9px 11px;
+    }
+
+    /* Order Detail Modal */
+    #order-detail-modal {
+      z-index: 1140;
+    }
+    #order-detail-modal .cm-dialog {
+      width: min(580px, 100%);
+    }
+    .cm-od-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+    .cm-od-sec-title {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin: 2px 0 6px;
+    }
+    .cm-od-timeline {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 10px 13px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 8px 12px;
+      box-shadow: var(--shadow-3d-xs);
+    }
+    .cm-od-tl-item {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+    .cm-od-tl-k {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+    .cm-od-tl-v {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .cm-co-var {
+      font-size: 0.71rem;
+      font-weight: 700;
+      color: var(--teal-hover);
+      margin-top: 1px;
+    }
+
+    /* Upgraded Item Card Quick-Add & Variant Hint */
+    .item-info-btn.quick-add-btn {
+      width: 26px;
+      height: 26px;
+      font-size: 0.95rem;
+      line-height: 1;
+      opacity: 0.85;
+      color: var(--teal-hover);
+      border-color: rgba(40, 168, 125, 0.35);
+      background: var(--surface);
+    }
+    .item-info-btn.quick-add-btn:hover {
+      background: var(--teal);
+      color: #FFFFFF;
+      border-color: var(--teal-border);
+      box-shadow: 0 3px 0 var(--teal-shadow);
+    }
+    .item-var-preview {
+      font-size: 0.69rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      max-width: 100%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      min-height: 1em;
+    }
+
+    /* Upgraded Color / Variant Selection Popup */
+    .detail-card {
+      max-width: 570px;
+      gap: 13px;
+    }
+    .detail-img-box {
+      width: 108px;
+      height: 108px;
+    }
+    .detail-img-box img {
+      width: 84px;
+      height: 84px;
+    }
+    .detail-hex-btn {
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      border-radius: 7px;
+      padding: 2px 8px;
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+    .detail-hex-btn:hover {
+      border-color: var(--teal);
+      color: var(--teal-hover);
+      background: var(--teal-soft);
+    }
+    .detail-sel-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      border: 1.5px solid rgba(40, 168, 125, 0.32);
+      color: var(--teal-hover);
+      font-size: 0.73rem;
+      font-weight: 800;
+      width: fit-content;
+      max-width: 100%;
+    }
+    .detail-sel-dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(61, 53, 46, 0.25);
+      flex-shrink: 0;
+    }
+    .detail-var-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .detail-var-filter {
+      padding: 6px 11px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-soft);
+      box-shadow: var(--well-inset);
+      font-size: 0.78rem;
+      font-weight: 700;
+      width: 210px;
+      max-width: 100%;
+      outline: none;
+    }
+    .detail-var-filter:focus {
+      border-color: var(--teal);
+      background: var(--surface);
+    }
+    .detail-variants {
+      grid-template-columns: repeat(auto-fill, minmax(106px, 1fr));
+      gap: 9px;
+      max-height: 256px;
+    }
+    .detail-var {
+      position: relative;
+      padding: 9px 7px 8px;
+      gap: 4px;
+    }
+    .detail-var-img {
+      width: 54px;
+      height: 54px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .detail-var-img img {
+      width: 46px;
+      height: 46px;
+      object-fit: contain;
+    }
+    .detail-var-lbl {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      font-size: 0.7rem;
+      line-height: 1.2;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .detail-var-check {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 17px;
+      height: 17px;
+      border-radius: 50%;
+      background: var(--teal);
+      color: #FFFFFF;
+      display: grid;
+      place-items: center;
+      font-size: 0.62rem;
+      font-weight: 900;
+      box-shadow: 0 2px 0 var(--teal-shadow);
+    }
+    .detail-pocket-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.77rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      padding-top: 4px;
+      border-top: 1.5px solid var(--surface-muted);
+    }
+    .detail-actions {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    @media (max-width: 920px) {
+      .orders-list {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+      .cm-od-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    @media (max-width: 640px) {
+      .detail-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .detail-var-filter {
+        width: 100%;
+      }
+      .cm-orders-search-input {
+        font-size: 16px !important;
+      }
+      .cm-orders-count {
+        margin-left: 0;
+      }
+      .cm-order-actions {
+        flex-direction: column;
+        align-items: stretch;
+      }
+      .cm-order-actions-right {
+        margin-left: 0;
+      }
+      .cm-order-actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+  <style id="ui-polish-overrides">
+    .detail-alt-names{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:.77rem;line-height:1.4;color:var(--text-muted)}
+    .detail-alt-names span+span::before{content:"·";margin-right:10px;opacity:.55}
+    .detail-sel-dot,.cm-var-dot,#detail-variants-grid .detail-swatch{flex:0 0 10px!important;width:10px!important;height:10px!important;min-width:10px!important;border-radius:50%!important}
+    .detail-variants{background:var(--surface-soft)!important;border:1.5px solid var(--border)!important;border-radius:14px!important;padding:10px!important;scrollbar-gutter:stable}
+    #detail-variants-grid>button,#detail-variants-grid [data-variant-idx]{min-width:0!important;overflow:hidden!important}
+    #detail-variants-grid .detail-var-lbl{display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:100%!important;min-width:0!important;overflow:hidden!important}
+    #detail-variants-grid .cm-var-text{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+    .detail-pocket-bar{padding-top:10px;border-top:1px solid var(--border);margin-top:2px}
+    .order-card{display:flex!important;flex-direction:column!important;gap:10px!important}
+    .order-card .cm-order-msg{display:flex!important;align-items:flex-start!important;gap:8px!important;border:0!important;border-left:3px solid var(--border-strong)!important;border-radius:10px!important;padding:8px 11px!important;font-size:.8rem!important;line-height:1.45!important;background:var(--surface-soft)!important}
+    .order-card .cm-order-msg.failed{background:rgba(217,74,61,.08)!important;border-left-color:#d94a3d!important;color:#a83227!important}
+    .order-card .cm-order-msg.ready{background:rgba(40,168,125,.1)!important;border-left-color:var(--teal)!important}
+    .order-card .cm-order-msg svg{flex:0 0 auto;margin-top:2px}
+    .order-card .cm-refund-row{border:0!important;border-radius:10px!important;padding:7px 11px!important;font-size:.78rem!important}
+    .order-card .cm-order-bottom{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+    .order-card .cm-order-meta-grid{display:grid!important;grid-template-columns:minmax(0,1.5fr) minmax(0,.65fr) minmax(0,.85fr)!important;gap:10px!important;padding:10px 12px!important;border:1px solid var(--border)!important;border-radius:12px!important;background:var(--surface-soft)!important;font-variant-numeric:tabular-nums}
+    .order-card .cm-order-actions{padding-top:10px!important;border-top:1px solid var(--border)!important}
+  </style>
+  <style id="card-swatch-overrides">
+    .variant-dots{gap:8px!important;padding:4px 2px!important;min-height:22px!important;margin-top:0!important;align-items:center!important}
+    .variant-dot{width:14px!important;height:14px!important;min-width:14px!important;flex:0 0 14px!important;border:0!important;border-radius:50%!important;padding:0!important;margin:0!important;background-origin:border-box!important;background-clip:border-box!important;background-repeat:no-repeat!important;background-size:100% 100%!important;box-shadow:inset 0 0 0 1px rgba(61,53,46,.22),0 1px 2px rgba(61,53,46,.12)!important;transition:transform .12s ease,box-shadow .12s ease!important}
+    .variant-dot:hover{transform:scale(1.16)!important}
+    .variant-dot.active{transform:scale(1.06)!important;border:0!important;box-shadow:inset 0 0 0 1px rgba(61,53,46,.18),0 0 0 2px #fff,0 0 0 3.5px var(--teal)!important}
+    .detail-sel-dot,.cm-var-dot,#detail-variants-grid .detail-swatch{border:0!important;background-origin:border-box!important;background-clip:border-box!important;background-repeat:no-repeat!important;background-size:100% 100%!important;box-shadow:inset 0 0 0 1px rgba(61,53,46,.22)!important}
+    .item-card{height:100%!important;gap:7px!important;padding:13px 11px 12px!important}
+    .item-name{font-size:.88rem!important;line-height:1.28!important}
+    .item-var-preview{font-size:.73rem!important;color:var(--text-muted)!important;max-width:100%!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+    .item-card-foot{margin-top:auto;width:100%;display:flex;flex-direction:column;align-items:center;gap:8px;padding-top:4px}
+    .item-stepper{width:100%;max-width:132px;display:grid;grid-template-columns:30px minmax(28px,1fr) 30px;align-items:center;gap:2px;padding:3px;border-radius:999px;background:var(--surface-soft);border:1.5px solid var(--border)}
+    .step-btn{width:30px;height:28px;border:0;border-radius:999px;padding:0;display:inline-flex;align-items:center;justify-content:center;font-size:1.05rem;font-weight:800;line-height:1;cursor:pointer;transition:transform .08s ease,background-color .12s ease,color .12s ease}
+    .step-btn:active:not(:disabled){transform:scale(.92)}
+    .step-minus{background:transparent;color:var(--text)}
+    .step-minus:hover:not(:disabled){background:rgba(61,53,46,.08)}
+    .step-minus:disabled{color:var(--text-muted);opacity:.35;cursor:default}
+    .step-plus{background:var(--teal);color:#fff;box-shadow:0 2px 0 rgba(26,125,92,.28)}
+    .step-plus:hover{background:var(--teal-hover)}
+    .step-qty{text-align:center;font-family:var(--font-mono);font-size:.84rem;font-weight:800;color:var(--text-muted);font-variant-numeric:tabular-nums;user-select:none}
+    .step-qty.has-qty{color:var(--teal-hover)}
+  </style>
+  <style id="card-balance-overrides">
+    .item-var-preview,.variant-more{display:none!important}
+    .item-card{padding:11px 9px 10px!important;gap:5px!important;height:100%!important;border-radius:16px!important;border:1.5px solid var(--border)!important;background:#fff!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 3px 0 rgba(61,53,46,.07),0 6px 14px rgba(61,53,46,.04)!important;justify-content:flex-start!important;transition:transform .14s ease,border-color .14s ease,box-shadow .14s ease!important}
+    .item-card:hover{transform:translateY(-1px)!important;border-color:var(--border-strong)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 4px 0 rgba(61,53,46,.08),0 10px 20px rgba(61,53,46,.07)!important}
+    .item-card:active{transform:translateY(0)!important}
+    .item-card:focus:not(:focus-visible){outline:none!important;border-color:var(--border)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 3px 0 rgba(61,53,46,.07),0 6px 14px rgba(61,53,46,.04)!important}
+    .item-card:focus-visible{outline:none!important;border-color:var(--teal)!important;box-shadow:0 0 0 2.5px rgba(40,168,125,.22),0 3px 0 rgba(61,53,46,.07)!important}
+    .item-thumb{width:78px!important;height:78px!important;border-radius:14px!important;flex:0 0 auto!important;background:#F8F4EE!important;border:1px solid rgba(61,53,46,.08)!important;box-shadow:none!important;margin-bottom:2px!important;transition:background-color .14s ease,border-color .14s ease!important}
+    .item-card:hover .item-thumb{background:#F3EEE5!important;border-color:rgba(61,53,46,.14)!important}
+    .item-thumb img{width:60px!important;height:60px!important;object-fit:contain!important}
+    .item-name{width:100%!important;font-family:"Nunito","M PLUS Rounded 1c",ui-rounded,sans-serif!important;font-size:.78rem!important;font-weight:800!important;line-height:1.24!important;letter-spacing:-.012em!important;color:#3A322C!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;text-overflow:ellipsis!important;min-height:1.24em!important;max-height:2.48em!important;margin:0!important}
+    .item-card-foot{margin-top:auto!important;width:100%!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:flex-end!important;gap:6px!important;padding-top:3px!important;min-height:0!important}
+    .variant-dots{box-sizing:border-box!important;width:100%!important;display:flex!important;flex-wrap:nowrap!important;justify-content:center!important;align-items:center!important;gap:6px!important;padding:2px 4px!important;height:19px!important;min-height:19px!important;margin:0!important;overflow:visible!important}
+    .variant-dot{width:12px!important;height:12px!important;min-width:12px!important;flex:0 0 12px!important;box-shadow:inset 0 0 0 1px rgba(61,53,46,.18),0 1px 1px rgba(61,53,46,.08)!important}
+    .variant-dot:hover{transform:scale(1.16)!important}
+    .variant-dot.active{transform:scale(1.06)!important;box-shadow:inset 0 0 0 1px rgba(61,53,46,.14),0 0 0 1.5px #fff,0 0 0 2.75px var(--teal)!important}
+    .cm-dots-more{flex:0 0 auto!important;height:17px!important;min-width:22px!important;padding:0 5px!important;border-radius:999px!important;border:1px solid var(--border-strong)!important;background:#F6F2EA!important;color:#5D534A!important;font-family:"Nunito","M PLUS Rounded 1c",ui-rounded,sans-serif!important;font-size:.64rem!important;font-weight:800!important;line-height:1!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;cursor:pointer!important}
+    .cm-dots-more:hover{border-color:var(--teal)!important;color:var(--teal-hover)!important;background:#fff!important}
+    .item-stepper{box-sizing:border-box!important;width:100%!important;max-width:108px!important;height:28px!important;grid-template-columns:22px minmax(24px,1fr) 22px!important;align-items:center!important;padding:2px 3px!important;border-radius:999px!important;background:#FAF7F2!important;border:1px solid var(--border)!important;box-shadow:0 1px 0 rgba(61,53,46,.06)!important;transition:border-color .14s ease,background-color .14s ease!important}
+    .item-stepper:has(.step-qty.has-qty){background:rgba(40,168,125,.07)!important;border-color:rgba(40,168,125,.42)!important}
+    .step-btn{width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;aspect-ratio:1/1!important;padding:0 0 1px!important;border-radius:999px!important;font-family:"Nunito",ui-rounded,sans-serif!important;font-size:.92rem!important;font-weight:800!important;line-height:1!important;box-shadow:none!important}
+    .step-minus{background:transparent!important;color:#6E6257!important}
+    .step-minus:hover:not(:disabled){background:rgba(61,53,46,.08)!important}
+    .step-minus:disabled{opacity:.28!important}
+    .step-plus{background:var(--teal)!important;color:#fff!important;box-shadow:0 1.5px 0 rgba(26,125,92,.28)!important}
+    .step-plus:hover{background:var(--teal-hover)!important}
+    .step-qty,.order-thumb-qty{font-family:"Nunito","Fredoka","M PLUS Rounded 1c",ui-rounded,sans-serif!important;font-size:.8rem!important;font-weight:800!important;color:#9A8F82!important;font-variant-numeric:tabular-nums!important;letter-spacing:0!important}
+    .step-qty.has-qty{color:#1A7D5C!important}
+    .order-thumb-qty{font-size:.7rem!important;color:#fff!important}
+    @media (max-width:768px){
+      .item-thumb{width:70px!important;height:70px!important;border-radius:12px!important}
+      .item-thumb img{width:54px!important;height:54px!important}
+      .item-name{font-size:.75rem!important}
+      .variant-dots{flex-wrap:wrap!important;height:auto!important;min-height:18px!important;max-height:42px!important;gap:5px!important;padding:2px 3px!important}
+      .variant-dot{width:11px!important;height:11px!important;min-width:11px!important;flex:0 0 11px!important}
+      .item-stepper{max-width:100px!important;height:26px!important;grid-template-columns:20px minmax(22px,1fr) 20px!important}
+      .step-btn{width:20px!important;height:20px!important;min-width:20px!important;min-height:20px!important;font-size:.85rem!important}
+    }
+  </style>
+  <style id="modal-polish-v2">
+    #detail-modal{backdrop-filter:blur(6px)!important;-webkit-backdrop-filter:blur(6px)!important;background:rgba(46,39,34,.38)!important}
+    #detail-modal>div{max-width:618px!important;width:calc(100vw - 24px)!important;border-radius:26px!important;border:2.5px solid var(--border)!important;box-shadow:inset 0 2px 0 rgba(255,255,255,.95),0 8px 0 var(--ledge),0 24px 60px rgba(45,38,32,.26)!important;padding:20px 22px 20px!important;background:linear-gradient(180deg,#FFFFFF 0%,#FCF9F4 100%)!important}
+    #detail-card-inner{display:flex;flex-direction:column;gap:14px}
+    .dm-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+    .dm-cat{font-family:"Nunito",ui-rounded,sans-serif;font-size:.67rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#6E6257;background:linear-gradient(180deg,#FFFFFF,#F4EFE6);border:1.5px solid var(--border);box-shadow:inset 0 1px 0 #fff,0 2px 0 var(--ledge);padding:3px 10px;border-radius:999px}
+    .dm-close{width:34px;height:34px;border-radius:999px;border:2px solid var(--border);background:linear-gradient(180deg,#FFFFFF,#F3EEE5);color:#5D534A;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:inset 0 1.5px 0 #fff,0 3px 0 var(--ledge);transition:transform .08s ease,background-color .12s ease,box-shadow .08s ease}
+    .dm-close:hover{background:linear-gradient(180deg,#FFFFFF,#EDE6DA);color:#2F2823}
+    .dm-close:active{transform:translateY(2px);box-shadow:inset 0 1px 0 #fff,0 1px 0 var(--ledge)}
+    .dm-hero{display:flex;align-items:center;gap:16px}
+    .dm-pedestal{flex:0 0 104px;width:104px;height:104px;border-radius:22px;background:linear-gradient(180deg,#FFFDF9 0%,#F3EDE2 100%);border:2px solid var(--border);box-shadow:inset 0 2px 0 #fff,inset 0 -3px 0 rgba(61,53,46,.05),0 4px 0 var(--ledge);display:flex;align-items:center;justify-content:center}
+    .dm-pedestal img{width:84px;height:84px;object-fit:contain;filter:drop-shadow(0 3px 4px rgba(61,53,46,.14))}
+    .dm-hero-info{min-width:0;flex:1;display:flex;flex-direction:column;gap:5px}
+    .dm-title{margin:0;font-family:"Nunito","M PLUS Rounded 1c",ui-rounded,sans-serif;font-size:1.28rem;font-weight:900;line-height:1.18;letter-spacing:-.02em;color:#2F2823}
+    .dm-alts{display:flex;flex-wrap:wrap;gap:2px 10px;font-size:.76rem;color:#84796D;line-height:1.35}
+    .dm-alts b{font-weight:700;opacity:.78;margin-right:2px}
+    .dm-alts span+span::before{content:"·";margin-right:10px;opacity:.5}
+    .dm-chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
+    .dm-sel-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px 4px 8px;border-radius:999px;background:linear-gradient(180deg,#F7FDFA,#E7F7F0);border:1.5px solid rgba(40,168,125,.42);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 2px 0 rgba(26,125,92,.2);font-family:"Nunito",ui-rounded,sans-serif;font-size:.77rem;font-weight:800;color:#1A7D5C}
+    .dm-sel-dot{width:11px;height:11px;flex:0 0 11px;border-radius:50%;background-origin:border-box;background-repeat:no-repeat;background-size:100% 100%;box-shadow:inset 0 0 0 1px rgba(61,53,46,.22)}
+    .dm-hex-btn{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:9px;border:1.5px solid transparent;background:transparent;font-family:var(--font-mono);font-size:.7rem;font-weight:700;color:#93877A;cursor:pointer;transition:all .12s ease}
+    .dm-hex-btn svg{width:12px;height:12px}
+    .dm-hex-btn:hover{background:#fff;border-color:var(--border);box-shadow:0 2px 0 var(--ledge);color:#4D443C}
+    .dm-sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .dm-sec-title{display:inline-flex;align-items:center;gap:7px;font-family:"Nunito",ui-rounded,sans-serif;font-size:.84rem;font-weight:800;color:#473E37}
+    .dm-count{font-size:.71rem;font-weight:800;color:#5E544B;background:#F3EEE5;border:1.5px solid var(--border);box-shadow:0 1.5px 0 var(--ledge);padding:1px 8px;border-radius:999px}
+    .dm-search{height:34px;width:min(220px,100%);padding:0 13px;border-radius:999px;border:2px solid var(--border);background:#FAF7F2;box-shadow:inset 0 2px 4px rgba(61,53,46,.07);font-family:"Nunito",ui-rounded,sans-serif;font-size:.78rem;font-weight:700;color:#3A322C;outline:none;transition:border-color .14s ease,background-color .14s ease,box-shadow .14s ease}
+    .dm-search:focus{background:#fff;border-color:var(--teal);box-shadow:inset 0 1px 2px rgba(40,168,125,.08),0 0 0 3px rgba(40,168,125,.16)}
+    .dm-tray-wrap{position:relative;border-radius:18px;overflow:hidden;border:2px solid var(--border);background:#F2ECE2;box-shadow:inset 0 3px 6px rgba(61,53,46,.08),inset 0 -1px 0 rgba(255,255,255,.8)}
+    .dm-tray-wrap .dm-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important;padding:11px 11px 14px!important;max-height:282px!important;overflow-y:auto!important;background:transparent!important;border:0!important;border-radius:0!important;scrollbar-width:thin}
+    .dm-tray-fade{position:absolute;left:0;right:0;bottom:0;height:24px;background:linear-gradient(to top,#F2ECE2 18%,rgba(242,236,226,0));pointer-events:none;opacity:0;transition:opacity .16s ease}
+    .dm-tray-wrap.has-more .dm-tray-fade{opacity:1}
+    #detail-variants-grid>button,#detail-variants-grid [data-variant-idx]{position:relative!important;min-width:0!important;overflow:hidden!important;padding:9px 6px 8px!important;border-radius:15px!important;border:2px solid var(--border)!important;background:linear-gradient(180deg,#FFFFFF 0%,#FCF9F4 100%)!important;box-shadow:inset 0 1.5px 0 #fff,0 3.5px 0 var(--ledge),0 5px 10px rgba(61,53,46,.05)!important;display:flex!important;flex-direction:column!important;align-items:center!important;gap:5px!important;cursor:pointer!important;transition:transform .1s ease,border-color .12s ease,background-color .12s ease,box-shadow .1s ease!important}
+    #detail-variants-grid>button:hover,#detail-variants-grid [data-variant-idx]:hover{border-color:rgba(40,168,125,.55)!important;transform:translateY(-2px)!important;box-shadow:inset 0 1.5px 0 #fff,0 5px 0 rgba(40,168,125,.22),0 8px 14px rgba(61,53,46,.08)!important}
+    #detail-variants-grid>button:active,#detail-variants-grid [data-variant-idx]:active{transform:translateY(2px)!important;box-shadow:inset 0 1.5px 0 #fff,0 1px 0 var(--ledge)!important}
+    #detail-variants-grid .active,#detail-variants-grid .selected,#detail-variants-grid [aria-pressed="true"]{border-color:var(--teal)!important;background:linear-gradient(180deg,#F7FDFA 0%,#E8F8F1 100%)!important;box-shadow:inset 0 1.5px 0 #fff,0 4px 0 rgba(26,125,92,.32),0 0 0 2px rgba(40,168,125,.14)!important}
+    #detail-variants-grid .detail-var-img{width:54px!important;height:54px!important;background:transparent!important;border:0!important;box-shadow:none!important;display:flex!important;align-items:center!important;justify-content:center!important}
+    #detail-variants-grid .detail-var-img img{width:50px!important;height:50px!important;object-fit:contain!important;filter:drop-shadow(0 2px 3px rgba(61,53,46,.12))}
+    #detail-variants-grid .detail-var-lbl{display:flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;width:100%!important;min-width:0!important;font-family:"Nunito",ui-rounded,sans-serif!important;font-size:.71rem!important;font-weight:800!important;color:#463D36!important;overflow:hidden!important}
+    #detail-variants-grid .cm-v2-dot{flex:0 0 10px!important;width:10px!important;height:10px!important;min-width:10px!important;border-radius:50%!important;border:0!important;background-origin:border-box!important;background-repeat:no-repeat!important;background-size:100% 100%!important;box-shadow:inset 0 0 0 1px rgba(61,53,46,.22)!important}
+    #detail-variants-grid .cm-v2-txt{min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+    #detail-variants-grid .detail-var-check{top:5px!important;right:5px!important;width:18px!important;height:18px!important;font-size:.62rem!important;border:1.5px solid #fff!important;box-shadow:0 2px 0 rgba(26,125,92,.3)!important}
+    .dm-foot{display:flex;flex-direction:column;gap:11px;padding-top:12px;border-top:2px solid var(--border)}
+    .dm-meter-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:"Nunito",ui-rounded,sans-serif;font-size:.78rem;font-weight:800;color:#6E6257}
+    .dm-meter{flex:1;max-width:168px;height:8px;border-radius:999px;background:#EAE3D7;box-shadow:inset 0 1.5px 2px rgba(61,53,46,.12);overflow:hidden}
+    .dm-meter span{display:block;height:100%;border-radius:999px;background:linear-gradient(180deg,#37C998 0%,var(--teal) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.35);transition:width .18s ease}
+    .dm-actions{display:grid;grid-template-columns:1.35fr .85fr .85fr 1fr;gap:9px}
+    .dm-btn{height:40px;border-radius:14px;border:2px solid var(--border);background:linear-gradient(180deg,#FFFFFF 0%,#F8F4EC 100%);color:#3A322C;font-family:"Nunito",ui-rounded,sans-serif;font-size:.84rem;font-weight:800;cursor:pointer;box-shadow:inset 0 1.5px 0 #fff,0 4px 0 var(--ledge);transition:transform .08s ease,box-shadow .08s ease,background-color .12s ease}
+    .dm-btn:hover:not(:disabled){background:linear-gradient(180deg,#FFFFFF 0%,#F2ECE1 100%)}
+    .dm-btn:active:not(:disabled){transform:translateY(2.5px);box-shadow:inset 0 1px 0 #fff,0 1.5px 0 var(--ledge)}
+    .dm-btn:disabled{opacity:.45;cursor:default;box-shadow:inset 0 1px 0 #fff,0 2px 0 var(--ledge)}
+    .dm-btn-primary{background:linear-gradient(180deg,#34C293 0%,var(--teal) 100%);border-color:#1F8E69;color:#fff;box-shadow:inset 0 1.5px 0 rgba(255,255,255,.36),0 4px 0 #1A7D5C}
+    .dm-btn-primary:hover:not(:disabled){background:linear-gradient(180deg,#2EB688 0%,var(--teal-hover) 100%)}
+    .dm-btn-primary:active:not(:disabled){box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 1.5px 0 #1A7D5C}
+    .dm-btn-soft{background:linear-gradient(180deg,#FFFBF3 0%,#F1EADF 100%);border-color:var(--border-strong);box-shadow:inset 0 1.5px 0 #fff,0 4px 0 rgba(168,154,132,.52)}
+    .order-thumb-qty{border:1.5px solid #fff!important;box-shadow:0 1.5px 3px rgba(61,53,46,.28)!important;right:-3px!important;bottom:-3px!important;padding:1px 5px!important}
+    @media (max-width:560px){
+      #detail-modal>div{padding:16px!important}
+      .dm-pedestal{flex:0 0 82px;width:82px;height:82px}
+      .dm-pedestal img{width:64px;height:64px}
+      .dm-tray-wrap .dm-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+      .dm-actions{grid-template-columns:1fr 1fr}
+      .dm-search{width:100%}
+    }
+  </style>
+  <style id="layout-lock-overrides">
+    html,body{overscroll-behavior:none!important;overflow-x:clip!important}
+    body.cm-topbar-locked{padding-top:var(--cm-topbar-h,68px)!important;box-sizing:border-box!important}
+    .topbar.cm-topbar-fixed{position:fixed!important;top:0!important;left:0!important;right:0!important;width:100%!important;margin:0!important;z-index:900!important;overscroll-behavior:none!important}
+    .cm-right-slot{display:none}
+    @media (min-width:980px){
+      body.cm-store-fixed .cm-store-lca{align-items:start!important;overflow:visible!important}
+      body.cm-store-fixed .cm-store-left{height:auto!important;max-height:none!important;overflow:visible!important;padding-bottom:36px!important}
+      body.cm-store-fixed .cm-right-slot{display:block!important;visibility:hidden!important;pointer-events:none!important;min-height:1px!important}
+      body.cm-store-fixed .cm-store-right{position:fixed!important;top:var(--cm-right-top,88px)!important;left:var(--cm-right-left,auto)!important;width:var(--cm-right-w,340px)!important;max-width:var(--cm-right-w,340px)!important;margin:0!important;z-index:890!important;height:auto!important;max-height:none!important;overflow:visible!important;overscroll-behavior:none!important;box-sizing:border-box!important}
+      body.cm-store-fixed .cm-store-right.cm-right-needs-scroll{max-height:calc(100dvh - var(--cm-right-top,88px) - 14px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;scrollbar-width:thin}
+    }
+    @media (min-width:980px) and (max-height:840px){
+      body.cm-store-fixed .cm-store-right{gap:10px!important}
+      body.cm-store-fixed .cm-store-right .card{padding:12px 14px!important}
+      body.cm-store-fixed #pocket-grid{gap:4px!important;padding:6px!important}
+      body.cm-store-fixed #order-form{gap:8px!important}
+    }
+    @media (min-width:980px) and (max-height:700px){
+      body.cm-store-fixed .cm-store-right{gap:8px!important}
+      body.cm-store-fixed .cm-store-right .card{padding:10px 12px!important}
+      body.cm-store-fixed #pocket-grid{gap:3px!important;padding:5px!important}
+      body.cm-store-fixed #pocket-grid>*{min-height:0!important;height:28px!important;aspect-ratio:auto!important}
+      body.cm-store-fixed #order-form{gap:6px!important}
+      body.cm-store-fixed #order-form input,body.cm-store-fixed #order-form button[type="submit"]{padding-top:7px!important;padding-bottom:7px!important}
+    }
+  </style>
+  <style id="post-order-flow-overrides">
+    body.cm-page-orders #live-order-dock {
+      display: none !important;
+    }
+    [data-cm-timer], .cm-pill-meta, .cm-nunito-timer, .count-pill, .cm-pill-meta, .cm-timer-val {
+      font-family: "Nunito", "Fredoka", "M PLUS Rounded 1c", ui-rounded, sans-serif !important;
+      font-variant-numeric: tabular-nums !important;
+      letter-spacing: 0.01em !important;
+    }
+  </style>
+  <style id="dodo-merge-orderid-overrides">
+    .cm-dodo-val, .cm-pill-dodo, .order-id, [data-copy-order-id], .cm-timer-val, .cm-pill-meta {
+      font-family: "Nunito", "Fredoka", "M PLUS Rounded 1c", ui-rounded, sans-serif !important;
+      font-variant-numeric: tabular-nums !important;
+    }
+    .cm-dodo-val { letter-spacing: 0.14em !important; font-weight: 900 !important; }
+    .cm-pill-dodo { letter-spacing: 0.08em !important; font-weight: 900 !important; }
+    .order-id, [data-copy-order-id] { letter-spacing: 0.03em !important; font-weight: 800 !important; }
+    .cm-timer-sub { display: none !important; }
+
+    .cm-timer-card.cm-dodo-merged {
+      background: linear-gradient(180deg, #F4FCF8 0%, #E7F7F0 100%) !important;
+      border: 2px solid rgba(40, 168, 125, 0.44) !important;
+      border-radius: 16px !important;
+      padding: 11px 13px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 9px !important;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.8), 0 3px 0 rgba(26, 125, 92, 0.18) !important;
+    }
+    .cm-timer-card.cm-dodo-merged.compact { padding: 10px 12px !important; border-radius: 15px !important; gap: 8px !important; }
+    .cm-timer-card.cm-dodo-merged.warn {
+      background: linear-gradient(180deg, #FFFBF0 0%, #FDF2D6 100%) !important;
+      border-color: var(--amber-border) !important;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.8), 0 3px 0 rgba(180, 120, 20, 0.18) !important;
+    }
+    .cm-timer-card.cm-dodo-merged.urgent {
+      background: linear-gradient(180deg, #FFF6F5 0%, #FCE9E7 100%) !important;
+      border-color: var(--danger-border) !important;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.8), 0 3px 0 rgba(185, 65, 55, 0.18) !important;
+    }
+    .cm-dt-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .cm-timer-card.cm-dodo-merged .cm-dodo-lbl {
+      font-family: "Nunito", "M PLUS Rounded 1c", ui-rounded, sans-serif !important;
+      font-size: 0.72rem !important;
+      font-weight: 800 !important;
+      color: var(--teal-hover) !important;
+      letter-spacing: 0.04em !important;
+    }
+    .cm-timer-card.cm-dodo-merged.warn .cm-dodo-lbl { color: var(--amber-text) !important; }
+    .cm-timer-card.cm-dodo-merged.urgent .cm-dodo-lbl { color: var(--danger) !important; }
+    .cm-timer-card.cm-dodo-merged .cm-timer-row {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      padding: 3px 9px !important;
+      border-radius: 999px !important;
+      background: rgba(255, 255, 255, 0.82) !important;
+      border: 1.5px solid rgba(40, 168, 125, 0.28) !important;
+    }
+    .cm-timer-card.cm-dodo-merged.warn .cm-timer-row { border-color: var(--amber-border) !important; }
+    .cm-timer-card.cm-dodo-merged.urgent .cm-timer-row { border-color: var(--danger-border) !important; }
+    .cm-timer-card.cm-dodo-merged .cm-timer-lbl {
+      font-family: "Nunito", "M PLUS Rounded 1c", ui-rounded, sans-serif !important;
+      font-size: 0.69rem !important;
+      font-weight: 800 !important;
+      gap: 4px !important;
+      line-height: 1 !important;
+    }
+    .cm-timer-card.cm-dodo-merged .cm-timer-lbl svg { width: 12px !important; height: 12px !important; }
+    .cm-timer-card.cm-dodo-merged .cm-timer-val {
+      font-size: 0.88rem !important;
+      font-weight: 900 !important;
+      line-height: 1 !important;
+      color: var(--teal-shadow) !important;
+    }
+    .cm-timer-card.cm-dodo-merged.warn .cm-timer-val { color: var(--amber-text) !important; }
+    .cm-timer-card.cm-dodo-merged.urgent .cm-timer-val { color: var(--danger) !important; }
+    .cm-dt-main {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .cm-timer-card.cm-dodo-merged .cm-dodo-val {
+      font-size: 1.62rem !important;
+      line-height: 1.05 !important;
+      color: var(--teal-shadow) !important;
+    }
+    .cm-timer-card.cm-dodo-merged.compact .cm-dodo-val { font-size: 1.44rem !important; }
+    .cm-timer-card.cm-dodo-merged.warn .cm-dodo-val { color: var(--text) !important; }
+    .cm-timer-card.cm-dodo-merged.urgent .cm-dodo-val { color: var(--text) !important; }
+    .cm-dt-main button { flex: 0 0 auto !important; }
+    .cm-dt-track {
+      width: 100% !important;
+      height: 6px !important;
+      border-radius: 999px !important;
+      background: rgba(61, 53, 46, 0.1) !important;
+      overflow: hidden !important;
+      display: block !important;
+      flex: none !important;
+    }
+    .cm-dt-fill {
+      height: 100% !important;
+      border-radius: 999px !important;
+      background: var(--teal) !important;
+      transition: width 0.45s linear, background-color 0.25s ease !important;
+    }
+    .cm-timer-card.cm-dodo-merged.warn .cm-dt-fill { background: var(--amber) !important; }
+    .cm-timer-card.cm-dodo-merged.urgent .cm-dt-fill { background: var(--danger) !important; }
+  </style>
+  <style id="lifecycle-v2-overrides">
+    [data-cm-v2-timer], .cm-timer-val, .cm-pill-meta {
+      font-family: "Nunito", "Fredoka", "M PLUS Rounded 1c", ui-rounded, sans-serif !important;
+      font-variant-numeric: tabular-nums !important;
+    }
+    .cm-v2-steps {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 5px;
+      width: 100%;
+    }
+    .cm-v2-step {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      min-width: 0;
+    }
+    .cm-v2-bar {
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(61, 53, 46, 0.12);
+      transition: background-color 0.25s ease;
+    }
+    .cm-v2-lbl {
+      font-family: "Nunito", "M PLUS Rounded 1c", ui-rounded, sans-serif;
+      font-size: 0.68rem;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+    .cm-v2-step.done .cm-v2-bar { background: var(--teal); }
+    .cm-v2-step.done .cm-v2-lbl { color: var(--teal-hover); }
+    .cm-v2-step.active .cm-v2-bar { background: var(--teal); box-shadow: 0 0 0 2px rgba(40, 168, 125, 0.16); }
+    .cm-v2-step.active .cm-v2-lbl { color: var(--teal-shadow); }
+    .cm-v2-step.active.amber .cm-v2-bar { background: var(--amber); box-shadow: 0 0 0 2px rgba(217, 138, 0, 0.16); }
+    .cm-v2-step.active.amber .cm-v2-lbl { color: var(--amber-text); }
+    .cm-v2-step.failed .cm-v2-bar { background: var(--danger); }
+    .cm-v2-step.failed .cm-v2-lbl { color: var(--danger); }
+
+    .cm-timer-card.cm-pickup-card {
+      background: linear-gradient(180deg, #F3FCF8 0%, #E5F6EE 100%) !important;
+      border: 2px solid rgba(40, 168, 125, 0.45) !important;
+      border-radius: 15px !important;
+      padding: 11px 13px !important;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.8), 0 3px 0 rgba(26, 125, 92, 0.16) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 8px !important;
+    }
+    .cm-timer-card.cm-pickup-card.warn {
+      background: linear-gradient(180deg, #FFFBF0 0%, #FDF2D6 100%) !important;
+      border-color: var(--amber-border) !important;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.8), 0 3px 0 rgba(180, 120, 20, 0.16) !important;
+    }
+    .cm-timer-card.cm-pickup-card.urgent {
+      background: linear-gradient(180deg, #FFF6F5 0%, #FCE9E7 100%) !important;
+      border-color: var(--danger-border) !important;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.8), 0 3px 0 rgba(185, 65, 55, 0.16) !important;
+    }
+    .cm-pickup-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-family: "Nunito", "M PLUS Rounded 1c", ui-rounded, sans-serif;
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(40, 168, 125, 0.14);
+      color: var(--teal-hover);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+    .cm-dodo-pass.cm-arrived-compact {
+      padding: 7px 11px !important;
+      border-radius: 12px !important;
+      gap: 8px !important;
+      background: var(--surface-soft) !important;
+      border: 1.5px solid var(--border) !important;
+      box-shadow: none !important;
+    }
+    .cm-dodo-pass.cm-arrived-compact .cm-dodo-val {
+      font-size: 1.05rem !important;
+      color: var(--text) !important;
+      letter-spacing: 0.1em !important;
+    }
+    .cm-dodo-pass.cm-arrived-compact > div:first-child {
+      display: flex !important;
+      align-items: center !important;
+      gap: 8px !important;
+      flex-wrap: wrap !important;
+    }
+    .cm-dodo-pass.cm-arrived-compact button {
+      padding: 4px 10px !important;
+      font-size: 0.74rem !important;
+    }
+    .cm-timer-card .cm-timer-sub { display: none !important; }
   </style>
 </head>
 <body class="modal-open">
@@ -2733,7 +3542,21 @@ button, input, select {
         </div>
       </div>
 
-      <div class="chips-row" id="order-filter-pills"></div>
+      <div class="card cm-orders-toolbar">
+        <div class="cm-orders-top-row">
+          <div class="cm-orders-search-box">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="M20 20l-3.8-3.8"></path>
+            </svg>
+            <input type="search" id="orders-search-input" class="cm-orders-search-input" autocomplete="off" />
+            <button type="button" id="orders-search-clear" class="search-clear" aria-label="Clear">×</button>
+          </div>
+          <select id="orders-sort" class="cm-orders-sort" aria-label="Sort orders"></select>
+          <span class="cm-orders-count" id="orders-shown-count"></span>
+        </div>
+        <div class="chips-row" id="order-filter-pills"></div>
+      </div>
       <div id="orders-list-wrap" class="orders-list"></div>
     </div>
   </section>
@@ -2887,6 +3710,11 @@ button, input, select {
     </div>
   </div>
 
+  <!-- Order Detail Modal -->
+  <div id="order-detail-modal" class="cm-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="cm-od-title">
+    <div class="cm-dialog" id="order-detail-card-inner"></div>
+  </div>
+
   <!-- Firebase Firestore Bridge -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
@@ -3009,7 +3837,27 @@ button, input, select {
     }
 
     function genOrderDocId() {
-      return "ord_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 8);
+      const d = new Date();
+      const yy = String(d.getFullYear()).slice(-2);
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      const all = alpha + "0123456789";
+      const randIdx = (n) => {
+        if (window.crypto && crypto.getRandomValues) {
+          const arr = new Uint32Array(1);
+          crypto.getRandomValues(arr);
+          return arr[0] % n;
+        }
+        return Math.floor(Math.random() * n);
+      };
+      let suffix = "";
+      for (let attempt = 0; attempt < 24; attempt++) {
+        let cand = "";
+        for (let i = 0; i < 4; i++) cand += all[randIdx(all.length)];
+        if ((cand.match(/[A-Z]/g) || []).length >= 2) { suffix = cand; break; }
+      }
+      if (!suffix) suffix = alpha[randIdx(26)] + randIdx(10) + alpha[randIdx(26)] + randIdx(10);
+      return `${yy}${mm}${suffix}`;
     }
 
     function genLogDocId() {
@@ -3523,8 +4371,7 @@ button, input, select {
   <!-- Main Storefront Application -->
   <script>
     const DEFAULT_API_BASE_URL = "https://desktop-2d72cbn.tailed212c.ts.net";
-    const ITEMS_DATA_URL =
-      "https://raw.githubusercontent.com/Norviah/animal-crossing/refs/heads/master/json/combined/Items.min.json";
+    const LOCAL_ITEMS_URL = "./items.json";
     const LEAF_FALLBACK_URL = "https://acnhcdn.com/latest/MenuIcon/Leaf.png";
 
     const MAX_POCKET = 40;
@@ -3564,13 +4411,13 @@ button, input, select {
         walletBadgeItems: "{n} 件額度",
         walletBadgePassActive: "限時卡 {t}",
         walletBadgePassReady: "限時卡待啟用",
-        summaryLineCredits: "背包：{x}/40 件 | 派送後餘額：{y} 件",
+        summaryLineCredits: "背包：{x}/40 件 · 派送後餘額：{y} 點",
         summaryLinePassActive: "背包：{x}/40 件 | 限時暢拿生效中：剩餘 {t}",
         summaryLinePassReady: "背包：{x}/40 件 | 限時卡待啟用：{t}（首次派送開始）",
         ruleMin10: "單筆派送至少需要 10 件物品（目前 {x}/10）",
-        ruleExactRemainder: "餘額不足 10 件，請放滿剩餘 {b} 件一次派送",
+        ruleExactRemainder: "目前剩餘 {b} 點（低於 10 點），請恰好放入 {b} 件物品一次派送",
         ruleNoBalance: "額度為 0，請先至「錢包與帳號」兌換卡密",
-        ruleExceedsBalance: "背包數量超過目前餘額（{b} 件）",
+        ruleExceedsBalance: "請移出多餘物品（目前餘額僅 {b} 點），或先兌換卡密",
         addedToast: "已加入 {n} 件：{name}",
         removedToast: "已移出：{name}",
         pocketFull: "背包已滿（40/40）",
@@ -3672,7 +4519,7 @@ button, input, select {
           Tops: "服飾",
           Accessories: "飾品/鞋包",
           Tools: "工具",
-          Recipes: "配方",
+          Plants: "植物",
           Materials: "素材",
           ArtMusic: "藝術/音樂",
         },
@@ -3718,13 +4565,13 @@ button, input, select {
         walletBadgeItems: "{n} items",
         walletBadgePassActive: "Pass {t}",
         walletBadgePassReady: "Pass Ready",
-        summaryLineCredits: "Pocket: {x}/40 items | Balance After Flight: {y} items",
+        summaryLineCredits: "Pocket: {x}/40 · Credits after: {y}",
         summaryLinePassActive: "Pocket: {x}/40 items | Timed Pass Active: {t} left",
         summaryLinePassReady: "Pocket: {x}/40 items | Timed Pass Ready: {t} (starts on flight)",
         ruleMin10: "Minimum 10 items per flight ({x}/10).",
-        ruleExactRemainder: "Balance under 10 — fill all {b} remaining credits to dispatch.",
+        ruleExactRemainder: "Balance is under 10 — include exactly {b} item(s) to dispatch.",
         ruleNoBalance: "No credits left. Redeem a code in Account & Wallet.",
-        ruleExceedsBalance: "Pocket exceeds your {b} remaining credits.",
+        ruleExceedsBalance: "Remove extra items ({b} credits left) or redeem a code.",
         addedToast: "Added {n}: {name}",
         removedToast: "Removed: {name}",
         pocketFull: "Pocket is full (40/40)",
@@ -3826,7 +4673,7 @@ button, input, select {
           Tops: "Apparel",
           Accessories: "Accessories",
           Tools: "Tools",
-          Recipes: "Recipes",
+          Plants: "Plants",
           Materials: "Materials",
           ArtMusic: "Art & Music",
         },
@@ -3872,13 +4719,13 @@ button, input, select {
         walletBadgeItems: "残り {n} 個",
         walletBadgePassActive: "パス {t}",
         walletBadgePassReady: "パス待機中",
-        summaryLineCredits: "ポケット: {x}/40 個 | 送信後残高: {y} 個",
+        summaryLineCredits: "ポケット: {x}/40 個 · 送信後残高: {y} クレジット",
         summaryLinePassActive: "ポケット: {x}/40 個 | 時間制パス有効: 残り {t}",
         summaryLinePassReady: "ポケット: {x}/40 個 | 時間制パス待機中: {t}（初回送信で開始）",
         ruleMin10: "1回あたり最低10個必要です（現在 {x}/10）",
-        ruleExactRemainder: "残高10個未満のため、残り {b} 個すべて詰めてください",
+        ruleExactRemainder: "残高が10未満のため、ちょうど {b} 個入れて送信してください",
         ruleNoBalance: "残高がありません。アカウントでコードを引き換えてください",
-        ruleExceedsBalance: "残高（{b} 個）を超えています",
+        ruleExceedsBalance: "余分なアイテムを外してください（残り {b} クレジット）",
         addedToast: "{n} 個追加：{name}",
         removedToast: "削除：{name}",
         pocketFull: "ポケットが満杯です（40/40）",
@@ -3980,7 +4827,7 @@ button, input, select {
           Tops: "服",
           Accessories: "アクセ",
           Tools: "道具",
-          Recipes: "レシピ",
+          Plants: "植物",
           Materials: "素材",
           ArtMusic: "美術/音楽",
         },
@@ -4008,7 +4855,7 @@ button, input, select {
       "Tops",
       "Accessories",
       "Tools",
-      "Recipes",
+      "Plants",
       "Materials",
       "ArtMusic",
     ];
@@ -4059,8 +4906,12 @@ button, input, select {
       orders: [],
       walletLogs: [],
       orderFilter: "all",
+      orderSearch: "",
+      orderSort: "newest",
       lastOfflineDraft: null,
       detailItemId: null,
+      detailVarFilter: "",
+      detailOrderId: null,
       toastTimer: null,
       searchTimer: null,
       countdownTimer: null,
@@ -4161,7 +5012,8 @@ button, input, select {
       const locked =
         !$("lang-gate").classList.contains("hidden") ||
         !$("auth-gate").classList.contains("hidden") ||
-        !$("detail-modal").classList.contains("hidden");
+        !$("detail-modal").classList.contains("hidden") ||
+        Boolean($("order-detail-modal") && !$("order-detail-modal").classList.contains("hidden"));
       document.body.classList.toggle("modal-open", locked);
     }
 
@@ -4337,6 +5189,22 @@ button, input, select {
           x: pocketCount,
           t: formatCountdown(ev.pass.remainingMs),
         });
+      } else if (pocketCount > Math.max(0, Number(state.user?.itemBalance || 0))) {
+        const curBal = Math.max(0, Number(state.user?.itemBalance || 0));
+        const over = pocketCount - curBal;
+        summary.textContent = state.lang === "zh"
+          ? `背包：${pocketCount}/40 件 · 超出 ${over} 點（目前 ${curBal} 點，請移出 ${over} 件或兌換卡密）`
+          : state.lang === "ja"
+          ? `ポケット: ${pocketCount}/40 個 · ${over} 超過（残高 ${curBal}、${over} 個外すかコード引き換え）`
+          : `Pocket: ${pocketCount}/40 items · ${over} over (${curBal} credits left — remove ${over} or redeem)`;
+      } else if (pocketCount > Math.max(0, Number(state.user?.itemBalance || 0))) {
+        const curBal = Math.max(0, Number(state.user?.itemBalance || 0));
+        const over = pocketCount - curBal;
+        summary.textContent = state.lang === "zh"
+          ? `背包：${pocketCount}/40 件 · 超出 ${over} 點（目前 ${curBal} 點，請移出 ${over} 件或兌換卡密）`
+          : state.lang === "ja"
+          ? `ポケット: ${pocketCount}/40 個 · ${over} 超過（残高 ${curBal}、${over} 個外すかコード引き換え）`
+          : `Pocket: ${pocketCount}/40 items · ${over} over (${curBal} credits left — remove ${over} or redeem)`;
       } else {
         summary.textContent = t("summaryLineCredits", {
           x: pocketCount,
@@ -4381,11 +5249,12 @@ button, input, select {
       if (s === "Housewares") return "Housewares";
       if (s === "Miscellaneous") return "Miscellaneous";
       if (s === "Wall-mounted" || s === "Ceiling Decor") return "Wall-mounted";
-      if (s === "Wallpaper" || s === "Floors" || s === "Rugs") return "Interior";
-      if (s === "Tops" || s === "Bottoms" || s === "Dress-Up") return "Tops";
+      if (["Wallpaper", "Floors", "Rugs", "Interior Structures"].includes(s)) return "Interior";
+      if (["Tops", "Bottoms", "Dress-Up"].includes(s)) return "Tops";
       if (["Accessories", "Headwear", "Socks", "Shoes", "Bags"].includes(s)) return "Accessories";
-      if (["Tools/Goods", "Tools", "Umbrellas", "Fencing", "Wetsuits"].includes(s)) return "Tools";
+      if (["ToolsGoods", "Tools/Goods", "Tools", "Umbrellas", "Fencing", "Wetsuits", "Clothing Other"].includes(s)) return "Tools";
       if (s === "Recipes") return "Recipes";
+      if (s === "Plants") return "Plants";
       if (["Artwork", "Music", "Photos", "Posters", "Gyroids"].includes(s)) return "ArtMusic";
       if (tg.includes("material") || ["Other", "Materials", "Fossils", "Fish", "Insects", "Sea Creatures"].includes(s)) {
         return "Materials";
@@ -4487,7 +5356,8 @@ button, input, select {
         if (variants.length === 0) continue;
 
         const hexTokens = variants.flatMap((v) => [v.hex, v.hex.slice(2)]);
-        const searchStr = [en, zh, zhTW, ja, sourceSheet, ...hexTokens].join(" ").toLowerCase();
+        const varTokens = variants.flatMap((v) => [v.label || "", ...(v.colors || [])]);
+        const searchStr = [en, zh, zhTW, ja, sourceSheet, ...hexTokens, ...varTokens].join(" ").toLowerCase();
 
         parsed.push({
           id: parsed.length,
@@ -4533,10 +5403,15 @@ button, input, select {
     }
 
     function getSwatchStyle(variant) {
-      const first = (variant.colors || [])[0];
-      const val = first && COLOR_SWATCHES[first];
-      if (!val) return "background-color:#D8D0C1";
-      return val.startsWith("conic-") ? `background:${val}` : `background-color:${val}`;
+      const cols = Array.isArray(variant.colors) ? variant.colors : [];
+      const c1 = cols[0] && COLOR_SWATCHES[cols[0]];
+      const c2 = cols[1] && COLOR_SWATCHES[cols[1]];
+      if (!c1) return "background-color:#D8D0C1";
+      if (c1.startsWith("conic-")) return `background:${c1}`;
+      if (c2 && c2 !== c1 && !c2.startsWith("conic-")) {
+        return `background:linear-gradient(135deg, ${c1} 48.5%, ${c2} 51.5%)`;
+      }
+      return `background-color:${c1}`;
     }
 
     async function fetchItemsDatabase() {
@@ -4545,10 +5420,12 @@ button, input, select {
       renderCatalog();
 
       try {
-        const res = await fetch(ITEMS_DATA_URL);
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const res = await fetch(LOCAL_ITEMS_URL, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status} loading items.json`);
         const data = await res.json();
-        if (!Array.isArray(data)) throw new Error("Invalid JSON");
+        if (!Array.isArray(data) || data.length === 0) {
+          throw new Error("items.json is empty or invalid JSON");
+        }
 
         const { items, hexLookup } = parseItemDatabase(data);
         state.allItems = items;
@@ -4560,7 +5437,7 @@ button, input, select {
         if (state.page === "purchases") renderOrdersPage();
       } catch (err) {
         state.isLoadingDb = false;
-        state.dbLoadError = err.message || "Network error";
+        state.dbLoadError = err.message || "Failed to load items.json";
         renderCatalog();
       }
     }
@@ -4715,7 +5592,7 @@ button, input, select {
       return loaded;
     }
 
-    function renderPocket() {
+    function renderPocket() { queueMicrotask(syncCardQtyBadges);
       const filledCount = getPocketCount();
       $("pocket-badge").textContent = `${filledCount}/${MAX_POCKET}`;
       $("mobile-bar-label").textContent = t("mobileBar", { count: filledCount });
@@ -4725,7 +5602,7 @@ button, input, select {
           if (!entry) return `<div class="pocket-slot"></div>`;
           const item = state.allItems[entry.itemId];
           const name = item ? getDisplayName(item) : entry.hex;
-          const tip = t("slotRemoveHint", { name: `${name} (${entry.hex})` });
+          const tip = t("slotRemoveHint", { name: `${name}${entry.label ? " · " + entry.label : ""} (${entry.hex})` });
           const bounce = idx === state.lastBouncedSlot ? "bounce" : "";
           return `<button type="button" class="pocket-slot filled ${bounce}" data-slot="${idx}" title="${escHtml(tip)}" aria-label="${escHtml(tip)}">${renderImg(entry.image, name)}</button>`;
         })
@@ -4788,17 +5665,57 @@ button, input, select {
             `</div>`
           : "";
 
+      const hasMulti = item.variants.length > 1;
+      const rawPrev = hasMulti ? (variant.label || (variant.colors && variant.colors.length ? variant.colors.join(" / ") : "")) : "";
+      const varPreview = typeof dedupeVarLbl === "function" ? dedupeVarLbl(rawPrev) : rawPrev;
+      const qty = getItemPocketQty(item.id);
+      const plusTip = hasMulti ? (state.lang === "zh" ? "選擇款式" : state.lang === "ja" ? "バリエーションを選択" : "Choose variant") : "+1";
       return `
         <article class="item-card" data-add-item="${item.id}" tabindex="0" role="button" aria-label="${escHtml(name)}">
-          <button type="button" class="item-info-btn" data-detail-item="${item.id}" aria-label="Details">i</button>
           <div class="item-thumb">${renderImg(variant.image, name, 'width="64" height="64"')}</div>
-          <div class="item-name">${escHtml(name)}</div>
-          <div class="item-hex">${escHtml(variant.hex)}</div>
-          ${dotsHtml}
+          <div class="item-name" title="${escHtml(name)}">${escHtml(name)}</div>
+          ${varPreview ? `<div class="item-var-preview" title="${escHtml(varPreview)}">${escHtml(varPreview)}</div>` : ""}
+          <div class="item-card-foot">
+            ${dotsHtml}
+            <div class="item-stepper" data-stepper-item="${item.id}">
+              <button type="button" class="step-btn step-minus" data-step-minus="${item.id}" aria-label="Remove 1 ${escHtml(name)}" ${qty === 0 ? "disabled" : ""}>−</button>
+              <span class="step-qty${qty > 0 ? " has-qty" : ""}" data-step-qty="${item.id}">${qty}</span>
+              <button type="button" class="step-btn step-plus" data-step-plus="${item.id}" title="${escHtml(plusTip)}" aria-label="${escHtml(plusTip)}">+</button>
+            </div>
+          </div>
         </article>
       `;
     }
-
+    function getItemPocketQty(itemId) {
+      let n = 0;
+      for (let i = 0; i < state.pocket.length; i++) if (state.pocket[i] && state.pocket[i].itemId === itemId) n++;
+      return n;
+    }
+    function removeOneItemFromPocket(itemId) {
+      const sel = state.selectedVariants.get(itemId) || 0;
+      let idx = -1;
+      for (let i = state.pocket.length - 1; i >= 0; i--) {
+        const p = state.pocket[i];
+        if (p && p.itemId === itemId && p.variantIdx === sel) { idx = i; break; }
+      }
+      if (idx === -1) {
+        for (let i = state.pocket.length - 1; i >= 0; i--) {
+          if (state.pocket[i] && state.pocket[i].itemId === itemId) { idx = i; break; }
+        }
+      }
+      if (idx !== -1) removeFromPocket(idx);
+    }
+    function syncCardQtyBadges() {
+      const c = new Map();
+      for (let i = 0; i < state.pocket.length; i++) if (state.pocket[i]) c.set(state.pocket[i].itemId, (c.get(state.pocket[i].itemId) || 0) + 1);
+      document.querySelectorAll("[data-step-qty]").forEach((el) => {
+        const q = c.get(Number(el.dataset.stepQty)) || 0;
+        el.textContent = String(q);
+        el.classList.toggle("has-qty", q > 0);
+        const m = el.parentElement && el.parentElement.querySelector(".step-minus");
+        if (m) m.disabled = q === 0;
+      });
+    }
     function updateSingleCard(itemId) {
       const item = state.allItems[itemId];
       const el = document.querySelector(`.item-card[data-add-item="${itemId}"]`);
@@ -4857,6 +5774,7 @@ button, input, select {
 
     function openDetailModal(itemId) {
       state.detailItemId = itemId;
+      state.detailVarFilter = "";
       renderDetailModal(itemId);
       $("detail-modal").classList.remove("hidden");
       syncModalLock();
@@ -4864,70 +5782,346 @@ button, input, select {
 
     function closeDetailModal() {
       state.detailItemId = null;
+      state.detailVarFilter = "";
       $("detail-modal").classList.add("hidden");
       syncModalLock();
     }
 
-    function renderDetailModal(itemId) {
-      const item = state.allItems[itemId];
-      if (!item) return;
-      const vIdx = state.selectedVariants.get(item.id) || 0;
-      const variant = item.variants[vIdx] || item.variants[0];
+    function renderDetailVariantsOnly(item, activeVariantIdx) {
+      const grid = $("detail-variants-grid");
+      if (!grid || !item) return;
+      const q = (state.detailVarFilter || "").trim().toLowerCase();
+      const filtered = q
+        ? item.variants.filter((v) => {
+            const hay = [v.label || "", ...(v.colors || []), v.hex, v.hex.slice(2)].join(" ").toLowerCase();
+            return hay.includes(q);
+          })
+        : item.variants;
 
-      const varGrid =
-        item.variants.length > 1
-          ? `<div class="label">${escHtml(t("allVariants", { n: item.variants.length }))}</div>
-             <div class="detail-variants">
-               ${item.variants
-                 .map(
-                   (v) => `
-                 <button type="button" class="detail-var ${v.idx === variant.idx ? "active" : ""}" data-detail-var="${v.idx}">
-                   <span class="detail-swatch" style="${getSwatchStyle(v)}"></span>
-                   <span>${escHtml(v.label || v.colors.join("/") || `#${v.idx + 1}`)}</span>
-                   <span style="font-family:var(--font-mono);color:var(--text-muted);font-size:0.62rem;">${escHtml(v.hex)}</span>
-                 </button>`
-                 )
-                 .join("")}
-             </div>`
-          : "";
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column:1/-1;text-align:center;color:var(--text-muted);font-size:0.8rem;font-weight:700;padding:18px 8px;">${escHtml(cmT("variantNoMatch"))}</div>`;
+        return;
+      }
 
-      $("detail-card-inner").innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <span class="count-pill">${escHtml(item.sourceSheet || item.category)}</span>
-          <button type="button" class="btn btn-ghost" id="detail-close-btn">${escHtml(t("close"))} ×</button>
-        </div>
-        <div class="detail-top">
-          <div class="detail-img-box">${renderImg(variant.image, getDisplayName(item), 'width="76" height="76"')}</div>
-          <div style="min-width:0;flex:1;display:flex;flex-direction:column;gap:3px;">
-            <h3 id="detail-title" style="margin:0;font-size:1.1rem;font-weight:800;">${escHtml(getDisplayName(item))}</h3>
-            <div style="font-size:0.78rem;color:var(--text-muted);">EN: ${escHtml(item.en)}</div>
-            ${item.zh ? `<div style="font-size:0.78rem;color:var(--text-muted);">中文: ${escHtml(item.zh)}</div>` : ""}
-            ${item.ja ? `<div style="font-size:0.78rem;color:var(--text-muted);">日本語: ${escHtml(item.ja)}</div>` : ""}
-            <div style="margin-top:3px;"><span class="item-hex">${escHtml(variant.hex)}</span></div>
-          </div>
-        </div>
-        ${varGrid}
-        <div class="detail-actions">
-          <button type="button" class="btn btn-primary" id="detail-add-1">${escHtml(t("add1"))}</button>
-          <button type="button" class="btn btn-secondary" id="detail-add-10">${escHtml(t("add10"))}</button>
-          <button type="button" class="btn btn-secondary" id="detail-fill-40">${escHtml(t("fill40"))}</button>
-        </div>
-      `;
+      grid.innerHTML = filtered
+        .map((v) => {
+          const isAct = v.idx === activeVariantIdx;
+          const lbl = v.label || (v.colors && v.colors.length ? v.colors.join("/") : `#${v.idx + 1}`);
+          return `
+            <button type="button" class="detail-var ${isAct ? "active" : ""}" data-detail-var="${v.idx}" title="${escHtml(lbl)}">
+              ${isAct ? `<span class="detail-var-check">✓</span>` : ""}
+              <span class="detail-var-img">${renderImg(v.image, lbl, 'width="46" height="46"')}</span>
+              <span class="detail-var-lbl">
+                <span class="detail-sel-dot" style="${getSwatchStyle(v)}"></span>
+                <span>${escHtml(lbl)}</span>
+              </span>
+              <span style="font-family:var(--font-mono);color:var(--text-muted);font-size:0.62rem;">${escHtml(v.hex)}</span>
+            </button>`;
+        })
+        .join("");
 
-      $("detail-close-btn")?.addEventListener("click", closeDetailModal);
-      $("detail-add-1")?.addEventListener("click", () => addToPocket(item.id, 1));
-      $("detail-add-10")?.addEventListener("click", () => addToPocket(item.id, 10));
-      $("detail-fill-40")?.addEventListener("click", () => {
-        addToPocket(item.id, MAX_POCKET);
-        closeDetailModal();
-      });
-      $("detail-card-inner").querySelectorAll("[data-detail-var]").forEach((btn) => {
+      grid.querySelectorAll("[data-detail-var]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.selectedVariants.set(item.id, Number(btn.dataset.detailVar));
           updateSingleCard(item.id);
           renderDetailModal(item.id);
         });
       });
+    }
+
+    function updateDetailPocketFooter() {
+      const bar = $("detail-pocket-bar-text");
+      const fillBtn = $("detail-fill-40");
+      const count = getPocketCount();
+      const left = Math.max(0, MAX_POCKET - count);
+      if (bar) bar.textContent = cmT("pocketSpaceLbl", { x: count, max: MAX_POCKET, left });
+      if (fillBtn) {
+        fillBtn.textContent = cmT("fillLeft", { n: left });
+        fillBtn.disabled = left === 0;
+      }
+      for (const [id, n] of [["detail-add-1", 1], ["detail-add-5", 5], ["detail-add-10", 10]]) {
+        const b = $(id);
+        if (b) b.disabled = left === 0;
+      }
+    }
+
+    function dedupeVarLbl(raw) {
+      const parts = String(raw || "").split(/\s*[\/·]\s*/).map((p) => p.trim()).filter(Boolean);
+      const out = [];
+      for (const p of parts) {
+        if (!out.length || out[out.length - 1].toLowerCase() !== p.toLowerCase()) out.push(p);
+      }
+      return out.join(" · ");
+    }
+    function modalAltNames(item) {
+      const main = String(getDisplayName(item) || "").trim().toLowerCase();
+      const seen = new Set([main]), out = [];
+      const add = (k, v) => {
+        const t = String(v || "").trim();
+        if (!t || seen.has(t.toLowerCase())) return;
+        seen.add(t.toLowerCase());
+        out.push(`<span>${escHtml(k)} ${escHtml(t)}</span>`);
+      };
+      if (state.lang !== "en") add("EN:", item.en);
+      if (state.lang === "ja") add("中文:", item.zhTW || item.zh);
+      else if (state.lang === "zh") add("日本語:", item.ja);
+      else { add("中文:", item.zhTW || item.zh); add("日本語:", item.ja); }
+      return out.length ? `<div class="detail-alt-names">${out.join("")}</div>` : "";
+    }
+    function polishVarGrid(item) {
+      const grid = $("detail-variants-grid");
+      if (!grid || !item) return;
+      const hx = new Set((item.variants || []).map((v) => String(v.hex || "").toUpperCase()).filter(Boolean));
+      const same = hx.size === 1 ? [...hx][0] : "";
+      grid.querySelectorAll("button, [data-variant-idx]").forEach((tile) => {
+        const lbl = tile.querySelector(".detail-var-lbl");
+        if (lbl) {
+          [...lbl.childNodes].forEach((n) => {
+            if (n.nodeType === 1 && n.tagName !== "IMG") {
+              if (!n.textContent.trim()) n.classList.add("cm-var-dot");
+              else { n.textContent = dedupeVarLbl(n.textContent); n.classList.add("cm-var-text"); }
+            } else if (n.nodeType === 3 && n.textContent.trim()) {
+              const sp = document.createElement("span");
+              sp.className = "cm-var-text";
+              sp.textContent = dedupeVarLbl(n.textContent);
+              lbl.replaceChild(sp, n);
+            }
+          });
+          const t = [...lbl.querySelectorAll(".cm-var-text")].map((x) => x.textContent).join(" ");
+          if (t && !tile.title) tile.title = t;
+        }
+        if (same) {
+          tile.querySelectorAll("span,div,small,code").forEach((el) => {
+            if (el.children.length === 0 && el.textContent.trim().toUpperCase() === same) el.style.display = "none";
+          });
+        }
+      });
+    }
+    function smartCardAdd(id, openPicker) {
+      const item = state.allItems[id];
+      if (item && (!item.variants || item.variants.length <= 1) && !openPicker) { addToPocket(id, 1); return; }
+      openDetailModal(id);
+    }
+    function cmDedupeVarV2(raw) {
+      const parts = String(raw || "").split(/\s*[\/·]\s*/).map((p) => p.trim()).filter(Boolean);
+      const out = [];
+      for (const p of parts) {
+        if (!out.length || out[out.length - 1].toLowerCase() !== p.toLowerCase()) out.push(p);
+      }
+      return out.join(" · ");
+    }
+    function cmAltNamesV2(item) {
+      const main = String(getDisplayName(item) || "").trim().toLowerCase();
+      const seen = new Set([main]), out = [];
+      const add = (k, v) => {
+        const val = String(v || "").trim();
+        if (!val || seen.has(val.toLowerCase())) return;
+        seen.add(val.toLowerCase());
+        out.push(`<span><b>${escHtml(k)}</b> ${escHtml(val)}</span>`);
+      };
+      if (state.lang !== "en") add("EN", item.en);
+      if (state.lang === "ja") add("中文", item.zhTW || item.zh);
+      else if (state.lang === "zh") add("日本語", item.ja);
+      else { add("中文", item.zhTW || item.zh); add("日本語", item.ja); }
+      return out.length ? `<div class="dm-alts">${out.join("")}</div>` : "";
+    }
+    function cmSyncModalMeter() {
+      const cnt = getPocketCount(), left = Math.max(0, MAX_POCKET - cnt);
+      const bar = $("dm-pocket-fill");
+      if (bar) bar.style.width = `${Math.min(100, (cnt / MAX_POCKET) * 100)}%`;
+      const fillBtn = $("detail-fill-40");
+      if (fillBtn) { fillBtn.textContent = cmT("fillLeft", { n: left }); fillBtn.disabled = left === 0; }
+      ["detail-add-1", "detail-add-5", "detail-add-10"].forEach((id) => {
+        const el = $(id);
+        if (el) el.disabled = left === 0;
+      });
+    }
+    function cmUpdateTrayFade() {
+      const grid = $("detail-variants-grid"), wrap = grid && grid.parentElement;
+      if (!grid || !wrap) return;
+      const more = grid.scrollHeight - grid.scrollTop - grid.clientHeight > 4;
+      wrap.classList.toggle("has-more", more);
+    }
+    function cmPolishVarGridV2(item) {
+      const grid = $("detail-variants-grid");
+      if (!grid || !item) return;
+      const hx = new Set((item.variants || []).map((v) => String(v.hex || "").toUpperCase()).filter(Boolean));
+      const same = hx.size === 1 ? [...hx][0] : "";
+      grid.querySelectorAll("button,[data-variant-idx]").forEach((tile) => {
+        const lbl = tile.querySelector(".detail-var-lbl");
+        if (lbl) {
+          [...lbl.childNodes].forEach((n) => {
+            if (n.nodeType === 1 && n.tagName !== "IMG") {
+              if (!n.textContent.trim()) n.classList.add("cm-v2-dot");
+              else { n.textContent = cmDedupeVarV2(n.textContent); n.classList.add("cm-v2-txt"); }
+            } else if (n.nodeType === 3 && n.textContent.trim()) {
+              const sp = document.createElement("span");
+              sp.className = "cm-v2-txt";
+              sp.textContent = cmDedupeVarV2(n.textContent);
+              lbl.replaceChild(sp, n);
+            }
+          });
+          const full = [...lbl.querySelectorAll(".cm-v2-txt")].map((x) => x.textContent).join(" ");
+          if (full) tile.title = full;
+        }
+        if (same) {
+          tile.querySelectorAll("span,div,small,code").forEach((el) => {
+            if (el.children.length === 0 && el.textContent.trim().toUpperCase() === same) el.style.display = "none";
+          });
+        }
+      });
+      if (!grid.dataset.fadeBound) {
+        grid.dataset.fadeBound = "1";
+        grid.addEventListener("scroll", cmUpdateTrayFade, { passive: true });
+      }
+      requestAnimationFrame(cmUpdateTrayFade);
+    }
+    function cmDedupeVarV2(raw) {
+      const parts = String(raw || "").split(/\s*[\/·]\s*/).map((p) => p.trim()).filter(Boolean);
+      const out = [];
+      for (const p of parts) {
+        if (!out.length || out[out.length - 1].toLowerCase() !== p.toLowerCase()) out.push(p);
+      }
+      return out.join(" · ");
+    }
+    function cmAltNamesV2(item) {
+      const main = String(getDisplayName(item) || "").trim().toLowerCase();
+      const seen = new Set([main]), out = [];
+      const add = (k, v) => {
+        const val = String(v || "").trim();
+        if (!val || seen.has(val.toLowerCase())) return;
+        seen.add(val.toLowerCase());
+        out.push(`<span><b>${escHtml(k)}</b> ${escHtml(val)}</span>`);
+      };
+      if (state.lang !== "en") add("EN", item.en);
+      if (state.lang === "ja") add("中文", item.zhTW || item.zh);
+      else if (state.lang === "zh") add("日本語", item.ja);
+      else { add("中文", item.zhTW || item.zh); add("日本語", item.ja); }
+      return out.length ? `<div class="dm-alts">${out.join("")}</div>` : "";
+    }
+    function cmSyncModalMeter() {
+      const cnt = getPocketCount(), left = Math.max(0, MAX_POCKET - cnt);
+      const bar = $("dm-pocket-fill");
+      if (bar) bar.style.width = `${Math.min(100, (cnt / MAX_POCKET) * 100)}%`;
+      const fillBtn = $("detail-fill-40");
+      if (fillBtn) { fillBtn.textContent = cmT("fillLeft", { n: left }); fillBtn.disabled = left === 0; }
+      ["detail-add-1", "detail-add-5", "detail-add-10"].forEach((id) => {
+        const el = $(id);
+        if (el) el.disabled = left === 0;
+      });
+    }
+    function cmUpdateTrayFade() {
+      const grid = $("detail-variants-grid"), wrap = grid && grid.parentElement;
+      if (!grid || !wrap) return;
+      const more = grid.scrollHeight - grid.scrollTop - grid.clientHeight > 4;
+      wrap.classList.toggle("has-more", more);
+    }
+    function cmPolishVarGridV2(item) {
+      const grid = $("detail-variants-grid");
+      if (!grid || !item) return;
+      const hx = new Set((item.variants || []).map((v) => String(v.hex || "").toUpperCase()).filter(Boolean));
+      const same = hx.size === 1 ? [...hx][0] : "";
+      grid.querySelectorAll("button,[data-variant-idx]").forEach((tile) => {
+        const lbl = tile.querySelector(".detail-var-lbl");
+        if (lbl) {
+          [...lbl.childNodes].forEach((n) => {
+            if (n.nodeType === 1 && n.tagName !== "IMG") {
+              if (!n.textContent.trim()) n.classList.add("cm-v2-dot");
+              else { n.textContent = cmDedupeVarV2(n.textContent); n.classList.add("cm-v2-txt"); }
+            } else if (n.nodeType === 3 && n.textContent.trim()) {
+              const sp = document.createElement("span");
+              sp.className = "cm-v2-txt";
+              sp.textContent = cmDedupeVarV2(n.textContent);
+              lbl.replaceChild(sp, n);
+            }
+          });
+          const full = [...lbl.querySelectorAll(".cm-v2-txt")].map((x) => x.textContent).join(" ");
+          if (full) tile.title = full;
+        }
+        if (same) {
+          tile.querySelectorAll("span,div,small,code").forEach((el) => {
+            if (el.children.length === 0 && el.textContent.trim().toUpperCase() === same) el.style.display = "none";
+          });
+        }
+      });
+      if (!grid.dataset.fadeBound) {
+        grid.dataset.fadeBound = "1";
+        grid.addEventListener("scroll", cmUpdateTrayFade, { passive: true });
+      }
+      requestAnimationFrame(cmUpdateTrayFade);
+    }
+    function renderDetailModal(itemId) {
+      const item = state.allItems[itemId];
+      if (!item) return;
+      const vIdx = state.selectedVariants.get(item.id) || 0;
+      const variant = item.variants[vIdx] || item.variants[0];
+      const selLbl = cmDedupeVarV2(variant.label || (variant.colors && variant.colors.length ? variant.colors.join(" / ") : "")) || cmT("variantLabelDefault");
+      const count = getPocketCount(), left = Math.max(0, MAX_POCKET - count);
+      const pct = Math.min(100, (count / MAX_POCKET) * 100);
+      const secLbl = state.lang === "zh" ? "款式選擇" : state.lang === "ja" ? "バリエーション" : "Variants";
+      const varSection = item.variants.length > 1
+        ? `<div class="dm-sec-head">
+             <div class="dm-sec-title">${escHtml(secLbl)} <span class="dm-count">${item.variants.length}</span></div>
+             ${item.variants.length > 8 ? `<input type="search" id="detail-var-filter" class="dm-search" value="${escHtml(state.detailVarFilter)}" placeholder="${escHtml(cmT("variantFilterPh"))}" autocomplete="off" />` : ""}
+           </div>
+           <div class="dm-tray-wrap">
+             <div class="detail-variants dm-grid" id="detail-variants-grid"></div>
+             <div class="dm-tray-fade" aria-hidden="true"></div>
+           </div>`
+        : "";
+      $("detail-card-inner").innerHTML = `
+        <div class="dm-head">
+          <span class="dm-cat">${escHtml(item.sourceSheet || item.category)}</span>
+          <button type="button" class="dm-close" id="detail-close-btn" aria-label="${escHtml(t("close"))}">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <div class="dm-hero">
+          <div class="dm-pedestal">${renderImg(variant.image, getDisplayName(item), 'width="84" height="84"')}</div>
+          <div class="dm-hero-info">
+            <h3 id="detail-title" class="dm-title">${escHtml(getDisplayName(item))}</h3>
+            ${cmAltNamesV2(item)}
+            <div class="dm-chips">
+              <span class="dm-sel-chip"><span class="dm-sel-dot" style="${getSwatchStyle(variant)}"></span><span>${escHtml(selLbl)}</span></span>
+              <button type="button" class="dm-hex-btn" id="detail-copy-hex" title="Copy item ID">${cmIcon("copy")} <span>${escHtml(variant.hex)}</span></button>
+            </div>
+          </div>
+        </div>
+        ${varSection}
+        <div class="dm-foot">
+          <div class="dm-meter-row">
+            <span id="detail-pocket-bar-text">${escHtml(cmT("pocketSpaceLbl", { x: count, max: MAX_POCKET, left }))}</span>
+            <div class="dm-meter"><span id="dm-pocket-fill" style="width:${pct}%"></span></div>
+          </div>
+          <div class="dm-actions">
+            <button type="button" class="dm-btn dm-btn-primary" id="detail-add-1" ${left === 0 ? "disabled" : ""}>${escHtml(t("add1"))}</button>
+            <button type="button" class="dm-btn" id="detail-add-5" ${left === 0 ? "disabled" : ""}>${escHtml(cmT("add5"))}</button>
+            <button type="button" class="dm-btn" id="detail-add-10" ${left === 0 ? "disabled" : ""}>${escHtml(t("add10"))}</button>
+            <button type="button" class="dm-btn dm-btn-soft" id="detail-fill-40" ${left === 0 ? "disabled" : ""}>${escHtml(cmT("fillLeft", { n: left }))}</button>
+          </div>
+        </div>
+      `;
+      if (item.variants.length > 1) {
+        renderDetailVariantsOnly(item, variant.idx);
+        cmPolishVarGridV2(item);
+        const fInput = $("detail-var-filter");
+        if (fInput) {
+          fInput.addEventListener("input", (e) => {
+            state.detailVarFilter = e.target.value;
+            renderDetailVariantsOnly(item, variant.idx);
+            cmPolishVarGridV2(item);
+          });
+        }
+        $("detail-variants-grid")?.addEventListener("click", () => queueMicrotask(() => cmPolishVarGridV2(item)));
+      }
+      $("detail-close-btn")?.addEventListener("click", closeDetailModal);
+      $("detail-copy-hex")?.addEventListener("click", async () => {
+        if (await copyToClipboard(variant.hex)) showToast(cmT("copiedHexSingle", { hex: variant.hex }));
+      });
+      $("detail-add-1")?.addEventListener("click", () => { addToPocket(item.id, 1); updateDetailPocketFooter(); cmSyncModalMeter(); });
+      $("detail-add-5")?.addEventListener("click", () => { addToPocket(item.id, 5); updateDetailPocketFooter(); cmSyncModalMeter(); });
+      $("detail-add-10")?.addEventListener("click", () => { addToPocket(item.id, 10); updateDetailPocketFooter(); cmSyncModalMeter(); });
+      $("detail-fill-40")?.addEventListener("click", () => { addToPocket(item.id, MAX_POCKET); closeDetailModal(); });
     }
 
     // =========================================================================
@@ -5191,7 +6385,7 @@ button, input, select {
                 ? `${label} · ${row.label || ""}`
                 : row.code
                 ? `${label} · ${row.code}`
-                : `${label} · ${row.order_id || ""}`;
+                : (row.order_id ? `${label} · #${cmShortId(row.order_id, row.created_at || row.createdAt)}` : label);
             const deltaText =
               row.kind === "redeem_pass"
                 ? `+${row.label || "Pass"}`
@@ -5230,6 +6424,7 @@ button, input, select {
             zh: item?.zh || "",
             ja: item?.ja || "",
             image: e.image || LEAF_FALLBACK_URL,
+            label: e.label || "",
           });
         }
         m.get(e.hex).count++;
@@ -5240,8 +6435,9 @@ button, input, select {
     // =========================================================================
     // CHECKOUT, LIVE COUNTDOWNS, CUSTOM COPY, NOTIFICATIONS & 50% REFUNDS
     // =========================================================================
-    const CM_PREP_SEC = 120;               // 2 min prep/startup cut from the 5 min budget
-    const CM_GATE_SEC = 180;               // 3 min arrival window (matches SysBot WaitForArriverTime = 180)
+    const CM_PREP_SEC = 60;               // 2 min prep/startup cut from the 5 min budget
+    const CM_GATE_SEC = 240;               // 4 min arrival window (match SysBot WaitForArriverTime = 240)
+    const CM_PICKUP_SEC = 180; // 3 min pickup window after arrival (matches ArrivalExtraWaitTime = 180)
     const CM_TOTAL_SEC = CM_PREP_SEC + CM_GATE_SEC; // 5 min total order completion budget
     const CM_CHECKOUT_LOCK_MS = 3000;      // 3-second accept lock
     const CM_SOUND_STORAGE_KEY = "cm_sound_muted";
@@ -5287,7 +6483,7 @@ button, input, select {
         passMode: "Timed Pass",
         itemsHeader: "Items Reserved",
         totalItems: "{n} total",
-        termGate: "Once gates open, you have <strong>3:00</strong> to land (2:00 prep deducted from the 5:00 order window).",
+        termGate: "Once gates open, you have <strong>4:00</strong> to board. After arrival is detected, a new <strong>3:00</strong> pickup timer starts.",
         termFull: "Please pick up your items and depart through the airport promptly.",
         termRefundCredits: "No-show protection: <strong>+{r} credit(s)</strong> (50%, rounded to 1) refunded automatically if you miss arrival.",
         termRefundPass: "Timed Pass orders do not issue credit refunds for missed arrivals.",
@@ -5296,21 +6492,21 @@ button, input, select {
         stepReady: "Open",
         stepDone: "Done",
         stepFailed: "Closed",
-        estWaitLbl: "Est. Wait",
-        estPrepLbl: "Prep Window",
-        gateCloseLbl: "Gate Closes In",
-        arrivedLbl: "On Island",
-        prepDoneLbl: "2:00 prep done",
-        budgetLbl: "5:00 total (−2:00 prep)",
+        estWaitLbl: "Queue wait",
+        estPrepLbl: "Prep time",
+        gateCloseLbl: "Boarding",
+        arrivedLbl: "Pickup time",
+        prepDoneLbl: "Prep done",
+        budgetLbl: "5:00 total (−1:00 prep)",
         almostReady: "Starting soon",
         openingGates: "Opening gates",
-        msgQueuedFirst: "You're next in line (#1). Preparation begins as soon as the current visit finishes.",
-        msgQueuedPos: "Queue position #{pos}. Your island opens automatically once earlier orders complete.",
-        msgPrep: "Placing your {n} item(s) and opening the airport for {island}. Get ready at Dodo Airlines.",
-        msgReady: "Gates are open for {island}. Enter the Dodo Code above and fly in before the countdown ends.",
+        msgQueuedFirst: "You are #1 in line. Packing starts automatically after the current order finishes.",
+        msgQueuedPos: "Queue position #{pos}. Packing begins when it is your turn.",
+        msgPrep: "Packing {n} items for {island} and opening the gate. Your Dodo code will appear shortly.",
+        msgReady: "Gates are open! Fly in before the boarding timer ends (a new 3:00 pickup timer starts after arrival).",
         msgArrived: "Arrival confirmed. Pick up your items and leave through the airport when finished.",
         msgCompleted: "Order complete. Thanks for visiting—this Dodo Code is now closed.",
-        msgFailedNoShowRefunded: "Arrival window expired before touchdown. Order closed and +{r} credit(s) (50%) returned.",
+        msgFailedNoShowRefunded: "Arrival window expired — order closed, +{r} cr (50%) refunded.",
         msgFailedNoShowPending: "Arrival window expired before touchdown. Order closed and your Dodo Code has been cleared.",
         msgFailedGeneric: "This order could not be completed. The Dodo Code has been cleared—please try again.",
         msgOffline: "Saved offline before reaching the bot. Tap Retry Send whenever you're ready.",
@@ -5352,7 +6548,7 @@ button, input, select {
         passMode: "計時通行證",
         itemsHeader: "訂單物品清單",
         totalItems: "共 {n} 件",
-        termGate: "開門後將有 <strong>3:00</strong> 登島時間（已從 5:00 總時限中扣除 2:00 準備）。",
+        termGate: "開門後有 <strong>4:00</strong> 上島時間；偵測到上島後將開啟新的 <strong>3:00</strong> 取貨倒數。",
         termFull: "請於取完物品後立即由機場返程。",
         termRefundCredits: "未抵達保護：逾時未登島將退還 50% 點數（四捨五入退 <strong>+{r} 點</strong>）。",
         termRefundPass: "計時通行證訂單未抵達不退還點數。",
@@ -5361,21 +6557,21 @@ button, input, select {
         stepReady: "開放",
         stepDone: "完成",
         stepFailed: "結束",
-        estWaitLbl: "預估等待",
-        estPrepLbl: "準備倒數",
-        gateCloseLbl: "關門倒數",
-        arrivedLbl: "已登島取件",
-        prepDoneLbl: "準備 2:00 已扣除",
-        budgetLbl: "總時限 5:00（餘 3:00 登島）",
+        estWaitLbl: "排隊時間",
+        estPrepLbl: "備貨倒數",
+        gateCloseLbl: "上島倒數",
+        arrivedLbl: "取貨倒數",
+        prepDoneLbl: "備貨完成",
+        budgetLbl: "總時限 5:00（餘 4:00 登島）",
         almostReady: "即將開始",
         openingGates: "開門中",
-        msgQueuedFirst: "已為您保留順位 #1，上一組離島後將立即開始準備。",
-        msgQueuedPos: "目前排隊順位 #{pos}，輪到您時會自動開島準備。",
-        msgPrep: "正在為 {island} 擺放 {n} 件物品並開啟機場，請先前往機場等待。",
-        msgReady: "已為 {island} 開放機場，請於倒數結束前輸入上方密碼登島。",
+        msgQueuedFirst: "已為您保留順位 #1，上一組完成後將自動開始備貨。",
+        msgQueuedPos: "目前排隊順位 #{pos}，輪到您時將開始備貨。",
+        msgPrep: "正在為 {island} 備貨 {n} 件物品並開啟機場，完成後將顯示機場密碼。",
+        msgReady: "機場已開放，請於倒數結束前輸入上方密碼上島（上島後開啟 3:00 取貨時間）。",
         msgArrived: "已偵測到您登島！請取完物品後由機場返程。",
         msgCompleted: "取件完成，感謝光臨。機場密碼已自動失效。",
-        msgFailedNoShowRefunded: "逾時未偵測到登島，訂單已關閉並退回 +{r} 點（50%）。",
+        msgFailedNoShowRefunded: "逾時未偵測到登島，訂單已關閉 · 已退回 +{r} 點（50%）",
         msgFailedNoShowPending: "逾時未偵測到登島，訂單已關閉且密碼已自動失效。",
         msgFailedGeneric: "本次訂單未能完成，密碼已清除，請稍後再試。",
         msgOffline: "尚未連線至機器人，已存為草稿，稍後可點擊重新送出。",
@@ -5417,7 +6613,7 @@ button, input, select {
         passMode: "時間制パス",
         itemsHeader: "注文アイテム",
         totalItems: "合計 {n} 個",
-        termGate: "開門後は <strong>3:00</strong> 以内にご来島ください（5:00 のうち準備 2:00 を差引済）。",
+        termGate: "開門後は <strong>4:00</strong> 以内に来島してください。到着後、新しく <strong>3:00</strong> の受取タイマーが開始されます。",
         termFull: "受け取り後は速やかに飛行場からお戻りください。",
         termRefundCredits: "未到着保証：期限切れ時は 50%（<strong>+{r}</strong> クレジット）を返金します。",
         termRefundPass: "時間制パスの注文は未到着返金の対象外です。",
@@ -5426,18 +6622,18 @@ button, input, select {
         stepReady: "開門",
         stepDone: "完了",
         stepFailed: "終了",
-        estWaitLbl: "待ち目安",
-        estPrepLbl: "準備残り",
-        gateCloseLbl: "閉門まで",
-        arrivedLbl: "来島済み",
-        prepDoneLbl: "準備 2:00 差引済",
-        budgetLbl: "全体 5:00（残り 3:00）",
+        estWaitLbl: "待機時間",
+        estPrepLbl: "準備中",
+        gateCloseLbl: "来島期限",
+        arrivedLbl: "受取期限",
+        prepDoneLbl: "備貨完成",
+        budgetLbl: "全体 5:00（残り 4:00）",
         almostReady: "まもなく開始",
         openingGates: "開門中",
-        msgQueuedFirst: "順番待ち #1 です。前のご利用が終わり次第すぐ準備を始めます。",
-        msgQueuedPos: "順番待ち #{pos} です。順番になり次第、自動で開門準備を行います。",
-        msgPrep: "{island} 向けに {n} 個のアイテムを配置して開門中です。飛行場でお待ちください。",
-        msgReady: "ゲートがオープンしました。上のパスワードで時間内にご来島ください。",
+        msgQueuedFirst: "順番待ち #1 です。前の注文が完了次第、自動で準備を開始します。",
+        msgQueuedPos: "現在の順番は #{pos} です。順番が来ると準備を開始します。",
+        msgPrep: "{island} 宛ての {n} 点を準備し、ゲートを開放しています。",
+        msgReady: "ゲート開放中です。カウント終了前に来島してください（到着後 3:00 の受取時間が開始されます）。",
         msgArrived: "到着を確認しました。受け取り後は飛行場からお戻りください。",
         msgCompleted: "受け取りが完了しました。パスワードは自動的にクリアされました。",
         msgFailedNoShowRefunded: "時間内に到着が確認できなかったため終了し、+{r} クレジットを返金しました。",
@@ -5470,6 +6666,106 @@ button, input, select {
       },
     };
 
+    Object.assign(CM_I18N.en, {
+      moreInfoBtn: "More Info",
+      orderDetailTitle: "Order Details",
+      ordersSearchPh: "Search ID, player, island, dodo, or item...",
+      sortNewest: "Newest first",
+      sortOldest: "Oldest first",
+      sortItems: "Most items",
+      copyIdBtn: "Copy ID",
+      copiedOrderId: "Copied Order ID: {id}",
+      copyAllHexBtn: "Copy Hex List",
+      itemBreakdownTitle: "Items in This Order ({n})",
+      timelineTitle: "Timeline",
+      tlOrdered: "Placed",
+      tlPrep: "Prep started",
+      tlOpened: "Gates opened",
+      tlArrived: "Arrived",
+      tlFinished: "Closed",
+      tlRefund: "Refunded",
+      noFilteredOrders: "No orders match your filter",
+      moreItemsPill: "+{n} more",
+      variantPickerTitle: "Choose Color / Variant ({n})",
+      variantFilterPh: "Filter color, pattern, or hex...",
+      variantNoMatch: "No matching variants",
+      pocketSpaceLbl: "Pocket: {x}/{max} slots ({left} left)",
+      add5: "Add ×5",
+      fillLeft: "Fill ({n})",
+      copiedHexSingle: "Copied: {hex}",
+      quickAddTitle: "Quick add ×{n}",
+      colorSingleNote: "Single variant · Choose quantity",
+      clearFiltersBtn: "Clear filters",
+      variantLabelDefault: "Default",
+      ordersCountShowing: "{n} order(s)",
+    });
+    Object.assign(CM_I18N.zh, {
+      moreInfoBtn: "更多詳情",
+      orderDetailTitle: "訂單詳情",
+      ordersSearchPh: "搜尋 編號 / 暱稱 / 島名 / 密碼 / 物品...",
+      sortNewest: "最新優先",
+      sortOldest: "最舊優先",
+      sortItems: "件數最多",
+      copyIdBtn: "複製編號",
+      copiedOrderId: "已複製編號：{id}",
+      copyAllHexBtn: "複製全部 Hex",
+      itemBreakdownTitle: "訂單物品明細 ({n})",
+      timelineTitle: "處理時間軸",
+      tlOrdered: "下單時間",
+      tlPrep: "開始準備",
+      tlOpened: "開放機場",
+      tlArrived: "偵測登島",
+      tlFinished: "結束時間",
+      tlRefund: "退還點數",
+      noFilteredOrders: "沒有符合條件的訂單",
+      moreItemsPill: "+{n} 種",
+      variantPickerTitle: "選擇顏色 / 款式 ({n})",
+      variantFilterPh: "篩選顏色、圖案或 Hex...",
+      variantNoMatch: "找不到符合的款式",
+      pocketSpaceLbl: "背包：{x}/{max} 格（剩 {left} 格）",
+      add5: "加入 ×5",
+      fillLeft: "填滿 ({n})",
+      copiedHexSingle: "已複製：{hex}",
+      quickAddTitle: "快速加入 ×{n}",
+      colorSingleNote: "單一款式 · 請選擇數量",
+      clearFiltersBtn: "清除篩選",
+      variantLabelDefault: "預設",
+      ordersCountShowing: "共 {n} 筆訂單",
+    });
+    Object.assign(CM_I18N.ja, {
+      moreInfoBtn: "詳細",
+      orderDetailTitle: "注文詳細",
+      ordersSearchPh: "ID・プレイヤー・島名・パスワード・アイテム検索...",
+      sortNewest: "新しい順",
+      sortOldest: "古い順",
+      sortItems: "個数の多い順",
+      copyIdBtn: "IDコピー",
+      copiedOrderId: "注文IDをコピー：{id}",
+      copyAllHexBtn: "Hex一覧コピー",
+      itemBreakdownTitle: "注文アイテム内訳 ({n})",
+      timelineTitle: "タイムライン",
+      tlOrdered: "注文日時",
+      tlPrep: "準備開始",
+      tlOpened: "開門日時",
+      tlArrived: "到着確認",
+      tlFinished: "終了日時",
+      tlRefund: "返金日時",
+      noFilteredOrders: "条件に一致する注文がありません",
+      moreItemsPill: "他 {n} 種",
+      variantPickerTitle: "カラー / バリエーションを選択 ({n})",
+      variantFilterPh: "色・柄・Hex で絞り込み...",
+      variantNoMatch: "一致するバリエーションがありません",
+      pocketSpaceLbl: "ポケット：{x}/{max}（残り {left}）",
+      add5: "×5 追加",
+      fillLeft: "満タン ({n})",
+      copiedHexSingle: "コピー：{hex}",
+      quickAddTitle: "クイック追加 ×{n}",
+      colorSingleNote: "単一バリエーション · 数量を選択",
+      clearFiltersBtn: "フィルタ解除",
+      variantLabelDefault: "標準",
+      ordersCountShowing: "{n} 件の注文",
+    });
+
     function cmT(key, vars = {}) {
       const pack = CM_I18N[cmLang()] || CM_I18N.en;
       let str = pack[key] ?? CM_I18N.en[key] ?? key;
@@ -5479,9 +6775,43 @@ button, input, select {
       return str;
     }
 
-    function cmShortId(id) {
-      const s = String(id || "");
-      return s.length > 8 ? s.slice(-6).toUpperCase() : s.toUpperCase();
+    function cmShortId(id, fallbackDate) {
+      const raw = String(id || "").trim();
+      if (!raw) return "";
+      const up = raw.toUpperCase().replace(/^#/, "");
+      if (/^\d{4}[A-Z0-9]{4}$/.test(up) && /[A-Z]/.test(up.slice(4))) return up;
+      let ts = fallbackDate || null;
+      try {
+        if (!ts && typeof state !== "undefined" && Array.isArray(state.orders)) {
+          const ord = state.orders.find((o) =>
+            String(o.order_id || o.id || "") === raw || String(o.bot_order_id || "") === raw
+          );
+          if (ord) ts = ord.created_at || ord.createdAt || ord.updated_at || ord.timestamp || null;
+        }
+      } catch (_) {}
+      let dt = null;
+      if (ts) {
+        if (typeof ts.toDate === "function") dt = ts.toDate();
+        else if (typeof ts.seconds === "number") dt = new Date(ts.seconds * 1000);
+        else dt = new Date(ts);
+      }
+      if (!dt || isNaN(dt.getTime())) dt = new Date();
+      const yy = String(dt.getFullYear()).slice(-2);
+      const mm = String(dt.getMonth() + 1).padStart(2, "0");
+      const alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+      const all = alpha + "0123456789";
+      let h = 2166136261 >>> 0;
+      for (let i = 0; i < raw.length; i++) {
+        h ^= raw.charCodeAt(i);
+        h = Math.imul(h, 16777619) >>> 0;
+      }
+      let suf = "";
+      for (let i = 0; i < 4; i++) {
+        const pool = (i === 0 || i === 2) ? alpha : all;
+        suf += pool[h % pool.length];
+        h = Math.imul(h ^ (h >>> 13), 2246822507) >>> 0;
+      }
+      return `${yy}${mm}${suf}`;
     }
 
     function cmFmtSec(sec) {
@@ -5609,10 +6939,7 @@ button, input, select {
     function pushCmNotif({ id = null, type = "info", title = "", body = "", dodoCode = null, persist = false, actionLabel = null, onAction = null }) {
       const stack = $("cm-notif-stack");
       if (!stack) return;
-      if (id) {
-        const prev = stack.querySelector(`[data-cm-nid="${CSS.escape(id)}"]`);
-        if (prev) prev.remove();
-      }
+      stack.innerHTML = "";
       const iconName = type === "success" ? "plane" : type === "danger" ? "alert" : type === "refund" ? "refund" : type === "warn" ? "clock" : "queue";
       const card = document.createElement("div");
       card.className = `cm-notif ${type}`;
@@ -5649,8 +6976,8 @@ button, input, select {
       if (!persist) setTimeout(removeCard, type === "danger" ? 8500 : 6000);
     }
 
-    // Synced timestamps: 2:00 prep + 3:00 gate (WaitForArriverTime = 180) = 5:00 total.
-    // Once gates open, the 2:00 prep budget is cut off immediately.
+    // Synced timestamps: 1:00 prep + 4:00 gate (WaitForArriverTime = 240) = 5:00 total.
+    // Once gates open, the 1:00 prep budget is cut off immediately.
     function cmBuildOrderPatch(prevOrder, status, queuePos, message, nowMs) {
       const prev = prevOrder || {};
       const patch = {};
@@ -5683,7 +7010,7 @@ button, input, select {
           patch.gate_opened_at_ms = gAt;
           patch.gate_close_at_ms = Number(prev.gate_close_at_ms || (gAt + CM_GATE_SEC * 1000));
         }
-        // Always clamp order deadline to the gate window (5:00 total minus 2:00 prep = 3:00 left)
+        // Always clamp order deadline to the gate window (5:00 total minus 1:00 prep = 4:00 left)
         patch.order_deadline_at_ms = patch.gate_close_at_ms;
         if (isVisitorArrivedMessage(message)) {
           patch.arrived_at_ms = Number(prev.arrived_at_ms || nowMs);
@@ -5958,7 +7285,7 @@ button, input, select {
         <div class="cm-dock-top">
           <div style="display:flex;align-items:center;gap:7px;min-width:0;">
             <span class="badge cm-live ${st}"><span class="cm-dot ${isLive ? "pulse" : ""}"></span>${escHtml(meta.shortLabel)}</span>
-            <span style="font-family:var(--font-mono);font-size:0.74rem;font-weight:800;color:var(--text-muted);">#${escHtml(cmShortId(oid))}</span>
+            <span style="font-family:"Nunito","Fredoka","M PLUS Rounded 1c",ui-rounded,sans-serif;font-variant-numeric:tabular-nums;font-size:0.74rem;font-weight:800;color:var(--text-muted);">#${escHtml(cmShortId(oid))}</span>
           </div>
           <div class="cm-dock-tools">
             <button type="button" class="cm-icon-btn" id="cm-dock-mute" title="${escHtml(muted ? cmT("soundOff") : cmT("soundOn"))}" aria-label="Sound">${cmIcon(muted ? "volOff" : "volOn")}</button>
@@ -6061,6 +7388,7 @@ button, input, select {
     function renderOrderStatus({ type, title, message, queuePos, dodoCode, showDraftBtn, orderObj, status }) {
       const box = $("order-status");
       if (!box) return;
+      if (orderObj && !showDraftBtn) { box.className = "status-box"; box.innerHTML = ""; cmEnsureTickLoop(); if (typeof updateLiveOrderDock === "function") updateLiveOrderDock(); return; }
       box.className = `status-box visible ${type}`;
       const st = status || (orderObj ? normalizeBotOrderState(orderObj.status) : null);
       const oid = orderObj ? (orderObj.order_id || orderObj.id) : null;
@@ -6091,7 +7419,7 @@ button, input, select {
       box.innerHTML = `
         <div style="font-weight:800;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;">
           <span>${escHtml(title)}${queuePos ? ` · ${escHtml(cmT("queuePill", { pos: queuePos }))}` : ""}</span>
-          ${oid ? `<span style="font-family:var(--font-mono);font-size:0.74rem;opacity:0.7;">#${escHtml(cmShortId(oid))}</span>` : ""}
+          ${oid ? `<span style="font-family:"Nunito","Fredoka","M PLUS Rounded 1c",ui-rounded,sans-serif;font-variant-numeric:tabular-nums;font-size:0.74rem;opacity:0.7;">#${escHtml(cmShortId(oid))}</span>` : ""}
         </div>
         ${stepperHtml}
         ${displayMsg ? `<div style="font-size:0.83rem;line-height:1.45;font-weight:600;">${escHtml(displayMsg)}</div>` : ""}
@@ -6153,6 +7481,7 @@ button, input, select {
             zh: item?.zh || "",
             ja: item?.ja || "",
             image: variant?.image || LEAF_FALLBACK_URL,
+            label: variant?.label || "",
           });
         }
         m.get(h).count++;
@@ -6693,6 +8022,16 @@ button, input, select {
       }
     }
 
+    function getOrderFilterCount(k) {
+      if (k === "all") return state.orders.length;
+      return state.orders.filter((o) => {
+        const norm = normalizeBotOrderState(o.status);
+        if (k === "queued") return ["queued", "preparing", "ready"].includes(norm);
+        if (k === "delivered") return ["delivered", "completed"].includes(norm);
+        return norm === k;
+      }).length;
+    }
+
     function renderOrderFilterPills() {
       const filters = t("orderFilters") || {};
       const labelOf = (k) => {
@@ -6703,24 +8042,30 @@ button, input, select {
       $("order-filter-pills").innerHTML = ["all", "queued", "delivered", "failed", "pending_offline"]
         .map(
           (k) =>
-            `<button type="button" class="cat-pill ${state.orderFilter === k ? "active" : ""}" data-order-filter="${k}">${escHtml(labelOf(k))}</button>`
+            `<button type="button" class="cat-pill ${state.orderFilter === k ? "active" : ""}" data-order-filter="${k}">${escHtml(labelOf(k))}<span class="cm-filter-cnt">${getOrderFilterCount(k)}</span></button>`
         )
         .join("");
     }
 
-    function renderOrdersPage() {
-      renderOrderFilterPills();
-      $("kpi-orders").textContent = state.orders.length.toLocaleString();
-      $("kpi-items").textContent = state.orders
-        .reduce((s, o) => s + Number(o.item_count || (o.items || []).length || 0), 0)
-        .toLocaleString();
-      $("kpi-pending").textContent = state.orders
-        .filter((o) => ["queued", "preparing", "ready", "pending_offline"].includes(normalizeBotOrderState(o.status)))
-        .length.toLocaleString();
+    function syncOrdersControlsI18n() {
+      const s = $("orders-search-input");
+      if (s) s.placeholder = cmT("ordersSearchPh");
+      const sel = $("orders-sort");
+      if (sel) {
+        const cur = state.orderSort || "newest";
+        sel.innerHTML = `
+          <option value="newest" ${cur === "newest" ? "selected" : ""}>${escHtml(cmT("sortNewest"))}</option>
+          <option value="oldest" ${cur === "oldest" ? "selected" : ""}>${escHtml(cmT("sortOldest"))}</option>
+          <option value="items" ${cur === "items" ? "selected" : ""}>${escHtml(cmT("sortItems"))}</option>
+        `;
+      }
+    }
 
-      const list =
+    function getFilteredSortedOrders() {
+      const q = (state.orderSearch || "").trim().toLowerCase();
+      let list =
         state.orderFilter === "all"
-          ? state.orders
+          ? state.orders.slice()
           : state.orders.filter((o) => {
               const norm = normalizeBotOrderState(o.status);
               if (state.orderFilter === "queued") return ["queued", "preparing", "ready"].includes(norm);
@@ -6728,18 +8073,56 @@ button, input, select {
               return norm === state.orderFilter;
             });
 
+      if (q) {
+        list = list.filter((o) => {
+          const oid = String(o.order_id || o.id || "");
+          const summaryNames = (o.item_summary || []).map((s) => `${s.en || ""} ${s.zh || ""} ${s.ja || ""} ${s.hex || ""}`).join(" ");
+          const hay = [oid, cmShortId(oid), o.player_name || "", o.island_name || "", o.dodo_code || "", summaryNames].join(" ").toLowerCase();
+          return hay.includes(q);
+        });
+      }
+
+      if (state.orderSort === "oldest") {
+        list.sort((a, b) => Number(a.created_at_ms || 0) - Number(b.created_at_ms || 0));
+      } else if (state.orderSort === "items") {
+        list.sort((a, b) => Number(b.item_count || (b.items || []).length) - Number(a.item_count || (a.items || []).length));
+      } else {
+        list.sort((a, b) => Number(b.created_at_ms || 0) - Number(a.created_at_ms || 0));
+      }
+      return list;
+    }
+
+    function renderOrdersListOnly() {
+      const list = getFilteredSortedOrders();
       const wrap = $("orders-list-wrap");
+      const cntEl = $("orders-shown-count");
+      if (cntEl) cntEl.textContent = cmT("ordersCountShowing", { n: list.length });
+
       if (list.length === 0) {
-        wrap.innerHTML = `
-          <div class="card state-box">
-            <div>${escHtml(t("noOrdersYet"))}</div>
-            <button type="button" class="btn btn-primary btn-sm" id="empty-store-btn">${escHtml(t("goStoreBtn"))}</button>
-          </div>`;
+        const hasFilter = state.orderFilter !== "all" || Boolean((state.orderSearch || "").trim());
+        wrap.innerHTML = hasFilter
+          ? `<div class="card state-box">
+               <div>${escHtml(cmT("noFilteredOrders"))}</div>
+               <button type="button" class="btn btn-secondary btn-sm" id="clear-order-filters-btn">${escHtml(cmT("clearFiltersBtn"))}</button>
+             </div>`
+          : `<div class="card state-box">
+               <div>${escHtml(t("noOrdersYet"))}</div>
+               <button type="button" class="btn btn-primary btn-sm" id="empty-store-btn">${escHtml(t("goStoreBtn"))}</button>
+             </div>`;
         $("empty-store-btn")?.addEventListener("click", () => switchPage("store"));
+        $("clear-order-filters-btn")?.addEventListener("click", () => {
+          state.orderFilter = "all";
+          state.orderSearch = "";
+          if ($("orders-search-input")) $("orders-search-input").value = "";
+          if ($("orders-search-clear")) $("orders-search-clear").classList.remove("visible");
+          renderOrdersPage();
+        });
         return;
       }
 
       const labels = t("statusLabels") || {};
+      const MAX_THUMBS = 6;
+
       wrap.innerHTML = list
         .map((o) => {
           const oid = o.order_id || o.id;
@@ -6750,19 +8133,26 @@ button, input, select {
           const summary = Array.isArray(o.item_summary) && o.item_summary.length > 0
             ? o.item_summary
             : cmBuildSummaryFromHexList(o.items);
-          const strip = summary
-            .slice(0, 14)
+
+          const stripItems = summary
+            .slice(0, MAX_THUMBS)
             .map((s) => {
               const hit = s.hex && state.hexLookup.get(String(s.hex).toUpperCase());
               const live = hit ? state.allItems[hit.itemId]?.variants[hit.variantIdx] : null;
               const img = live?.image || s.image || LEAF_FALLBACK_URL;
               const nm = (state.lang === "zh" ? s.zh : state.lang === "ja" ? s.ja : s.en) || s.hex;
-              return `<div class="order-thumb" title="${escHtml(`${nm} ×${s.count}`)}">${renderImg(img, nm)}${s.count > 1 ? `<span class="order-thumb-qty">×${s.count}</span>` : ""}</div>`;
+              const vLbl = s.label || live?.label || "";
+              return `<div class="order-thumb" title="${escHtml(`${nm}${vLbl ? " · " + vLbl : ""} ×${s.count}`)}">${renderImg(img, nm)}${s.count > 1 ? `<span class="order-thumb-qty">×${s.count}</span>` : ""}</div>`;
             })
             .join("");
 
+          const extraKinds = summary.length - MAX_THUMBS;
+          const morePill = extraKinds > 0
+            ? `<button type="button" class="cm-order-more-pill" data-order-detail="${escHtml(oid)}">${escHtml(cmT("moreItemsPill", { n: extraKinds }))}</button>`
+            : "";
+
           const dodoPass = st === "ready" && o.dodo_code
-            ? `<div class="cm-dodo-pass">
+            ? `<div class="cm-dodo-pass compact">
                  <div>
                    <div class="cm-dodo-lbl">${escHtml(t("statusDodoLabel"))}</div>
                    <div class="cm-dodo-val">${escHtml(o.dodo_code)}</div>
@@ -6773,15 +8163,16 @@ button, input, select {
 
           const customMsg = cmCustomOrderMessage(o);
           const msgBox = customMsg
-            ? `<div class="cm-order-msg ${st === "ready" ? "ready" : st === "failed" ? "failed" : "muted"}">
+            ? `<div class="cm-order-msg ${st === "ready" ? "ready" : st === "failed" ? "failed" : "muted"}" style="font-size:0.8rem;padding:8px 10px;">
                  ${cmIcon(st === "ready" ? "plane" : st === "failed" ? "alert" : st === "completed" || st === "delivered" ? "check" : "info")}
                  <span>${escHtml(customMsg)}</span>
                </div>`
             : "";
 
-          const refundRow = o.refund_issued
-            ? `<div class="cm-refund-row">
-                 <span class="cm-refund-row-left">${cmIcon("refund")} <span>${escHtml(cmT("refundBoxTitle"))} — ${escHtml(cmT("refundBoxSub", { r: Number(o.refund_amount || 0) }))}</span></span>
+          const msgHasRef = Boolean(customMsg && Number(o.refund_amount || 0) > 0 && customMsg.includes("+" + Number(o.refund_amount || 0)));
+          const refundRow = o.refund_issued && !msgHasRef
+            ? `<div class="cm-refund-row" style="padding:7px 10px;font-size:0.78rem;">
+                 <span class="cm-refund-row-left">${cmIcon("refund")} <span>${escHtml(cmT("refundBoxTitle"))}</span></span>
                  <span class="badge cm-refund">${escHtml(cmT("refundBadge", { r: Number(o.refund_amount || 0) }))}</span>
                </div>`
             : "";
@@ -6797,10 +8188,9 @@ button, input, select {
             <article class="card order-card ${cardCls}">
               <div class="order-head">
                 <div class="cm-card-head-left">
-                  <span class="order-id" title="${escHtml(oid)}">#${escHtml(cmShortId(oid))}</span>
+                  <button type="button" class="order-id cm-copyable" data-copy-order-id="${escHtml(oid)}" title="${escHtml(cmT("copyIdBtn"))}">#${escHtml(cmShortId(oid))}</button>
                   <span class="badge cm-live ${st}"><span class="cm-dot ${isLive ? "pulse" : ""}"></span>${escHtml(labels[st] || stageMeta.shortLabel || st)}</span>
                   ${isNoShow ? `<span class="badge failed">${escHtml(cmT("noShowBadge"))}</span>` : ""}
-                  ${o.refund_issued ? `<span class="badge cm-refund">${escHtml(cmT("refundBadge", { r: Number(o.refund_amount || 0) }))}</span>` : ""}
                 </div>
                 <span class="cm-card-date">${escHtml(formatDateTime(o.created_at_ms))}</span>
               </div>
@@ -6809,13 +8199,14 @@ button, input, select {
               ${cmBuildTimersHtml(o, "card")}
               ${msgBox}
               ${refundRow}
+              <div class="cm-order-bottom">
               <div class="cm-order-meta-grid">
                 <div>
                   <div class="cm-meta-k">${escHtml(cmT("playerIsland"))}</div>
                   <div class="cm-meta-v">${escHtml(o.player_name || "—")} · ${escHtml(o.island_name || "—")}</div>
                 </div>
                 <div>
-                  <div class="cm-meta-k">${escHtml(t("itemsUnit"))}</div>
+                  <div class="cm-meta-k">${escHtml(state.lang === "zh" ? "數量" : state.lang === "ja" ? "個数" : "Items")}</div>
                   <div class="cm-meta-v">${escHtml(payStr)}</div>
                 </div>
                 <div>
@@ -6823,17 +8214,202 @@ button, input, select {
                   <div class="cm-meta-v" style="font-family:var(--font-mono);color:var(--teal-hover);">${escHtml(balVal)}</div>
                 </div>
               </div>
-              ${strip ? `<div class="cm-order-strip">${strip}</div>` : ""}
+              ${summary.length ? `<div class="cm-order-strip">${stripItems}${morePill}</div>` : ""}
               <div class="cm-order-actions">
-                ${o.dodo_code ? `<button type="button" class="btn btn-primary btn-sm" data-copy-dodo="${escHtml(o.dodo_code)}">${cmIcon("copy")} ${escHtml(cmT("copyDodo"))}</button>` : ""}
-                <button type="button" class="btn btn-secondary btn-sm" data-reorder="${escHtml(oid)}">${escHtml(t("reorderBtn"))}</button>
-                ${st === "pending_offline" ? `<button type="button" class="btn btn-primary btn-sm" data-retry-order="${escHtml(oid)}">${escHtml(t("retrySendBtn"))}</button>` : ""}
+                <button type="button" class="btn btn-secondary btn-sm" data-order-detail="${escHtml(oid)}">${cmIcon("info")} ${escHtml(cmT("moreInfoBtn"))}</button>
+                <div class="cm-order-actions-right">
+                  ${o.dodo_code ? `<button type="button" class="btn btn-primary btn-sm" data-copy-dodo="${escHtml(o.dodo_code)}">${cmIcon("copy")} ${escHtml(cmT("copyDodo"))}</button>` : ""}
+                  <button type="button" class="btn btn-secondary btn-sm" data-reorder="${escHtml(oid)}">${escHtml(t("reorderBtn"))}</button>
+                  ${st === "pending_offline" ? `<button type="button" class="btn btn-primary btn-sm" data-retry-order="${escHtml(oid)}">${escHtml(t("retrySendBtn"))}</button>` : ""}
+                </div>
+              </div>
               </div>
             </article>`;
         })
         .join("");
+
       cmEnsureTickLoop();
       tickLiveOrderCountdowns();
+    }
+
+    function renderOrdersPage() {
+      syncOrdersControlsI18n();
+      renderOrderFilterPills();
+      $("kpi-orders").textContent = state.orders.length.toLocaleString();
+      $("kpi-items").textContent = state.orders
+        .reduce((s, o) => s + Number(o.item_count || (o.items || []).length || 0), 0)
+        .toLocaleString();
+      $("kpi-pending").textContent = state.orders
+        .filter((o) => ["queued", "preparing", "ready", "pending_offline"].includes(normalizeBotOrderState(o.status)))
+        .length.toLocaleString();
+      renderOrdersListOnly();
+      if (state.detailOrderId) renderOrderDetailModal(state.detailOrderId);
+    }
+
+    function openOrderDetailModal(orderId) {
+      state.detailOrderId = orderId;
+      renderOrderDetailModal(orderId);
+      $("order-detail-modal")?.classList.remove("hidden");
+      syncModalLock();
+    }
+
+    function closeOrderDetailModal() {
+      state.detailOrderId = null;
+      $("order-detail-modal")?.classList.add("hidden");
+      syncModalLock();
+    }
+
+    function renderOrderDetailModal(orderId) {
+      const o = cmFindOrderByAnyId(orderId);
+      const inner = $("order-detail-card-inner");
+      if (!o || !inner) {
+        closeOrderDetailModal();
+        return;
+      }
+
+      const oid = o.order_id || o.id;
+      const st = normalizeBotOrderState(o.status);
+      const labels = t("statusLabels") || {};
+      const stageMeta = getOrderStageMeta(st, state.lang);
+      const isLive = ["queued", "preparing", "ready"].includes(st);
+      const summary = Array.isArray(o.item_summary) && o.item_summary.length > 0
+        ? o.item_summary
+        : cmBuildSummaryFromHexList(o.items);
+      const itemCnt = Number(o.item_count || (o.items || []).length);
+      const payStr = o.payment_mode === "pass" ? cmT("passMode") : `${itemCnt}`;
+      const balVal = o.payment_mode === "pass"
+        ? "Pass"
+        : (o.balance_after != null ? String(Number(o.balance_after) + Number(o.refund_issued ? (o.refund_amount || 0) : 0)) : "—");
+      const customMsg = cmCustomOrderMessage(o);
+
+      const dodoPass = st === "ready" && o.dodo_code
+        ? `<div class="cm-dodo-pass">
+             <div>
+               <div class="cm-dodo-lbl">${escHtml(t("statusDodoLabel"))}</div>
+               <div class="cm-dodo-val">${escHtml(o.dodo_code)}</div>
+             </div>
+             <button type="button" class="btn btn-primary btn-sm" id="od-copy-dodo" data-dodo="${escHtml(o.dodo_code)}">${cmIcon("copy")} ${escHtml(cmT("copyDodo"))}</button>
+           </div>`
+        : "";
+
+      const rowsHtml = summary.map((s) => {
+        const hit = s.hex && state.hexLookup?.get(String(s.hex).toUpperCase());
+        const live = hit ? state.allItems?.[hit.itemId]?.variants?.[hit.variantIdx] : null;
+        const img = live?.image || s.image || LEAF_FALLBACK_URL;
+        const nm = (state.lang === "zh" ? s.zh : state.lang === "ja" ? s.ja : s.en) || s.en || s.hex;
+        const subEn = state.lang !== "en" && s.en && s.en !== nm ? ` · ${s.en}` : "";
+        const vLbl = s.label || live?.label || "";
+        return `<div class="cm-co-row">
+          <div class="cm-co-thumb">${renderImg(img, nm)}</div>
+          <div style="min-width:0;">
+            <div class="cm-co-name">${escHtml(nm)}<span style="font-weight:600;color:var(--text-muted);font-size:0.75rem;">${escHtml(subEn)}</span></div>
+            ${vLbl ? `<div class="cm-co-var">${escHtml(vLbl)}</div>` : ""}
+            <div class="cm-co-hex">${escHtml(String(s.hex || "").toUpperCase())}</div>
+          </div>
+          <div class="cm-co-qty">×${Number(s.count || 1)}</div>
+        </div>`;
+      }).join("");
+
+      const tlPairs = [
+        [cmT("tlOrdered"), o.created_at_ms],
+        [cmT("tlPrep"), o.preparing_started_at_ms],
+        [cmT("tlOpened"), o.gate_opened_at_ms],
+        [cmT("tlArrived"), o.arrived_at_ms],
+        [cmT("tlFinished"), o.finished_at_ms],
+        [cmT("tlRefund"), o.refund_at_ms],
+      ].filter(([, ts]) => Number(ts) > 0);
+
+      const timelineHtml = tlPairs.length > 0
+        ? `<div>
+             <div class="cm-od-sec-title">${escHtml(cmT("timelineTitle"))}</div>
+             <div class="cm-od-timeline">
+               ${tlPairs.map(([lbl, ts]) => `<div class="cm-od-tl-item"><div class="cm-od-tl-k">${escHtml(lbl)}</div><div class="cm-od-tl-v">${escHtml(formatDateTime(Number(ts)))}</div></div>`).join("")}
+             </div>
+           </div>`
+        : "";
+
+      inner.innerHTML = `
+        <div class="cm-sheet-grab" aria-hidden="true"></div>
+        <div class="cm-dialog-head">
+          <div class="cm-dialog-title-wrap">
+            <div class="cm-ico-badge info" aria-hidden="true">${cmIcon("box")}</div>
+            <div style="min-width:0;">
+              <h2 class="cm-dialog-title" id="cm-od-title" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span>${escHtml(cmT("orderDetailTitle"))}</span>
+                <span class="badge cm-live ${st}"><span class="cm-dot ${isLive ? "pulse" : ""}"></span>${escHtml(labels[st] || stageMeta.shortLabel || st)}</span>
+              </h2>
+              <div class="cm-dialog-sub" style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span style="font-family:var(--font-mono);">${escHtml(oid)}</span>
+                <button type="button" class="text-link" id="od-copy-id" style="font-size:0.72rem;">${escHtml(cmT("copyIdBtn"))}</button>
+              </div>
+            </div>
+          </div>
+          <button type="button" class="cm-icon-btn" id="od-close-btn" aria-label="Close">${cmIcon("x")}</button>
+        </div>
+        <div class="cm-dialog-body">
+          ${st !== "pending_offline" ? cmBuildStepperHtml(st) : ""}
+          ${dodoPass}
+          ${cmBuildTimersHtml(o, "odmodal")}
+          ${customMsg ? `<div class="cm-order-msg ${st === "ready" ? "ready" : st === "failed" ? "failed" : "muted"}">${cmIcon(st === "ready" ? "plane" : st === "failed" ? "alert" : st === "completed" || st === "delivered" ? "check" : "info")}<span>${escHtml(customMsg)}</span></div>` : ""}
+          ${o.refund_issued ? `<div class="cm-refund-row"><span class="cm-refund-row-left">${cmIcon("refund")} <span>${escHtml(cmT("refundBoxTitle"))} — ${escHtml(cmT("refundBoxSub", { r: Number(o.refund_amount || 0) }))}</span></span><span class="badge cm-refund">${escHtml(cmT("refundBadge", { r: Number(o.refund_amount || 0) }))}</span></div>` : ""}
+          <div class="cm-od-grid">
+            <div class="cm-co-card">
+              <div class="cm-co-k">${escHtml(cmT("playerIsland"))}</div>
+              <div class="cm-co-v">${escHtml(o.player_name || "—")} · ${escHtml(o.island_name || "—")}</div>
+            </div>
+            <div class="cm-co-card">
+              <div class="cm-co-k">${escHtml(cmT("paymentLabel"))}</div>
+              <div class="cm-co-v">${escHtml(payStr)}</div>
+            </div>
+            <div class="cm-co-card">
+              <div class="cm-co-k">${escHtml(cmT("balanceAfterLbl"))}</div>
+              <div class="cm-co-v" style="font-family:var(--font-mono);color:var(--teal-hover);">${escHtml(balVal)}</div>
+            </div>
+          </div>
+          ${timelineHtml}
+          <div>
+            <div class="cm-od-sec-title">${escHtml(cmT("itemBreakdownTitle", { n: itemCnt }))}</div>
+            <div class="cm-co-list-wrap">
+              <div class="cm-co-list" style="max-height:260px;">${rowsHtml}</div>
+            </div>
+          </div>
+        </div>
+        <div class="cm-dialog-foot" style="justify-content:space-between;flex-wrap:wrap;">
+          <button type="button" class="btn btn-secondary btn-sm" id="od-copy-hex">${cmIcon("copy")} ${escHtml(cmT("copyAllHexBtn"))}</button>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-left:auto;">
+            <button type="button" class="btn btn-secondary btn-sm" id="od-reorder">${escHtml(t("reorderBtn"))}</button>
+            ${st === "pending_offline" ? `<button type="button" class="btn btn-primary btn-sm" id="od-retry">${escHtml(t("retrySendBtn"))}</button>` : ""}
+            <button type="button" class="btn btn-secondary btn-sm" id="od-done-btn">${escHtml(t("close"))}</button>
+          </div>
+        </div>
+      `;
+
+      $("od-close-btn")?.addEventListener("click", closeOrderDetailModal);
+      $("od-done-btn")?.addEventListener("click", closeOrderDetailModal);
+      $("od-copy-id")?.addEventListener("click", async () => {
+        if (await copyToClipboard(oid)) showToast(cmT("copiedOrderId", { id: cmShortId(oid) }));
+      });
+      $("od-copy-dodo")?.addEventListener("click", async (e) => {
+        const c = e.currentTarget.dataset.dodo || "";
+        if (c && (await copyToClipboard(c))) showToast(t("copiedDodo", { code: c }));
+      });
+      $("od-copy-hex")?.addEventListener("click", async () => {
+        const listHex = Array.isArray(o.items) && o.items.length ? o.items : summary.map((s) => s.hex);
+        if (listHex.length && (await copyToClipboard(listHex.join("\n")))) {
+          showToast(t("copiedHex", { n: listHex.length }));
+        }
+      });
+      $("od-reorder")?.addEventListener("click", () => {
+        const n = loadHexArrayIntoPocket(o.items || []);
+        closeOrderDetailModal();
+        switchPage("store");
+        showToast(t("reorderedToast", { n }));
+      });
+      $("od-retry")?.addEventListener("click", () => {
+        closeOrderDetailModal();
+        retryOfflineOrder(oid);
+      });
+      cmEnsureTickLoop();
     }
 
     async function retryOfflineOrder(orderId, btnEl) {
@@ -6899,7 +8475,9 @@ button, input, select {
       renderOrderFilterPills();
       renderCatalog();
       renderPocket();
+      syncOrdersControlsI18n();
       if (state.detailItemId !== null) renderDetailModal(state.detailItemId);
+      if (state.detailOrderId !== null) renderOrderDetailModal(state.detailOrderId);
       if (state.page === "purchases") renderOrdersPage();
       if (state.page === "account") loadWalletLogs();
 
@@ -7064,10 +8642,10 @@ button, input, select {
     });
 
     $("catalog-area").addEventListener("click", (e) => {
-      const infoBtn = e.target.closest("[data-detail-item]");
-      if (infoBtn) {
+      const quickBtn = e.target.closest("[data-quick-add]");
+      if (quickBtn) {
         e.stopPropagation();
-        openDetailModal(Number(infoBtn.dataset.detailItem));
+        addToPocket(Number(quickBtn.dataset.quickAdd));
         return;
       }
       const expandBtn = e.target.closest("[data-expand-variants]");
@@ -7076,6 +8654,16 @@ button, input, select {
         const itemId = Number(expandBtn.dataset.expandVariants);
         state.expandedVariants.add(itemId);
         updateSingleCard(itemId);
+        return;
+      }
+      const sMin = e.target.closest("[data-step-minus]");
+      if (sMin) { e.stopPropagation(); removeOneItemFromPocket(Number(sMin.dataset.stepMinus)); return; }
+      const sPls = e.target.closest("[data-step-plus]");
+      if (sPls) {
+        e.stopPropagation();
+        const id = Number(sPls.dataset.stepPlus), it = state.allItems[id];
+        if (it && it.variants && it.variants.length > 1) openDetailModal(id);
+        else addToPocket(id, 1);
         return;
       }
       const dot = e.target.closest(".variant-dot");
@@ -7087,15 +8675,16 @@ button, input, select {
         return;
       }
       const card = e.target.closest("[data-add-item]");
-      if (card) addToPocket(Number(card.dataset.addItem));
+      if (card) smartCardAdd(Number(card.dataset.addItem), e.shiftKey);
     });
 
     $("catalog-area").addEventListener("keydown", (e) => {
+      if (e.target.closest("button")) return;
       if (e.key === "Enter" || e.key === " ") {
         const card = e.target.closest("[data-add-item]");
         if (card) {
           e.preventDefault();
-          addToPocket(Number(card.dataset.addItem));
+          smartCardAdd(Number(card.dataset.addItem), e.shiftKey);
         }
       }
     });
@@ -7122,7 +8711,39 @@ button, input, select {
       renderOrdersPage();
     });
 
+    $("order-detail-modal")?.addEventListener("click", (e) => {
+      if (e.target.id === "order-detail-modal") closeOrderDetailModal();
+    });
+    $("orders-search-input")?.addEventListener("input", (e) => {
+      const v = e.target.value;
+      state.orderSearch = v;
+      $("orders-search-clear")?.classList.toggle("visible", v.length > 0);
+      renderOrdersListOnly();
+    });
+    $("orders-search-clear")?.addEventListener("click", () => {
+      state.orderSearch = "";
+      if ($("orders-search-input")) $("orders-search-input").value = "";
+      $("orders-search-clear")?.classList.remove("visible");
+      renderOrdersListOnly();
+      $("orders-search-input")?.focus();
+    });
+    $("orders-sort")?.addEventListener("change", (e) => {
+      state.orderSort = e.target.value || "newest";
+      renderOrdersListOnly();
+    });
+
     $("orders-list-wrap").addEventListener("click", async (e) => {
+      const detailBtn = e.target.closest("[data-order-detail]");
+      if (detailBtn) {
+        openOrderDetailModal(detailBtn.dataset.orderDetail);
+        return;
+      }
+      const copyIdBtn = e.target.closest("[data-copy-order-id]");
+      if (copyIdBtn) {
+        const oid = copyIdBtn.dataset.copyOrderId;
+        if (await copyToClipboard(oid)) showToast(cmT("copiedOrderId", { id: cmShortId(oid) }));
+        return;
+      }
       const cp = e.target.closest("[data-copy-dodo]");
       if (cp) {
         const code = cp.dataset.copyDodo;
@@ -7167,6 +8788,7 @@ button, input, select {
       if (e.key === "Escape") {
         setDrawerOpen(false);
         closeDetailModal();
+        closeOrderDetailModal();
       }
     });
 
@@ -7183,5 +8805,905 @@ button, input, select {
       fetchItemsDatabase();
     })();
   </script>
+<script id="card-balance-script">
+(function(){
+  if(window.__cmDotCapInit3)return;
+  window.__cmDotCapInit3=true;
+  const area=document.getElementById("catalog-area");
+  if(!area)return;
+  let obs=null,raf=0;
+  function fitRow(row){
+    const card=row.closest(".item-card");
+    if(!card)return;
+    const id=Number(card.dataset.addItem);
+    const it=(typeof state!=="undefined"&&state.allItems)?state.allItems[id]:null;
+    const total=(it&&Array.isArray(it.variants))?it.variants.length:0;
+    const dots=[...row.querySelectorAll(".variant-dot")];
+    dots.forEach(d=>{d.style.display="";});
+    row.querySelectorAll(".cm-dots-more").forEach(b=>b.remove());
+    row.querySelectorAll(".variant-more").forEach(b=>{b.style.setProperty("display","none","important");});
+    if(!dots.length)return;
+    const wide=window.innerWidth>=769,maxRows=wide?1:2;
+    const cs=getComputedStyle(row);
+    const avail=row.clientWidth-parseFloat(cs.paddingLeft||0)-parseFloat(cs.paddingRight||0);
+    if(avail<=20)return;
+    const dw=wide?12:11,gap=wide?6:5,maxTotal=Math.max(total,dots.length);
+    const act=Math.max(0,dots.findIndex(d=>d.classList.contains("active")));
+    const order=[act];
+    for(let i=0;i<dots.length;i++){if(i!==act)order.push(i);}
+    const rowW=(cnt,p)=>cnt*dw+Math.max(0,cnt-1)*gap+(p?gap+p.getBoundingClientRect().width:0);
+    if(maxTotal<=dots.length){
+      if(wide&&rowW(dots.length,null)<=avail-1)return;
+      if(!wide&&row.scrollHeight<=38)return;
+    }
+    const maxKeep=maxTotal>dots.length?dots.length:Math.max(1,dots.length-1);
+    const per=Math.max(1,Math.floor((avail+gap)/(dw+gap)));
+    let keep=Math.min(maxKeep,wide?maxKeep:maxRows*per);
+    const pill=document.createElement("button");
+    pill.type="button";pill.className="cm-dots-more";pill.dataset.openModal=String(id);
+    pill.title="View all "+maxTotal+" variants";
+    row.appendChild(pill);
+    const apply=(k)=>{
+      const show=new Set(order.slice(0,k));
+      dots.forEach((d,i)=>{d.style.display=show.has(i)?"":"none";});
+      pill.textContent="+"+(maxTotal-show.size);
+      return show.size;
+    };
+    while(keep>1){
+      const shown=apply(keep);
+      if(wide?rowW(shown,pill)<=avail-1:row.scrollHeight<=38)break;
+      keep--;
+    }
+    apply(keep);
+  }
+  function run(){
+    if(obs)obs.disconnect();
+    try{area.querySelectorAll(".variant-dots").forEach(fitRow);}
+    finally{if(obs)obs.observe(area,{childList:true,subtree:true});}
+  }
+  function sched(){if(raf)cancelAnimationFrame(raf);raf=requestAnimationFrame(run);}
+  document.addEventListener("click",e=>{
+    const b=e.target.closest(".cm-dots-more");
+    if(!b)return;
+    e.stopPropagation();
+    if(typeof openDetailModal==="function")openDetailModal(Number(b.dataset.openModal));
+  },true);
+  obs=new MutationObserver(m=>{if(m.some(x=>x.addedNodes&&x.addedNodes.length))sched();});
+  obs.observe(area,{childList:true,subtree:true});
+  window.addEventListener("resize",sched);
+  window.addEventListener("load",sched);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sched);
+  sched();
+})();
+</script>
+<script id="layout-lock-script">
+(function(){
+  if(window.__cmLockInit3)return;
+  window.__cmLockInit3=true;
+  const html=document.documentElement,body=document.body;
+  const topbar=document.querySelector(".topbar");
+  const isVis=el=>el&&el.getClientRects().length>0;
+  function findNodes(){
+    const cat=document.getElementById("catalog-area");
+    const pok=document.getElementById("pocket-grid");
+    if(!cat||!pok)return null;
+    const set=new Set();
+    let p=cat.parentElement;
+    while(p&&p!==body){set.add(p);p=p.parentElement;}
+    let lca=pok.parentElement;
+    while(lca&&lca!==body&&!set.has(lca))lca=lca.parentElement;
+    if(!lca||lca===body)return null;
+    let left=cat;while(left&&left.parentElement!==lca)left=left.parentElement;
+    let right=pok;while(right&&right.parentElement!==lca)right=right.parentElement;
+    if(!left||!right||left===right)return null;
+    return {cat,pok,lca,left,right};
+  }
+  let tagged=null,slot=null,ro=null,mo=null,raf=0;
+  function syncTopbar(){
+    if(!topbar)return;
+    topbar.classList.add("cm-topbar-fixed");
+    body.classList.add("cm-topbar-locked");
+    const h=Math.ceil(topbar.getBoundingClientRect().height);
+    if(h>0)html.style.setProperty("--cm-topbar-h",h+"px");
+  }
+  function warnFixedTraps(el){
+    let a=el.parentElement;
+    while(a&&a!==html){
+      const cs=getComputedStyle(a);
+      if(cs.transform!=="none"||cs.filter!=="none"||cs.perspective!=="none"||(cs.backdropFilter&&cs.backdropFilter!=="none")){
+        console.warn("[CrossingMart] Fixed-panel containing block trap on:",a,cs.transform,cs.filter);
+        break;
+      }
+      a=a.parentElement;
+    }
+  }
+  function tagStructure(){
+    const n=findNodes();
+    if(!n)return null;
+    if(!tagged||tagged.lca!==n.lca){
+      n.lca.classList.add("cm-store-lca");
+      n.left.classList.add("cm-store-left");
+      n.right.classList.add("cm-store-right");
+      slot=document.getElementById("cm-right-slot");
+      if(!slot){
+        slot=document.createElement("div");
+        slot.id="cm-right-slot";
+        slot.className="cm-right-slot";
+        slot.setAttribute("aria-hidden","true");
+      }
+      if(slot.parentElement!==n.lca||slot.previousElementSibling!==n.right)n.right.after(slot);
+      warnFixedTraps(n.right);
+      tagged=n;
+      if(window.ResizeObserver){
+        if(!ro)ro=new ResizeObserver(sched);
+        if(topbar)ro.observe(topbar);
+        ro.observe(n.lca);
+        ro.observe(n.right);
+      }
+      const st=document.getElementById("order-status");
+      if(st&&!mo){mo=new MutationObserver(sched);mo.observe(st,{childList:true,subtree:true,attributes:true});}
+    }
+    return n;
+  }
+  function sync(){
+    syncTopbar();
+    const n=tagStructure();
+    const on=Boolean(n&&window.innerWidth>=980&&isVis(n.cat)&&isVis(n.pok));
+    html.classList.remove("cm-store-locked");
+    body.classList.remove("cm-store-locked","cm-store-sticky");
+    if(!on){
+      body.classList.remove("cm-store-fixed");
+      if(slot)slot.style.display="none";
+      if(n)n.right.classList.remove("cm-right-needs-scroll");
+      return;
+    }
+    const wasOn=body.classList.contains("cm-store-fixed");
+    if(!wasOn){
+      slot.style.display="none";
+      const lcaCS=getComputedStyle(n.lca),rCS=getComputedStyle(n.right);
+      const w=Math.round(n.right.getBoundingClientRect().width);
+      slot.style.order=rCS.order;
+      if(/grid/.test(lcaCS.display)){
+        slot.style.gridColumn=rCS.gridColumn;
+        slot.style.gridRow=rCS.gridRow;
+        slot.style.width="100%";
+        slot.style.flex="";
+      }else{
+        slot.style.gridColumn="";
+        slot.style.gridRow="";
+        slot.style.flex=rCS.flex&&rCS.flex!=="0 1 auto"?rCS.flex:`0 0 ${w}px`;
+        slot.style.width=w+"px";
+      }
+      slot.style.display="block";
+      body.classList.add("cm-store-fixed");
+    }
+    const sr=slot.getBoundingClientRect();
+    const topH=topbar?Math.ceil(topbar.getBoundingClientRect().height):68;
+    const docTop=sr.top+window.scrollY;
+    const fixedTop=Math.max(topH+12,Math.min(topH+48,Math.round(docTop)));
+    html.style.setProperty("--cm-right-top",fixedTop+"px");
+    html.style.setProperty("--cm-right-left",Math.round(sr.left)+"px");
+    html.style.setProperty("--cm-right-w",Math.round(sr.width)+"px");
+    const avail=window.innerHeight-fixedTop-14;
+    n.right.classList.remove("cm-right-needs-scroll");
+    if(n.right.scrollHeight>avail+4)n.right.classList.add("cm-right-needs-scroll");
+  }
+  function sched(){if(raf)cancelAnimationFrame(raf);raf=requestAnimationFrame(sync);}
+  document.addEventListener("click",()=>setTimeout(sched,50),true);
+  window.addEventListener("resize",sched);
+  window.addEventListener("hashchange",sched);
+  window.addEventListener("load",sched);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(sched);
+  sync();
+})();
+</script>
+<script id="single-notif-script">
+(function(){
+  if(window.__cmSingleNotif)return;
+  window.__cmSingleNotif=true;
+  const STACK_SEL="#cm-toast-stack,.cm-toast-stack,#toast-stack,.toast-stack,#cm-notif-toasts,.cm-notif-toasts,.cm-toast-wrap,#cm-toast-wrap";
+  function syncDispatchHint(){
+    const form=document.getElementById("order-form");
+    const card=(form&&(form.closest(".card")||form.parentElement))||null;
+    if(!card)return;
+    const leaves=[...card.querySelectorAll("div,p,span,small")].filter(el=>el.children.length===0);
+    const sum=leaves.find(el=>/^(背包|Pocket|ポケット)[:：]/.test(el.textContent.trim()));
+    const isOver=Boolean(sum&&/(超出|over \(|超過)/.test(sum.textContent));
+    leaves.forEach(el=>{
+      if(el===sum)return;
+      if(/(超過目前餘額|移出多餘物品|exceeds your|Remove extra items|残高.*超|余分なアイテム)/.test(el.textContent)){
+        const want=isOver?"none":"";
+        if(el.style.display!==want)el.style.display=want;
+      }
+    });
+  }
+  function prunePopups(el){
+    if(!el||el.closest(".topbar,header,#live-order-dock,.cm-notif-panel,#cm-notif-panel"))return;
+    while(el.children.length>1)el.removeChild(el.firstElementChild);
+  }
+  const origPush=window.pushCmNotif;
+  if(typeof origPush==="function"){
+    window.pushCmNotif=function(){
+      document.querySelectorAll(STACK_SEL).forEach(el=>{
+        if(!el.closest(".topbar,header,#live-order-dock,.cm-notif-panel,#cm-notif-panel"))el.innerHTML="";
+      });
+      return origPush.apply(this,arguments);
+    };
+  }
+  const obs=new MutationObserver(()=>{
+    syncDispatchHint();
+    document.querySelectorAll(STACK_SEL).forEach(prunePopups);
+  });
+  obs.observe(document.body,{childList:true,subtree:true,characterData:true});
+  syncDispatchHint();
+})();
+</script>
+<script id="post-order-flow-script">
+(function () {
+  if (window.__cmPostOrderFlowInit) return;
+  window.__cmPostOrderFlowInit = true;
+
+  function isOrdersPage() {
+    return typeof state !== "undefined" && state.page === "purchases";
+  }
+
+  function tagDockTimers() {
+    const dock = document.getElementById("live-order-dock");
+    if (!dock) return;
+    dock.querySelectorAll("span, div, strong, b, code").forEach((el) => {
+      if (el.children.length === 0 && /^\d{1,2}:\d{2}(?::\d{2})?$/.test(el.textContent.trim())) {
+        el.classList.add("cm-nunito-timer");
+      }
+    });
+  }
+
+  function stopDockTimer() {
+    document.body.classList.add("cm-page-orders");
+    window.__cmDockPaused = true;
+    const dock = document.getElementById("live-order-dock");
+    if (dock) dock.classList.add("hidden");
+  }
+
+  function resumeDockTimer() {
+    document.body.classList.remove("cm-page-orders");
+    window.__cmDockPaused = false;
+    if (typeof window.updateLiveOrderDock === "function") {
+      window.updateLiveOrderDock();
+    }
+    tagDockTimers();
+  }
+
+  if (typeof window.switchPage === "function" && !window.switchPage.__cmFlowWrapped) {
+    const origSwitch = window.switchPage;
+    const wrappedSwitch = function () {
+      const res = origSwitch.apply(this, arguments);
+      if (isOrdersPage()) stopDockTimer();
+      else resumeDockTimer();
+      window.dispatchEvent(new Event("resize"));
+      return res;
+    };
+    wrappedSwitch.__cmFlowWrapped = true;
+    window.switchPage = wrappedSwitch;
+  }
+
+  if (typeof window.updateLiveOrderDock === "function" && !window.updateLiveOrderDock.__cmFlowWrapped) {
+    const origDock = window.updateLiveOrderDock;
+    const wrappedDock = function () {
+      if (isOrdersPage() || window.__cmDockPaused) {
+        document.body.classList.add("cm-page-orders");
+        const dock = document.getElementById("live-order-dock");
+        if (dock) dock.classList.add("hidden");
+        return;
+      }
+      const res = origDock.apply(this, arguments);
+      tagDockTimers();
+      return res;
+    };
+    wrappedDock.__cmFlowWrapped = true;
+    window.updateLiveOrderDock = wrappedDock;
+  }
+
+  if (typeof window.dispatchToBotPort === "function" && !window.dispatchToBotPort.__cmFlowWrapped) {
+    const origDispatch = window.dispatchToBotPort;
+    const wrappedDispatch = async function () {
+      const result = await origDispatch.apply(this, arguments);
+      try {
+        const d = result && result.data;
+        const st = String((d && d.status) || "").toLowerCase();
+        const failed = !result || !result.ok || !d || d.ok === false || d.success === false ||
+          Boolean(d.error) || d.accepted === false || d.rejected === true ||
+          ["failed", "error", "rejected"].includes(st);
+        const confirmed = !failed && Boolean(
+          d.ok === true || d.success === true || d.order_id || d.orderId ||
+          d.order_code || d.orderCode || d.order || d.code || d.id || st
+        );
+        if (confirmed) {
+          setTimeout(() => {
+            try {
+              if (typeof state !== "undefined" && Array.isArray(state.pocket)) {
+                state.pocket.fill(null);
+                state.lastAdded = null;
+                if (typeof savePocket === "function") savePocket();
+                if (typeof renderPocket === "function") renderPocket();
+                if (typeof syncCardQtyBadges === "function") syncCardQtyBadges();
+              }
+              const cm = document.getElementById("checkout-modal");
+              const wasCmOpen = cm && !cm.classList.contains("hidden");
+              if (cm) cm.classList.add("hidden");
+              if (wasCmOpen) {
+                const anyVis = [...document.querySelectorAll(".overlay, .cm-overlay")]
+                  .some((el) => el !== cm && !el.classList.contains("hidden") && getComputedStyle(el).display !== "none");
+                if (!anyVis) document.body.classList.remove("modal-open");
+              }
+              if (typeof window.switchPage === "function" && !isOrdersPage()) {
+                window.switchPage("purchases");
+              } else {
+                stopDockTimer();
+              }
+            } catch (err) {
+              console.warn("[CrossingMart] post-order cleanup failed:", err);
+            }
+          }, 30);
+        }
+      } catch (err) {
+        console.warn("[CrossingMart] post-order check failed:", err);
+      }
+      return result;
+    };
+    wrappedDispatch.__cmFlowWrapped = true;
+    window.dispatchToBotPort = wrappedDispatch;
+  }
+
+  const dock = document.getElementById("live-order-dock");
+  if (dock) {
+    const mo = new MutationObserver(() => {
+      if (isOrdersPage() || window.__cmDockPaused) {
+        dock.classList.add("hidden");
+      } else {
+        tagDockTimers();
+      }
+    });
+    mo.observe(dock, { childList: true, subtree: true, characterData: true });
+    tagDockTimers();
+  }
+  if (isOrdersPage()) stopDockTimer();
+})();
+</script>
+<script id="dodo-merge-orderid-script">
+(function () {
+  if (window.__cmDodoMergeInit) return;
+  window.__cmDodoMergeInit = true;
+
+  let mo = null;
+
+  function mergePair(dodoEl) {
+    if (!dodoEl || !dodoEl.isConnected) return;
+    const card = dodoEl.closest(".order-card, #live-order-dock, #order-status") || dodoEl.parentElement;
+    if (!card) return;
+    const next = dodoEl.nextElementSibling;
+    const prev = dodoEl.previousElementSibling;
+    let tbox = null;
+    if (next && next.classList.contains("cm-timer-card") && next.dataset.cmMerged !== "1") tbox = next;
+    else if (prev && prev.classList.contains("cm-timer-card") && prev.dataset.cmMerged !== "1") tbox = prev;
+    else tbox = card.querySelector('.cm-timer-card:not([data-cm-merged="1"])');
+    if (!tbox) return;
+
+    const lbl = dodoEl.querySelector(".cm-dodo-lbl");
+    const val = dodoEl.querySelector(".cm-dodo-val");
+    const copyBtn = dodoEl.querySelector("button");
+    const timerRow = tbox.querySelector(".cm-timer-row");
+    if (!val || !timerRow) return;
+
+    if (lbl) {
+      lbl.textContent = lbl.textContent.replace(/\s*[(\（]\s*DODO\s*CODE\s*[)\）]\s*/gi, "").trim();
+    }
+
+    const top = document.createElement("div");
+    top.className = "cm-dt-top";
+    if (lbl) top.appendChild(lbl);
+    top.appendChild(timerRow);
+
+    const main = document.createElement("div");
+    main.className = "cm-dt-main";
+    main.appendChild(val);
+    if (copyBtn) main.appendChild(copyBtn);
+
+    let track = null;
+    const gateSeg = tbox.querySelector(".cm-split-seg.gate");
+    const singleTrack = tbox.querySelector(".cm-timer-track");
+    if (gateSeg) {
+      const fill = gateSeg.querySelector(".cm-split-fill, .cm-timer-fill, [data-cm-bar]");
+      gateSeg.className = "cm-dt-track";
+      if (fill) fill.className = "cm-dt-fill";
+      track = gateSeg;
+    } else if (singleTrack) {
+      singleTrack.className = "cm-dt-track";
+      const fill = singleTrack.querySelector(".cm-timer-fill, [data-cm-bar]");
+      if (fill) fill.className = "cm-dt-fill";
+      track = singleTrack;
+    }
+
+    const parts = [top, main];
+    if (track) parts.push(track);
+    tbox.replaceChildren(...parts);
+    tbox.classList.add("cm-dodo-merged");
+    if (dodoEl.classList.contains("compact")) tbox.classList.add("compact");
+    tbox.dataset.cmMerged = "1";
+    dodoEl.remove();
+  }
+
+  function mergeAll() {
+    if (mo) mo.disconnect();
+    try {
+      document.querySelectorAll(".cm-dodo-pass").forEach(mergePair);
+    } finally {
+      if (mo) mo.observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
+  document.addEventListener("click", async (e) => {
+    const btn = e.target.closest("[data-copy-order-id]");
+    if (!btn) return;
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    const raw = btn.dataset.copyOrderId || "";
+    const disp = "#" + (typeof cmShortId === "function" ? cmShortId(raw) : raw);
+    let ok = false;
+    if (typeof copyToClipboard === "function") ok = await copyToClipboard(disp);
+    else if (navigator.clipboard) {
+      try { await navigator.clipboard.writeText(disp); ok = true; } catch (_) {}
+    }
+    if (ok && typeof showToast === "function") {
+      const lang = typeof state !== "undefined" ? state.lang : "en";
+      showToast(lang === "zh" ? `已複製訂單編號 ${disp}` : lang === "ja" ? `注文番号をコピーしました ${disp}` : `Copied order ID ${disp}`);
+    }
+  }, true);
+
+  mo = new MutationObserver((muts) => {
+    if (muts.some((m) => m.addedNodes && m.addedNodes.length)) mergeAll();
+  });
+  mo.observe(document.body, { childList: true, subtree: true });
+  mergeAll();
+  window.addEventListener("load", mergeAll);
+})();
+</script>
+<script id="lifecycle-v2-script">
+(function () {
+  if (window.__cmLifecycleV2Init) return;
+  window.__cmLifecycleV2Init = true;
+
+  const STORE_KEY = "cm_stage_ts_v2";
+  const getPrepSec = () => (typeof CM_PREP_SEC === "number" && CM_PREP_SEC > 0 ? CM_PREP_SEC : 60);
+  const getGateSec = () => (typeof CM_GATE_SEC === "number" && CM_GATE_SEC > 0 ? CM_GATE_SEC : 240);
+  const getPickupSec = () => (typeof CM_PICKUP_SEC === "number" && CM_PICKUP_SEC > 0 ? CM_PICKUP_SEC : 180);
+
+  function getLang() {
+    const l = typeof state !== "undefined" ? state.lang : "zh";
+    return l === "zh" ? "zh" : l === "ja" ? "ja" : "en";
+  }
+
+  function normSt(raw) {
+    if (typeof normalizeBotOrderState === "function") return normalizeBotOrderState(raw);
+    const v = String(raw || "queued").trim().toLowerCase();
+    if (v === "pending") return "queued";
+    if (v === "done") return "completed";
+    return v || "queued";
+  }
+
+  function toMs(val) {
+    if (!val) return 0;
+    if (typeof val === "number" && Number.isFinite(val)) return val < 1e12 ? val * 1000 : val;
+    if (typeof val.toDate === "function") {
+      const t = val.toDate().getTime();
+      return Number.isFinite(t) ? t : 0;
+    }
+    if (typeof val.seconds === "number") return val.seconds * 1000;
+    const d = new Date(val).getTime();
+    return Number.isFinite(d) ? d : 0;
+  }
+
+  function loadMap() {
+    try {
+      const raw = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+      return raw && typeof raw === "object" ? raw : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  let tsMap = loadMap();
+  let saveTimer = 0;
+  function persistMap() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(() => {
+      try {
+        const entries = Object.entries(tsMap);
+        const cutoff = Date.now() - 7 * 86400 * 1000;
+        const kept = entries
+          .filter(([, v]) => Math.max(v.q || 0, v.p || 0, v.r || 0, v.a || 0) >= cutoff)
+          .slice(-200);
+        tsMap = Object.fromEntries(kept);
+        localStorage.setItem(STORE_KEY, JSON.stringify(tsMap));
+      } catch (_) {}
+    }, 150);
+  }
+
+  function isArrived(o) {
+    if (!o) return false;
+    const st = normSt(o.status);
+    if (st !== "ready") return false;
+    if (o.arrived === true || o.visitor_arrived === true || toMs(o.arrived_at_ms) || toMs(o.visitor_arrived_at_ms)) {
+      return true;
+    }
+    const msg = String(o.status_message || "");
+    if (/未偵測到|未抵達|未登島|未到達|逾時|did not arrive|not arrived|no-?show|timed?\s*out/i.test(msg)) {
+      return false;
+    }
+    try {
+      if (typeof isVisitorArrivedMessage === "function" && isVisitorArrivedMessage(msg)) return true;
+    } catch (_) {}
+    return /\b(arrived|has landed|on the island)\b|已抵達|已登島|偵測到登島|偵測到.*上島|已上島|已到達/i.test(msg);
+  }
+
+  function getOrderId(o) {
+    return String((o && (o.order_id || o.id || o.bot_order_id)) || "");
+  }
+
+  function findOrderById(oid) {
+    if (!oid || typeof state === "undefined" || !Array.isArray(state.orders)) return null;
+    return state.orders.find((x) => getOrderId(x) === oid || String(x.bot_order_id || "") === oid) || null;
+  }
+
+  function syncStageTs(o, nowMs) {
+    const oid = getOrderId(o);
+    if (!oid) return { q: nowMs, p: 0, r: 0, a: 0 };
+    const st = normSt(o.status);
+    const arr = isArrived(o);
+    const rec = tsMap[oid] || (tsMap[oid] = {});
+    let dirty = false;
+
+    const beQ = toMs(o.queued_at_ms) || toMs(o.created_at) || toMs(o.createdAt);
+    if (!rec.q) { rec.q = beQ || nowMs; dirty = true; }
+
+    // Prep timestamp ONLY activates when status is actually "preparing" (never during queued)
+    if (st === "preparing") {
+      const beP = toMs(o.prep_started_at_ms) || toMs(o.preparing_at_ms);
+      if (beP && rec.p !== beP) { rec.p = beP; dirty = true; }
+      else if (!rec.p) { rec.p = nowMs; dirty = true; }
+    }
+
+    // Boarding timestamp ONLY activates when status is actually "ready"
+    if (st === "ready") {
+      const beR = toMs(o.ready_at_ms) || toMs(o.dodo_ready_at_ms) || toMs(o.opened_at_ms);
+      if (beR && rec.r !== beR) { rec.r = beR; dirty = true; }
+      else if (!rec.r) { rec.r = nowMs; dirty = true; }
+    }
+
+    // Pickup timestamp ONLY activates AFTER arrival is detected
+    if (st === "ready" && arr) {
+      const beA = toMs(o.arrived_at_ms) || toMs(o.visitor_arrived_at_ms);
+      if (beA && rec.a !== beA) { rec.a = beA; dirty = true; }
+      else if (!rec.a) { rec.a = nowMs; dirty = true; }
+    }
+
+    if (dirty) persistMap();
+    return rec;
+  }
+
+  function fmt(sec) {
+    if (typeof cmFmtSec === "function") return cmFmtSec(sec);
+    const s = Math.max(0, Math.floor(Number(sec || 0)));
+    const h = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), r = s % 60;
+    const pad = (n) => String(n).padStart(2, "0");
+    return h > 0 ? `${h}:${pad(m)}:${pad(r)}` : `${pad(m)}:${pad(r)}`;
+  }
+
+  function esc(v) {
+    if (typeof escHtml === "function") return escHtml(v);
+    return String(v || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function ico(name) {
+    return typeof cmIcon === "function" ? cmIcon(name) : "";
+  }
+
+  // Override cmComputeTimers with strict 4-phase independent timers
+  window.cmComputeTimers = function (o, nowMs = Date.now()) {
+    const st = normSt(o?.status);
+    const prepSec = getPrepSec();
+    const gateSec = getGateSec();
+    const pickupSec = getPickupSec();
+    const arrived = isArrived(o);
+    const res = {
+      st,
+      arrived,
+      estLeft: null, estTotal: 150, estOverdue: false,
+      prepLeft: prepSec, prepTotal: prepSec, prepPct: 100,
+      gateLeft: gateSec, gateTotal: gateSec, gatePct: 100,
+      pickupLeft: pickupSec, pickupTotal: pickupSec, pickupPct: 100,
+      elapsedSec: 0,
+    };
+    if (!o) return res;
+    const rec = syncStageTs(o, nowMs);
+
+    if (st === "queued") {
+      const pos = Math.max(1, Number(o.queue_position || 1));
+      const beEst = toMs(o.est_ready_at_ms);
+      res.estTotal = 150 + (pos - 1) * 300;
+      if (beEst) {
+        res.estLeft = Math.max(0, (beEst - nowMs) / 1000);
+        res.estOverdue = nowMs >= beEst;
+      } else {
+        const end = (rec.q || nowMs) + res.estTotal * 1000;
+        res.estLeft = Math.max(0, (end - nowMs) / 1000);
+        res.estOverdue = nowMs >= end;
+      }
+    } else if (st === "preparing") {
+      const elapsed = Math.max(0, (nowMs - (rec.p || nowMs)) / 1000);
+      res.prepLeft = Math.max(0, prepSec - elapsed);
+      res.prepPct = Math.max(0, Math.min(100, (res.prepLeft / prepSec) * 100));
+      res.estOverdue = elapsed >= prepSec;
+    } else if (st === "ready" && !arrived) {
+      const elapsed = Math.max(0, (nowMs - (rec.r || nowMs)) / 1000);
+      res.gateLeft = Math.max(0, gateSec - elapsed);
+      res.gatePct = Math.max(0, Math.min(100, (res.gateLeft / gateSec) * 100));
+    } else if (st === "ready" && arrived) {
+      const elapsed = Math.max(0, (nowMs - (rec.a || nowMs)) / 1000);
+      res.elapsedSec = Math.floor(elapsed);
+      res.pickupLeft = Math.max(0, pickupSec - elapsed);
+      res.pickupPct = Math.max(0, Math.min(100, (res.pickupLeft / pickupSec) * 100));
+    }
+    return res;
+  };
+
+  // Override 5-step stepper: 排隊 -> 備貨 -> 上島 -> 取貨 -> 完成
+  const STEP_LABELS = {
+    zh: ["排隊", "備貨", "上島", "取貨", "完成"],
+    en: ["Queued", "Prep", "Board", "Pickup", "Done"],
+    ja: ["待機", "準備", "来島", "受取", "完了"],
+  };
+  const FAIL_LABEL = { zh: "結束", en: "Ended", ja: "終了" };
+
+  function renderStepperInner(stage) {
+    const L = getLang();
+    const labels = [...(STEP_LABELS[L] || STEP_LABELS.zh)];
+    if (stage === "failed") labels[4] = FAIL_LABEL[L];
+    const orderIdx = { queued: 0, preparing: 1, ready: 2, pickup: 3, completed: 4, delivered: 4, failed: 4 };
+    const cur = stage in orderIdx ? orderIdx[stage] : 0;
+    const keys = ["queued", "preparing", "ready", "pickup", "completed"];
+    return labels.map((lbl, i) => {
+      let cls = "cm-v2-step";
+      if (stage === "failed") {
+        cls += i < 4 ? " done" : " failed";
+      } else if (stage === "completed" || stage === "delivered") {
+        cls += " done";
+      } else if (i < cur) {
+        cls += " done";
+      } else if (i === cur) {
+        cls += (stage === "queued" || stage === "preparing") ? " active amber" : " active";
+      }
+      return `<div class="${cls}" data-step="${keys[i]}"><div class="cm-v2-bar"></div><div class="cm-v2-lbl">${esc(lbl)}</div></div>`;
+    }).join("");
+  }
+
+  window.cmBuildStepperHtml = function (stRaw) {
+    const st = normSt(stRaw);
+    return `<div class="cm-v2-steps cm-stepper-v2" data-cm-v2-stepper="${esc(st)}">${renderStepperInner(st)}</div>`;
+  };
+
+  // Override cmBuildTimersHtml with distinct stage timers (no count-up, no prep/gate split bar)
+  function stageLbl(kind) {
+    const L = getLang();
+    const t = {
+      est:    { zh: "排隊時間", en: "Queue wait", ja: "待機時間" },
+      prep:   { zh: "備貨倒數", en: "Prep time",  ja: "準備中"   },
+      gate:   { zh: "上島倒數", en: "Boarding",   ja: "来島期限" },
+      pickup: { zh: "取貨倒數", en: "Pickup time", ja: "受取期限" },
+    };
+    return (t[kind] && t[kind][L]) || kind;
+  }
+
+  window.cmBuildTimersHtml = function (order, scope) {
+    if (!order) return "";
+    const oid = getOrderId(order);
+    if (!oid) return "";
+    const st = normSt(order.status);
+    const tms = window.cmComputeTimers(order, Date.now());
+    const keyBase = `${scope}:${oid}`;
+    const L = getLang();
+
+    if (st === "queued") {
+      const pct = Math.max(0, Math.min(100, (tms.estLeft / Math.max(1, tms.estTotal)) * 100));
+      const val = tms.estOverdue ? (L === "zh" ? "即將輪到" : L === "ja" ? "まもなく" : "Up next") : fmt(tms.estLeft);
+      return `<div class="cm-timer-card ${tms.estOverdue ? "warn" : ""}" data-cm-v2-stage="queued" data-cm-v2-oid="${esc(oid)}" data-cm-v2-tbox="${esc(keyBase)}:est">
+        <div class="cm-timer-row">
+          <span class="cm-timer-lbl">${ico("clock")} ${esc(stageLbl("est"))}</span>
+          <span class="cm-timer-val" data-cm-v2-timer="${esc(keyBase)}:est">${esc(val)}</span>
+        </div>
+        <div class="cm-timer-track"><div class="cm-timer-fill" data-cm-v2-bar="${esc(keyBase)}:est" style="width:${pct.toFixed(1)}%;"></div></div>
+      </div>`;
+    }
+
+    if (st === "preparing") {
+      const val = tms.estOverdue ? (L === "zh" ? "即將開門" : L === "ja" ? "開門中" : "Opening") : fmt(tms.prepLeft);
+      return `<div class="cm-timer-card warn" data-cm-v2-stage="preparing" data-cm-v2-oid="${esc(oid)}" data-cm-v2-tbox="${esc(keyBase)}:prep">
+        <div class="cm-timer-row">
+          <span class="cm-timer-lbl">${ico("clock")} ${esc(stageLbl("prep"))}</span>
+          <span class="cm-timer-val" data-cm-v2-timer="${esc(keyBase)}:prep">${esc(val)}</span>
+        </div>
+        <div class="cm-timer-track"><div class="cm-timer-fill" data-cm-v2-bar="${esc(keyBase)}:prep" style="width:${tms.prepPct.toFixed(1)}%;"></div></div>
+      </div>`;
+    }
+
+    if (st === "ready" && tms.arrived) {
+      const cls = tms.pickupLeft <= 30 ? "urgent" : tms.pickupLeft <= 60 ? "warn" : "";
+      const newTag = L === "zh" ? "已上島" : L === "ja" ? "到着済" : "Arrived";
+      return `<div class="cm-timer-card cm-pickup-card ${cls}" data-cm-merged="1" data-cm-v2-stage="pickup" data-cm-v2-oid="${esc(oid)}" data-cm-v2-tbox="${esc(keyBase)}:pickup">
+        <div class="cm-timer-row">
+          <span class="cm-timer-lbl">${ico("check")} ${esc(stageLbl("pickup"))}<span class="cm-pickup-badge">${esc(newTag)}</span></span>
+          <span class="cm-timer-val" data-cm-v2-timer="${esc(keyBase)}:pickup">${esc(fmt(tms.pickupLeft))}</span>
+        </div>
+        <div class="cm-timer-track"><div class="cm-timer-fill" data-cm-v2-bar="${esc(keyBase)}:pickup" style="width:${tms.pickupPct.toFixed(1)}%;"></div></div>
+      </div>`;
+    }
+
+    if (st === "ready") {
+      const cls = tms.gateLeft <= 30 ? "urgent" : tms.gateLeft <= 60 ? "warn" : "";
+      return `<div class="cm-timer-card ${cls}" data-cm-v2-stage="ready" data-cm-v2-oid="${esc(oid)}" data-cm-v2-tbox="${esc(keyBase)}:gate">
+        <div class="cm-timer-row">
+          <span class="cm-timer-lbl">${ico("clock")} ${esc(stageLbl("gate"))}</span>
+          <span class="cm-timer-val" data-cm-v2-timer="${esc(keyBase)}:gate">${esc(fmt(tms.gateLeft))}</span>
+        </div>
+        <div class="cm-timer-track"><div class="cm-timer-fill" data-cm-v2-bar="${esc(keyBase)}:gate" style="width:${tms.gatePct.toFixed(1)}%;"></div></div>
+      </div>`;
+    }
+    return "";
+  };
+
+  // Override stage meta labels so "準備" -> "備貨" and "開放" -> "上島"
+  if (typeof window.getOrderStageMeta === "function") {
+    const origMeta = window.getOrderStageMeta;
+    window.getOrderStageMeta = function (status, lang) {
+      const m = origMeta.apply(this, arguments);
+      if (!m || typeof m !== "object") return m;
+      const st = normSt(status);
+      const L = lang === "zh" ? "zh" : lang === "ja" ? "ja" : "en";
+      const map = {
+        queued:    { zh: ["排隊中", "排隊"], en: ["Queued", "Queue"],   ja: ["待機中", "待機"] },
+        preparing: { zh: ["備貨中", "備貨"], en: ["Preparing", "Prep"], ja: ["準備中", "準備"] },
+        ready:     { zh: ["待上島", "上島"], en: ["Boarding", "Board"], ja: ["来島待ち", "来島"] },
+      };
+      if (map[st]) {
+        const [full, short] = map[st][L];
+        return { ...m, label: full, shortLabel: short };
+      }
+      return m;
+    };
+  }
+
+  // Override status message so pickup/prep/boarding text stays clear & distinct
+  if (typeof window.cmCustomOrderMessage === "function") {
+    const origMsg = window.cmCustomOrderMessage;
+    window.cmCustomOrderMessage = function (o) {
+      if (!o) return origMsg.apply(this, arguments);
+      const st = normSt(o.status);
+      const L = getLang();
+      if (st === "ready" && isArrived(o)) {
+        return L === "zh"
+          ? "已偵測到您上島！請於 3:00 取貨時間內撿取物品並由機場返程。"
+          : L === "ja"
+          ? "到着を確認しました！3:00 以内にアイテムを受け取ってご帰還ください。"
+          : "Arrival detected! Please pick up your items and leave via the airport within 3:00.";
+      }
+      return origMsg.apply(this, arguments);
+    };
+  }
+
+  function syncSteppersAndDodo() {
+    const L = getLang();
+    document.querySelectorAll("[data-cm-v2-stage]").forEach((tbox) => {
+      const stage = tbox.dataset.cmV2Stage;
+      const card = tbox.closest(".order-card, #live-order-dock, #order-status");
+      if (!card) return;
+      const stepper = card.querySelector(".cm-stepper-v2");
+      if (stepper && stepper.dataset.cmV2Synced !== stage) {
+        stepper.innerHTML = renderStepperInner(stage);
+        stepper.dataset.cmV2Synced = stage;
+      }
+      if (stage === "pickup") {
+        const dodo = card.querySelector(".cm-dodo-pass");
+        if (dodo) {
+          dodo.classList.add("cm-arrived-compact");
+          const lbl = dodo.querySelector(".cm-dodo-lbl");
+          if (lbl) lbl.textContent = lbl.textContent.replace(/\s*[(\（]\s*DODO\s*CODE\s*[)\）]\s*/gi, "").trim();
+        }
+        const badge = card.querySelector(".badge.cm-live.ready");
+        if (badge) {
+          const want = L === "zh" ? "取貨中" : L === "ja" ? "受取中" : "Picking up";
+          const dot = badge.querySelector(".cm-dot");
+          if (badge.textContent.trim() !== want) {
+            badge.textContent = "";
+            if (dot) badge.appendChild(dot);
+            badge.appendChild(document.createTextNode(want));
+          }
+        }
+      }
+    });
+  }
+
+  function tickTimers() {
+    const nowMs = Date.now();
+    const L = getLang();
+    if (typeof state !== "undefined" && Array.isArray(state.orders)) {
+      state.orders.forEach((o) => syncStageTs(o, nowMs));
+    }
+    document.querySelectorAll("[data-cm-v2-timer]").forEach((el) => {
+      const key = String(el.dataset.cmV2Timer || "");
+      const parts = key.split(":");
+      if (parts.length < 3) return;
+      const kind = parts.pop();
+      const oid = parts.slice(1).join(":");
+      const o = findOrderById(oid);
+      if (!o) return;
+      const tms = window.cmComputeTimers(o, nowMs);
+      const tbox = el.closest("[data-cm-v2-tbox]");
+      const bar = document.querySelector(`[data-cm-v2-bar="${CSS.escape(key)}"]`);
+
+      if (kind === "est") {
+        const pct = Math.max(0, Math.min(100, (tms.estLeft / Math.max(1, tms.estTotal)) * 100));
+        el.textContent = tms.estOverdue ? (L === "zh" ? "即將輪到" : L === "ja" ? "まもなく" : "Up next") : fmt(tms.estLeft);
+        if (bar) bar.style.width = `${pct.toFixed(1)}%`;
+        if (tbox) tbox.classList.toggle("warn", tms.estOverdue);
+      } else if (kind === "prep") {
+        el.textContent = tms.estOverdue ? (L === "zh" ? "即將開門" : L === "ja" ? "開門中" : "Opening") : fmt(tms.prepLeft);
+        if (bar) bar.style.width = `${tms.prepPct.toFixed(1)}%`;
+      } else if (kind === "gate") {
+        if (tms.arrived) {
+          if (typeof updateLiveOrderDock === "function" && el.closest("#live-order-dock")) updateLiveOrderDock();
+          return;
+        }
+        el.textContent = fmt(tms.gateLeft);
+        if (bar) bar.style.width = `${tms.gatePct.toFixed(1)}%`;
+        if (tbox) {
+          tbox.classList.toggle("warn", tms.gateLeft <= 60 && tms.gateLeft > 30);
+          tbox.classList.toggle("urgent", tms.gateLeft <= 30);
+        }
+      } else if (kind === "pickup") {
+        el.textContent = fmt(tms.pickupLeft);
+        if (bar) bar.style.width = `${tms.pickupPct.toFixed(1)}%`;
+        if (tbox) {
+          tbox.classList.toggle("warn", tms.pickupLeft <= 60 && tms.pickupLeft > 30);
+          tbox.classList.toggle("urgent", tms.pickupLeft <= 30);
+        }
+      }
+    });
+
+    // Keep collapsed dock pill timer synced (gate vs pickup)
+    const pill = document.querySelector('#live-order-dock .cm-pill-meta[data-cm-timer^="pill:"]');
+    if (pill) {
+      const parts = String(pill.dataset.cmTimer || "").split(":");
+      const oid = parts.slice(1, -1).join(":");
+      const o = findOrderById(oid);
+      if (o) {
+        const tms = window.cmComputeTimers(o, nowMs);
+        pill.textContent = tms.arrived
+          ? `${stageLbl("pickup")} ${fmt(tms.pickupLeft)}`
+          : fmt(tms.gateLeft);
+      }
+    }
+    syncSteppersAndDodo();
+  }
+
+  const mo = new MutationObserver((muts) => {
+    if (muts.some((m) => m.addedNodes && m.addedNodes.length)) {
+      syncSteppersAndDodo();
+    }
+  });
+  mo.observe(document.body, { childList: true, subtree: true });
+  setInterval(tickTimers, 1000);
+  syncSteppersAndDodo();
+  tickTimers();
+})();
+</script>
 </body>
 </html>
